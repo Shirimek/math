@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MathMaster — Platforma Edukacyjna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --bg: #0a0d14;
+    --bg2: #0f1420;
+    --bg3: #151b2e;
+    --border: rgba(99,179,237,0.12);
+    --accent: #63b3ed;
+    --accent2: #9f7aea;
+    --accent3: #68d391;
+    --warn: #fc8181;
+    --text: #e2e8f0;
+    --text2: #a0aec0;
+    --text3: #718096;
+    --gold: #f6d860;
+    --card-glow: 0 0 40px rgba(99,179,237,0.06);
+    --radius: 14px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,13,20,0.85);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 58px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem; font-weight: 900;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+  }
+  .nav-breadcrumb {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; color: var(--text3);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .nav-breadcrumb span { color: var(--accent); }
+  .nav-back {
+    background: none; border: 1px solid var(--border);
+    color: var(--text2); padding: 6px 16px;
+    border-radius: 8px; cursor: pointer; font-size: 0.8rem;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .nav-back:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* PAGES */
+  .page { display: none; padding-top: 70px; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ========== DASHBOARD ========== */
+  #page-dashboard {
+    background: radial-gradient(ellipse at 20% 0%, rgba(99,179,237,0.07) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 80%, rgba(159,122,234,0.07) 0%, transparent 60%),
+                var(--bg);
+  }
+  .dashboard-hero {
+    text-align: center;
+    padding: 3.5rem 1rem 2.5rem;
+  }
+  .dashboard-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -1px;
+  }
+  .dashboard-hero h1 .hl { 
+    background: linear-gradient(135deg, var(--accent), var(--accent2) 60%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .dashboard-hero p {
+    color: var(--text2); margin-top: 1rem; font-size: 1.05rem; font-weight: 300;
+  }
+  .stats-row {
+    display: flex; justify-content: center; gap: 2rem;
+    margin: 2rem 0; flex-wrap: wrap;
+  }
+  .stat-chip {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 40px; padding: 6px 18px;
+    font-size: 0.8rem; color: var(--text2);
+    font-family: 'DM Mono', monospace;
+  }
+  .stat-chip b { color: var(--accent); }
+
+  .section-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.2rem;
+    max-width: 1100px; margin: 0 auto; padding: 0 1.5rem 4rem;
+  }
+  .section-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.6rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--card-glow);
+  }
+  .section-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--card-accent, var(--accent));
+    opacity: 0; transition: opacity 0.25s;
+  }
+  .section-card:hover { border-color: rgba(99,179,237,0.3); transform: translateY(-3px); box-shadow: 0 8px 40px rgba(99,179,237,0.1); }
+  .section-card:hover::before { opacity: 1; }
+  .card-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 700; margin-bottom: 0.3rem;
+  }
+  .card-subtitle { font-size: 0.82rem; color: var(--text3); margin-bottom: 1.2rem; }
+  .progress-bar-wrap { background: rgba(255,255,255,0.06); border-radius: 100px; height: 6px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; border-radius: 100px; transition: width 0.8s cubic-bezier(.16,1,.3,1); }
+  .progress-label { font-size: 0.74rem; color: var(--text3); margin-top: 0.5rem; font-family: 'DM Mono', monospace; }
+  .card-lessons { font-size: 0.78rem; color: var(--text2); margin-bottom: 1rem; }
+  .card-lessons b { color: var(--text); }
+
+  /* ========== SECTION PAGE ========== */
+  #page-section {
+    background: var(--bg);
+  }
+  .section-header {
+    padding: 2rem 2rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    max-width: 900px; margin: 0 auto;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700;
+  }
+  .section-header p { color: var(--text2); margin-top: 0.3rem; font-size: 0.9rem; }
+  .lessons-list {
+    max-width: 900px; margin: 0 auto;
+    padding: 1.5rem 2rem 4rem;
+    display: flex; flex-direction: column; gap: 0.7rem;
+  }
+  .lesson-item {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1rem 1.4rem;
+    display: flex; align-items: center; gap: 1rem;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .lesson-item:hover { border-color: rgba(99,179,237,0.3); background: var(--bg3); }
+  .lesson-num {
+    font-family: 'DM Mono', monospace; font-size: 0.75rem;
+    color: var(--text3); min-width: 28px;
+  }
+  .lesson-info { flex: 1; }
+  .lesson-info strong { font-size: 0.95rem; display: block; }
+  .lesson-info span { font-size: 0.8rem; color: var(--text3); }
+  .lesson-status {
+    font-size: 0.72rem; font-family: 'DM Mono', monospace;
+    padding: 3px 10px; border-radius: 100px;
+    background: rgba(99,179,237,0.1); color: var(--accent);
+  }
+  .lesson-status.done { background: rgba(104,211,145,0.12); color: var(--accent3); }
+  .lesson-status.locked { background: rgba(255,255,255,0.04); color: var(--text3); }
+
+  /* ========== LESSON PAGE ========== */
+  #page-lesson {
+    background: var(--bg);
+  }
+  .lesson-layout {
+    max-width: 820px; margin: 0 auto; padding: 2rem 1.5rem 5rem;
+    display: flex; flex-direction: column; gap: 2.5rem;
+  }
+  .lesson-title-block h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 700;
+  }
+  .lesson-title-block .lesson-meta {
+    display: flex; gap: 1rem; margin-top: 0.6rem; flex-wrap: wrap;
+  }
+  .tag {
+    font-size: 0.72rem; font-family: 'DM Mono', monospace;
+    padding: 3px 12px; border-radius: 100px; border: 1px solid var(--border);
+    color: var(--text2);
+  }
+  .tag.theory { border-color: rgba(99,179,237,0.3); color: var(--accent); background: rgba(99,179,237,0.08); }
+  .tag.practice { border-color: rgba(159,122,234,0.3); color: var(--accent2); background: rgba(159,122,234,0.08); }
+
+  /* THEORY SECTION */
+  .theory-block {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden;
+  }
+  .block-header {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 0.6rem;
+    font-size: 0.8rem; font-family: 'DM Mono', monospace; color: var(--text2);
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  .block-header .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+  }
+  .block-header .dot.purple { background: var(--accent2); }
+  .theory-steps { padding: 1.5rem; display: flex; flex-direction: column; gap: 1.4rem; }
+  .theory-step {
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .step-num {
+    min-width: 28px; height: 28px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.72rem; font-weight: 600; font-family: 'DM Mono', monospace;
+    color: #fff; flex-shrink: 0; margin-top: 2px;
+  }
+  .step-content { flex: 1; }
+  .step-content p { font-size: 0.92rem; line-height: 1.7; color: var(--text2); margin-bottom: 0.6rem; }
+  .math-display {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1rem 1.2rem;
+    overflow-x: auto; text-align: center;
+    margin: 0.5rem 0;
+  }
+  .formula-box {
+    background: linear-gradient(135deg, rgba(99,179,237,0.06), rgba(159,122,234,0.06));
+    border: 1px solid rgba(99,179,237,0.2);
+    border-radius: 10px; padding: 1.2rem 1.5rem;
+    text-align: center; margin: 1rem 0;
+  }
+  .formula-label { font-size: 0.72rem; color: var(--text3); font-family: 'DM Mono', monospace; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 1px; }
+
+  /* TASKS SECTION */
+  .tasks-grid {
+    display: flex; flex-direction: column; gap: 1rem;
+    padding: 1.5rem;
+  }
+  .task-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1.2rem 1.4rem;
+    transition: border-color 0.2s;
+  }
+  .task-card.correct { border-color: rgba(104,211,145,0.4); }
+  .task-card.wrong { border-color: rgba(252,129,129,0.4); }
+  .task-num { font-size: 0.7rem; font-family: 'DM Mono', monospace; color: var(--text3); margin-bottom: 0.5rem; }
+  .task-question { font-size: 0.92rem; line-height: 1.6; margin-bottom: 0.9rem; }
+  .task-input-row { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
+  .task-input {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 8px; color: var(--text);
+    font-family: 'DM Mono', monospace; font-size: 0.9rem;
+    padding: 7px 12px; width: 160px;
+    transition: border-color 0.2s; outline: none;
+  }
+  .task-input:focus { border-color: var(--accent); }
+  .task-input.correct { border-color: var(--accent3); color: var(--accent3); }
+  .task-input.wrong { border-color: var(--warn); color: var(--warn); }
+  .check-btn {
+    background: var(--accent); color: #0a0d14;
+    border: none; border-radius: 8px;
+    padding: 7px 16px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.82rem;
+    transition: all 0.2s;
+  }
+  .check-btn:hover { opacity: 0.85; }
+  .check-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .feedback {
+    margin-top: 0.7rem; padding: 0.7rem 1rem;
+    border-radius: 8px; font-size: 0.82rem; line-height: 1.6;
+    display: none;
+  }
+  .feedback.correct { background: rgba(104,211,145,0.1); border: 1px solid rgba(104,211,145,0.3); color: var(--accent3); }
+  .feedback.wrong { background: rgba(252,129,129,0.1); border: 1px solid rgba(252,129,129,0.3); color: var(--warn); }
+  .feedback.show { display: block; }
+
+  /* MCQ */
+  .mcq-options { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 0.6rem; }
+  .mcq-opt {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 14px;
+    cursor: pointer; font-size: 0.88rem;
+    transition: all 0.18s;
+    display: flex; align-items: center; gap: 0.7rem;
+  }
+  .mcq-opt:hover:not(.disabled) { border-color: var(--accent); color: var(--accent); }
+  .mcq-opt.selected { border-color: var(--accent); background: rgba(99,179,237,0.1); }
+  .mcq-opt.correct-opt { border-color: var(--accent3); background: rgba(104,211,145,0.1); color: var(--accent3); }
+  .mcq-opt.wrong-opt { border-color: var(--warn); background: rgba(252,129,129,0.1); color: var(--warn); }
+  .mcq-opt.disabled { cursor: default; }
+
+  /* LESSON NAV */
+  .lesson-nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 1rem; border-top: 1px solid var(--border);
+  }
+  .nav-btn {
+    background: var(--bg2); border: 1px solid var(--border);
+    color: var(--text); border-radius: 10px;
+    padding: 10px 22px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 0.85rem;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .nav-btn.primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border: none; color: #fff; font-weight: 600;
+  }
+  .nav-btn.primary:hover { opacity: 0.9; transform: translateY(-1px); }
+  .lesson-score {
+    font-family: 'DM Mono', monospace; font-size: 0.82rem; color: var(--text3);
+  }
+  .lesson-score b { color: var(--gold); }
+
+  /* COMPLETION BANNER */
+  .completion-banner {
+    background: linear-gradient(135deg, rgba(104,211,145,0.12), rgba(99,179,237,0.08));
+    border: 1px solid rgba(104,211,145,0.3);
+    border-radius: var(--radius); padding: 1.4rem 1.6rem;
+    text-align: center; display: none;
+  }
+  .completion-banner.show { display: block; }
+  .completion-banner h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--accent3); }
+  .completion-banner p { color: var(--text2); font-size: 0.88rem; margin-top: 0.4rem; }
+
+  /* RESPONSIVE */
+  @media(max-width: 600px) {
+    .section-grid { grid-template-columns: 1fr; }
+    .dashboard-hero h1 { font-size: 2rem; }
+    .task-input { width: 120px; }
+    .lesson-nav { flex-direction: column; gap: 1rem; }
+  }
+
+  /* KaTeX overrides for dark mode */
+  .katex { color: var(--text) !important; font-size: 1.1em; }
+  .katex-display { color: var(--text) !important; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--bg3); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">MathMaster</div>
+  <div class="nav-breadcrumb" id="nav-breadcrumb"></div>
+  <button class="nav-back" id="nav-back" style="display:none">← Wróć</button>
+</nav>
+
+<!-- DASHBOARD -->
+<div class="page active" id="page-dashboard">
+  <div class="dashboard-hero">
+    <h1>Opanuj <span class="hl">Matematykę</span><br>krok po kroku.</h1>
+    <p>Interaktywne lekcje · Wzory LaTeX · Natychmiastowy feedback</p>
+    <div class="stats-row">
+      <div class="stat-chip">Działy: <b>5</b></div>
+      <div class="stat-chip">Lekcji: <b>100</b></div>
+      <div class="stat-chip">Twój postęp: <b id="total-progress">0%</b></div>
+    </div>
+  </div>
+  <div class="section-grid" id="section-grid"></div>
+</div>
+
+<!-- SECTION -->
+<div class="page" id="page-section">
+  <div class="section-header">
+    <h2 id="section-title"></h2>
+    <p id="section-desc"></p>
+  </div>
+  <div class="lessons-list" id="lessons-list"></div>
+</div>
+
+<!-- LESSON -->
+<div class="page" id="page-lesson">
+  <div class="lesson-layout" id="lesson-layout"></div>
+</div>
+
+<script>
+// ================== DATA ==================
+const CURRICULUM = {
+  calki: {
+    id: 'calki',
+    title: 'Całki',
+    icon: '∫',
+    desc: 'Od podstaw do całkowania przez części i podstawianie.',
+    color: '#63b3ed',
+    gradient: 'linear-gradient(135deg,#63b3ed,#9f7aea)',
+    lessons: [
+      // ---- LEKCJA 1 ----
+      {
+        id: 'calki-1',
+        title: 'Pojęcie całki nieoznaczonej',
+        subtitle: 'Definicja i notacja',
+        theory: [
+          {
+            text: 'Całka nieoznaczona funkcji f(x) to zbiór wszystkich funkcji F(x), których pochodna wynosi f(x). Zapisujemy ją jako:',
+            formula: '\\int f(x)\\,dx = F(x) + C',
+            explanation: 'gdzie C jest dowolną stałą rzeczywistą (stałą całkowania).'
+          },
+          {
+            text: 'Mówimy, że F(x) jest pierwotną funkcji f(x) jeśli F\'(x) = f(x). Całkowanie jest operacją odwrotną do różniczkowania.',
+            formula: '\\frac{d}{dx}\\left[\\int f(x)\\,dx\\right] = f(x)',
+            explanation: 'Ta zależność jest fundamentem rachunku różniczkowego i całkowego.'
+          },
+          {
+            text: 'Podstawowa reguła całkowania potęgowego (wzór potęgowy):',
+            formula: '\\int x^n\\,dx = \\frac{x^{n+1}}{n+1} + C \\quad (n \\neq -1)',
+            explanation: 'Zwiększamy wykładnik o 1, a wynik dzielimy przez nowy wykładnik.'
+          }
+        ],
+        tasks: [
+          { type:'input', q:'Oblicz: $\\int x^3 \\, dx$ (podaj postać bez stałej C, np. x^4/4)', answer:'x^4/4', hint:'Wzór: ∫xⁿdx = xⁿ⁺¹/(n+1) — dla n=3: x⁴/4' },
+          { type:'input', q:'Oblicz: $\\int x^5 \\, dx$', answer:'x^6/6', hint:'n=5, więc wynik to x⁶/6' },
+          { type:'mcq', q:'Co oznacza stała całkowania C?', options:['Zawsze C=0','Dowolna stała rzeczywista','C musi być całkowita','C = pochodna f(x)'], correct:1, hint:'C reprezentuje całą rodzinę funkcji pierwotnych — każda wartość C daje poprawną odpowiedź.' },
+          { type:'input', q:'Oblicz: $\\int 1 \\, dx$ (bez C)', answer:'x', hint:'∫1dx = ∫x⁰dx = x¹/1 = x' },
+          { type:'mcq', q:'Jaka jest pochodna wyrażenia $\\int f(x)\\,dx$?', options:['F(x)','f\'(x)','f(x)','C'], correct:2, hint:'Różniczkowanie i całkowanie są operacjami wzajemnie odwrotnymi.' },
+          { type:'input', q:'Oblicz: $\\int x^{10} \\, dx$ (bez C)', answer:'x^11/11', hint:'n=10, wynik: x¹¹/11' },
+          { type:'mcq', q:'Który wzór jest poprawny?', options:['∫xⁿdx = nxⁿ⁻¹','∫xⁿdx = xⁿ⁺¹/(n+1)','∫xⁿdx = xⁿ','∫xⁿdx = xⁿ⁻¹'], correct:1, hint:'Wzór potęgowy: dodajemy 1 do wykładnika i dzielimy.' },
+          { type:'input', q:'Oblicz: $\\int x^2 \\, dx$ (bez C)', answer:'x^3/3', hint:'n=2, wynik: x³/3' },
+          { type:'mcq', q:'Dlaczego ∫x⁻¹dx nie jest równe x⁰/0?', options:['Ponieważ x⁻¹=0','Ponieważ dzielenie przez 0 jest niewykonalne','Ponieważ x⁻¹ < 0','Żadne z powyższych'], correct:1, hint:'Wzór potęgowy nie działa dla n=-1 bo mielibyśmy dzielenie przez zero.' },
+          { type:'input', q:'Oblicz: $\\int x^7 \\, dx$ (bez C)', answer:'x^8/8', hint:'n=7, wynik: x⁸/8' }
+        ]
+      },
+      // ---- LEKCJA 2 ----
+      {
+        id: 'calki-2',
+        title: 'Podstawowe wzory całkowania',
+        subtitle: 'Tablica całek elementarnych',
+        theory: [
+          {
+            text: 'Całka z funkcji trygonometrycznych — poznaj podstawowe wzory:',
+            formula: '\\int \\sin x\\,dx = -\\cos x + C \\qquad \\int \\cos x\\,dx = \\sin x + C',
+            explanation: 'Uwaga na znak minus przy całce z sinusa — łatwo go pominąć!'
+          },
+          {
+            text: 'Całka z funkcji wykładniczej i logarytmu:',
+            formula: '\\int e^x\\,dx = e^x + C \\qquad \\int \\frac{1}{x}\\,dx = \\ln|x| + C',
+            explanation: 'Funkcja e^x jest "stała" na całkowanie — jej całka to ona sama. Przypadek 1/x uzupełnia wzór potęgowy dla n=-1.'
+          },
+          {
+            text: 'Własność liniowości całki — bardzo przydatna przy obliczeniach:',
+            formula: '\\int [a \\cdot f(x) + b \\cdot g(x)]\\,dx = a\\int f(x)\\,dx + b\\int g(x)\\,dx',
+            explanation: 'Stałe można wynosić przed znak całki, a całkę sumy rozbijamy na sumę całek.'
+          }
+        ],
+        tasks: [
+          { type:'input', q:'Oblicz: $\\int \\cos x \\, dx$ (bez C)', answer:'sinx', hint:'∫cos x dx = sin x + C' },
+          { type:'mcq', q:'Jaki jest wynik $\\int \\sin x \\, dx$?', options:['cos x + C','-cos x + C','sin x + C','-sin x + C'], correct:1, hint:'Pamiętaj o znaku minus! Pochodna (-cos x) = sin x.' },
+          { type:'input', q:'Oblicz: $\\int e^x \\, dx$ (bez C)', answer:'e^x', hint:'Funkcja e^x jest swoją własną całką!' },
+          { type:'mcq', q:'Co wynosi $\\int \\frac{1}{x} dx$?', options:['1/x² + C','ln x + C','ln|x| + C','e^x + C'], correct:2, hint:'Musimy pisać wartość bezwzględną: ln|x|, bo logarytm z liczby ujemnej nie istnieje.' },
+          { type:'input', q:'Oblicz: $\\int 3\\cos x \\, dx$ (bez C)', answer:'3sinx', hint:'Stałą 3 wynosimy przed całkę: 3·sin x' },
+          { type:'mcq', q:'Jaki jest wynik $\\int (e^x + \\cos x)\\, dx$?', options:['e^x + sin x + C','e^x - sin x + C','e^x + cos x + C','2e^x + C'], correct:0, hint:'Rozbijamy: ∫e^x dx + ∫cos x dx = e^x + sin x + C' },
+          { type:'input', q:'Oblicz: $\\int 5e^x \\, dx$ (bez C)', answer:'5e^x', hint:'5·∫e^x dx = 5e^x' },
+          { type:'mcq', q:'Ile wynosi $\\int (2\\sin x + 3\\cos x)\\,dx$?', options:['-2cos x + 3sin x + C','2cos x + 3sin x + C','-2cos x - 3sin x + C','2sin x - 3cos x + C'], correct:0, hint:'∫2sin x dx = -2cos x; ∫3cos x dx = 3sin x' },
+          { type:'input', q:'Oblicz: $\\int (x^2 + e^x) \\, dx$ (bez C, format: x^3/3+e^x)', answer:'x^3/3+e^x', hint:'∫x² dx + ∫e^x dx = x³/3 + e^x' },
+          { type:'mcq', q:'Własność liniowości pozwala:', options:['Mnożyć całki','Wynosić stałe przed całkę i rozbijać sumy','Tylko całkować trygonometrię','Usuwać stałą C'], correct:1, hint:'Liniowość: ∫[af+bg]dx = a∫f dx + b∫g dx' }
+        ]
+      },
+      // ---- LEKCJA 3 ----
+      {
+        id: 'calki-3',
+        title: 'Całkowanie przez podstawienie',
+        subtitle: 'Metoda substytucji (u-substitution)',
+        theory: [
+          {
+            text: 'Metoda podstawienia pozwala uprościć całkę poprzez zamianę zmiennej. Jeśli całka ma postać f(g(x))·g\'(x), podstawiamy u = g(x):',
+            formula: '\\int f(g(x)) \\cdot g\'(x)\\,dx = \\int f(u)\\,du \\quad \\text{gdzie } u = g(x)',
+            explanation: 'Kluczem jest rozpoznanie złożenia funkcji i pochodnej funkcji wewnętrznej.'
+          },
+          {
+            text: 'Przykład: oblicz $\\int 2x \\cdot e^{x^2} dx$. Podstawiamy u = x², więc du = 2x dx:',
+            formula: '\\int 2x \\cdot e^{x^2}\\,dx = \\int e^u\\,du = e^u + C = e^{x^2} + C',
+            explanation: 'Po całkowaniu zawsze wracamy do pierwotnej zmiennej x!'
+          },
+          {
+            text: 'Schemat postępowania przy metodzie podstawienia:',
+            formula: '1.\\; u = g(x) \\quad 2.\\; du = g\'(x)dx \\quad 3.\\; \\int f(u)\\,du \\quad 4.\\; \\text{wróć do } x',
+            explanation: 'Pamiętaj: krok 4 jest obowiązkowy — wynik musi być funkcją zmiennej oryginalnej.'
+          }
+        ],
+        tasks: [
+          { type:'mcq', q:'Przy obliczaniu $\\int 3x^2 \\cos(x^3)\\, dx$ jakie podstawienie wybieramy?', options:['u = cos x','u = x²','u = x³','u = 3x²'], correct:2, hint:'g(x) = x³, bo g\'(x) = 3x² jest widoczne w całce.' },
+          { type:'mcq', q:'Dla $\\int 2x \\cdot (x^2+1)^5 \\, dx$ z podstawieniem u = x²+1, du =?', options:['du = 2 dx','du = 2x dx','du = x² dx','du = 5x dx'], correct:1, hint:'Różniczkujemy u = x²+1: du/dx = 2x, więc du = 2x dx.' },
+          { type:'input', q:'Oblicz $\\int 2x \\cdot e^{x^2} \\, dx$. Wynik (bez C):', answer:'e^x^2', hint:'u = x², du = 2x dx → ∫e^u du = e^u = e^(x²)' },
+          { type:'mcq', q:'Jaki jest wynik $\\int \\frac{2x}{x^2+1}\\,dx$?', options:['2ln|x| + C','ln(x²+1) + C','2x·ln x + C','1/(x²+1) + C'], correct:1, hint:'u = x²+1, du = 2x dx → ∫(1/u)du = ln|u| = ln(x²+1)' },
+          { type:'mcq', q:'Po zastosowaniu podstawienia u = sin x, du = ?', options:['du = sin x dx','du = cos x dx','du = -cos x dx','du = tan x dx'], correct:1, hint:'Pochodna sin x to cos x, więc du = cos x dx.' },
+          { type:'mcq', q:'Wynik $\\int \\cos x \\cdot \\sin^4 x \\, dx$ (podstawienie u = sin x):', options:['sin⁵x/5 + C','cos⁵x/5 + C','4sin³x + C','sin⁴x + C'], correct:0, hint:'u = sin x, du = cos x dx → ∫u⁴du = u⁵/5 = sin⁵x/5' },
+          { type:'input', q:'Oblicz $\\int (2x+1) \\cdot (x^2+x)^3 \\, dx$ z u=x²+x. Wynik (bez C, format: (x^2+x)^4/4):', answer:'(x^2+x)^4/4', hint:'du = (2x+1)dx → ∫u³du = u⁴/4 = (x²+x)⁴/4' },
+          { type:'mcq', q:'Dlaczego po całkowaniu musimy wrócić do zmiennej x?', options:['To nie jest konieczne','Bo wynik musi być funkcją zmiennej oryginalnej','Bo u jest zawsze równe 0','Bo całka nie istnieje w u'], correct:1, hint:'Podstawiamy tylko pomocniczo. Ostateczna odpowiedź musi być w zmiennej x (lub oryginalnej).' },
+          { type:'mcq', q:'Dla $\\int e^{3x} dx$ z u=3x, du=3dx, wynik to:', options:['e^{3x} + C','e^{3x}/3 + C','3e^{3x} + C','e^x/3 + C'], correct:1, hint:'∫e^u (du/3) = (1/3)∫e^u du = e^u/3 = e^(3x)/3' },
+          { type:'mcq', q:'Metoda podstawienia jest przydatna gdy całka zawiera:', options:['Tylko wielomiany','Złożenie funkcji f(g(x)) z pochodną g\'(x)','Tylko sinusy','Tylko stałe'], correct:1, hint:'Szukamy wzorca: f(g(x))·g\'(x) dx — to sygnał do podstawienia u = g(x).' }
+        ]
+      },
+      // ---- LEKCJA 4 ----
+      {
+        id:'calki-4',
+        title:'Całkowanie przez części',
+        subtitle:'Metoda ∫u dv = uv − ∫v du',
+        theory:[
+          {
+            text:'Całkowanie przez części to technika zamieniająca trudną całkę iloczynu dwóch funkcji na (mam nadzieję) prostszą. Wzór wyprowadza się z reguły iloczynu dla pochodnych:',
+            formula:'\\int u\\,dv = u \\cdot v - \\int v\\,du',
+            explanation:'Wybieramy u i dv tak, by ∫v du była łatwiejsza niż wyjściowa całka. Skrót "LIATE" pomaga wybrać u: Logarytm, Odwrotna trygon., Algebraiczna (wielomian), Trygonometryczna, Wykładnicza — im wyżej na liście, tym lepsze u.'
+          },
+          {
+            text:'Przykład: $\\int x e^x dx$. Wybieramy $u = x$ (algebraiczna), $dv = e^x dx$:',
+            formula:'u = x,\\; du = dx,\\; dv = e^x dx,\\; v = e^x \\implies \\int x e^x dx = x e^x - \\int e^x dx = x e^x - e^x + C',
+            explanation:'Sprawdzamy: pochodna $(xe^x - e^x)\' = e^x + xe^x - e^x = xe^x$ ✓'
+          },
+          {
+            text:'Czasem metodę stosujemy dwukrotnie lub całka "wraca" — wtedy przenosimy ją na lewą stronę:',
+            formula:'\\int e^x \\sin x\\,dx = e^x \\sin x - e^x \\cos x - \\int e^x \\sin x\\,dx \\implies 2\\int e^x \\sin x\\,dx = e^x(\\sin x - \\cos x)',
+            explanation:'Całka po prawej jest identyczna z wyjściową — przenosimy ją algebraicznie i dzielimy przez 2.'
+          }
+        ],
+        tasks:[
+          {type:'mcq', q:'Wzór na całkowanie przez części to:', options:['∫uv dx = u\'v + uv\'','∫u dv = uv − ∫v du','∫u dv = uv + ∫v du','∫u dv = u²/2 − v'], correct:1, hint:'Zapamiętaj: ∫u dv = uv − ∫v du (wynik minus całka).'},
+          {type:'mcq', q:'Dla $\\int x \\cos x\\,dx$ wybieramy $u = x$, $dv = \\cos x\\,dx$. Ile wynosi $v$?', options:['sin x','-sin x','cos x','-cos x'], correct:0, hint:'v = ∫cos x dx = sin x.'},
+          {type:'mcq', q:'Jaki jest wynik $\\int x e^x dx$?', options:['xe^x + C','xe^x - e^x + C','xe^x + e^x + C','x²e^x/2 + C'], correct:1, hint:'∫xe^x dx = xe^x − ∫e^x dx = xe^x − e^x + C.'},
+          {type:'mcq', q:'Dla $\\int \\ln x\\,dx$ wybieramy $u = \\ln x$, $dv = dx$. Wynik to:', options:['x ln x + C','x ln x − x + C','ln²x/2 + C','1/x + C'], correct:1, hint:'du = dx/x, v = x → x·ln x − ∫x·(1/x)dx = x ln x − x + C.'},
+          {type:'mcq', q:'Skrót LIATE pomaga:', options:['Wybierać granice całkowania','Wybierać funkcję u przy całkowaniu przez części','Rozkładać na ułamki proste','Obliczać całki oznaczone'], correct:1, hint:'LIATE: Logarytm, Odwrotna trygon., Algebraiczna, Trygonometryczna, Wykładnicza — wybieramy u.'},
+          {type:'input', q:'Oblicz $\\int x\\sin x\\,dx$. Wynik (format: -xcosx+sinx):', answer:'-xcosx+sinx', hint:'u=x, dv=sin x dx → v=-cos x. Wynik: -x cos x + ∫cos x dx = -x cos x + sin x + C.'},
+          {type:'mcq', q:'Dlaczego całka $\\int e^x \\sin x\\,dx$ wymaga dwukrotnego całkowania przez części?', options:['Bo e^x jest zbyt trudna','Bo obie funkcje nie upraszczają się po jednym kroku','Bo brak wzoru na e^x','To nieprawda — wystarczy raz'], correct:1, hint:'Po pierwszym zastosowaniu wzoru dostajemy całkę tego samego typu — trzeba drugi raz i przenieść algebraicznie.'},
+          {type:'mcq', q:'Jaki jest wynik $\\int x^2 e^x dx$?', options:['x²e^x − 2xe^x + 2e^x + C','x²e^x + C','x²e^x/2 + C','2xe^x + C'], correct:0, hint:'Stosujemy metodę dwukrotnie: ∫x²eˣdx = x²eˣ − 2∫xeˣdx = x²eˣ − 2(xeˣ − eˣ) + C.'},
+          {type:'mcq', q:'Wynik $\\int \\ln x\\,dx$ to:', options:['1/x + C','x/ln x + C','x ln x − x + C','ln²x + C'], correct:2, hint:'Klasyczny wynik: x ln x − x + C. Sprawdź różniczkując: (x ln x − x)\' = ln x + 1 − 1 = ln x ✓.'},
+          {type:'mcq', q:'Całkowanie przez części jest szczególnie użyteczne gdy całka zawiera:', options:['Tylko trygonometrię','Iloczyn dwóch "różnych typem" funkcji','Tylko wielomiany','Funkcje wymierne'], correct:1, hint:'Wzorzec: iloczyn wielomianu z log/trig/exp — typowy kandydat do całkowania przez części.'}
+        ]
+      },
+      // ---- LEKCJA 5 ----
+      {
+        id:'calki-5',
+        title:'Całki funkcji trygonometrycznych',
+        subtitle:'Wzory redukcyjne i tożsamości',
+        theory:[
+          {
+            text:'Do całkowania potęg sinusa i cosinusa używamy tożsamości trygonometrycznych obniżających stopień. Kluczowe wzory redukcyjne:',
+            formula:'\\sin^2 x = \\frac{1 - \\cos 2x}{2} \\qquad \\cos^2 x = \\frac{1 + \\cos 2x}{2}',
+            explanation:'Wzory te zastępują kwadrat funkcji wyrażeniem liniowym względem cos 2x — znacznie łatwiejszym do całkowania.'
+          },
+          {
+            text:'Całki postaci $\\int \\sin^m x \\cos^n x\\,dx$: gdy jeden wykładnik jest nieparzysty, wydzielamy jeden czynnik i stosujemy podstawienie. Np. $\\int \\sin^3 x\\,dx$:',
+            formula:'\\int \\sin^3 x\\,dx = \\int \\sin^2 x \\cdot \\sin x\\,dx = \\int (1-\\cos^2 x)\\sin x\\,dx',
+            explanation:'Podstawiamy u = cos x, du = −sin x dx → −∫(1−u²)du = −u + u³/3 = −cos x + cos³x/3 + C.'
+          },
+          {
+            text:'Ważne wzory gotowe do użycia:',
+            formula:'\\int \\tan x\\,dx = -\\ln|\\cos x| + C \\qquad \\int \\frac{1}{\\cos^2 x}dx = \\tan x + C',
+            explanation:'Wzór na ∫tan x dx wyprowadzamy przez podstawienie u = cos x, wzór na 1/cos²x to pochodna tangensa.'
+          }
+        ],
+        tasks:[
+          {type:'mcq', q:'Jaki wzór redukcyjny zastosujemy do $\\int \\sin^2 x\\,dx$?', options:['sin²x = 1 − cos²x','sin²x = (1 − cos 2x)/2','sin²x = sin x · sin x (bez wzoru)','sin²x = 1/2'], correct:1, hint:'Wzór obniżający stopień: sin²x = (1 − cos 2x)/2.'},
+          {type:'mcq', q:'Wynik $\\int \\sin^2 x\\,dx$ to:', options:['−cos x + C','x/2 − sin(2x)/4 + C','sin³x/3 + C','−2sin x + C'], correct:1, hint:'∫(1−cos2x)/2 dx = x/2 − sin(2x)/4 + C.'},
+          {type:'mcq', q:'Wynik $\\int \\cos^2 x\\,dx$ to:', options:['sin x cos x + C','x/2 + sin(2x)/4 + C','cos³x/3 + C','sin²x/2 + C'], correct:1, hint:'∫(1+cos2x)/2 dx = x/2 + sin(2x)/4 + C.'},
+          {type:'input', q:'Oblicz $\\int \\frac{1}{\\cos^2 x}\\,dx$ (bez C):', answer:'tanx', hint:'To pochodna tan x — wynik to tan x.'},
+          {type:'mcq', q:'Do $\\int \\sin^3 x\\,dx$ wydzielamy sin x i zamieniamy sin² x na:', options:['cos²x','1 − cos²x','1 + cos²x','tan²x'], correct:1, hint:'Korzystamy z jedynki trygonometrycznej: sin²x = 1 − cos²x.'},
+          {type:'mcq', q:'Wynik $\\int \\tan x\\,dx$ to:', options:['1/cos²x + C','−ln|cos x| + C','ln|sin x| + C','tan²x/2 + C'], correct:1, hint:'Podstawienie u = cos x daje −∫du/u = −ln|u| = −ln|cos x|.'},
+          {type:'mcq', q:'$\\int \\sin x \\cos x\\,dx$ najprościej obliczymy przez:', options:['Całkowanie przez części','Wzór sin(2x) = 2sin x cos x','Podstawienie u = sin²x','Oba b i c dają ten sam wynik'], correct:3, hint:'sin x cos x = sin(2x)/2 → ∫sin(2x)/2 dx = −cos(2x)/4; lub u=sin x → u²/2. Oba poprawne!'},
+          {type:'input', q:'Oblicz $\\int \\cos x\\,dx$ (bez C):', answer:'sinx', hint:'Podstawowy wzór: ∫cos x dx = sin x.'},
+          {type:'mcq', q:'$\\int \\sin^2 x \\cos x\\,dx$ — jakie podstawienie zastosujemy?', options:['u = sin x','u = cos x','u = x²','u = sin x cos x'], correct:0, hint:'u = sin x, du = cos x dx → ∫u² du = u³/3 = sin³x/3 + C.'},
+          {type:'mcq', q:'Tożsamość $\\sin^2 x + \\cos^2 x = 1$ nazywamy:', options:['Wzorem Eulera','Jedynką trygonometryczną','Wzorem de Moivre\'a','Tożsamością Pitagorasa w trygonometrii'], correct:1, hint:'Jedynka trygonometryczna — fundament wielu przekształceń.'}
+        ]
+      },
+      // ---- LEKCJA 6 ----
+      {
+        id:'calki-6',
+        title:'Całki funkcji wymiernych',
+        subtitle:'Rozkład na ułamki proste',
+        theory:[
+          {
+            text:'Funkcję wymierną $\\frac{P(x)}{Q(x)}$ całkujemy przez rozkład mianownika na czynniki i rozpisanie na ułamki proste. Gdy stopień licznika ≥ stopień mianownika, najpierw dzielimy wielomiany.',
+            formula:'\\frac{A}{x - a} + \\frac{B}{x - b} = \\frac{P(x)}{(x-a)(x-b)}',
+            explanation:'Wyznaczamy A, B podstawiając x = a lub x = b (metoda Heaviside\'a) albo porównując współczynniki.'
+          },
+          {
+            text:'Przykład: rozłóż $\\frac{1}{(x-1)(x+2)}$ na ułamki proste:',
+            formula:'\\frac{1}{(x-1)(x+2)} = \\frac{A}{x-1} + \\frac{B}{x+2} \\implies A = \\tfrac{1}{3},\\; B = -\\tfrac{1}{3}',
+            explanation:'A: podstaw x=1 → 1/3. B: podstaw x=−2 → −1/3. Całka = (1/3)ln|x−1| − (1/3)ln|x+2| + C.'
+          },
+          {
+            text:'Gdy mianownik ma czynnik kwadratowy nierozkładalny $(x^2 + px + q)$, stosujemy ułamek z licznikiem liniowym:',
+            formula:'\\frac{Ax + B}{x^2 + px + q} \\quad \\text{całkujemy przez uzupełnienie do kwadratu lub wzór } \\arctan',
+            explanation:'Wzór: ∫dx/(x²+a²) = (1/a)arctan(x/a) + C — bardzo ważny wzór tablicowy.'
+          }
+        ],
+        tasks:[
+          {type:'mcq', q:'Kiedy przed rozkładem na ułamki proste musimy wykonać dzielenie wielomianów?', options:['Gdy mianownik jest stopnia 2','Gdy stopień licznika ≥ stopień mianownika','Zawsze','Gdy licznik jest stały'], correct:1, hint:'Ułamek właściwy wymaga stopień licznika < stopień mianownika.'},
+          {type:'mcq', q:'Rozkład $\\frac{1}{(x-2)(x+3)}$ ma postać $\\frac{A}{x-2} + \\frac{B}{x+3}$. Wartość A (podstaw x=2) to:', options:['1/5','−1/5','1','5'], correct:0, hint:'A = 1/(2+3) = 1/5.'},
+          {type:'mcq', q:'Wartość B w poprzednim zadaniu (podstaw x = −3) to:', options:['1/5','−1/5','−1','5'], correct:1, hint:'B = 1/(−3−2) = 1/(−5) = −1/5.'},
+          {type:'input', q:'Oblicz $\\int \\frac{1}{x^2 + 1}\\,dx$ (bez C):', answer:'arctanx', hint:'Wzór tablicowy: ∫dx/(x²+1) = arctan x + C.'},
+          {type:'mcq', q:'$\\int \\frac{1}{x-3}\\,dx$ to:', options:['ln|x| + C','ln|x−3| + C','1/(x−3)² + C','−1/(x−3) + C'], correct:1, hint:'Podstawienie u = x−3, du = dx → ∫du/u = ln|u| = ln|x−3|.'},
+          {type:'mcq', q:'Wzór $\\int \\frac{dx}{x^2 + a^2}$ to:', options:['ln(x²+a²) + C','(1/a)arctan(x/a) + C','arctan(x) + C','a·arctan(ax) + C'], correct:1, hint:'Ważny wzór tablicowy: (1/a)·arctan(x/a) + C.'},
+          {type:'mcq', q:'Ile ułamków prostych pojawi się w rozkładzie $\\frac{1}{x(x-1)(x+2)}$?', options:['2','3','4','1'], correct:1, hint:'Każdy czynnik liniowy daje jeden ułamek prosty → 3 ułamki.'},
+          {type:'mcq', q:'Wynik $\\int \\frac{2x}{x^2+4}\\,dx$ to:', options:['arctan(x/2)+C','ln(x²+4)+C','2arctan(x)+C','x²ln x + C'], correct:1, hint:'Licznik 2x to pochodna mianownika x²+4 → ∫f\'/f dx = ln|f| + C.'},
+          {type:'input', q:'Oblicz $\\int \\frac{1}{2x+1}\\,dx$ (bez C):', answer:'ln|2x+1|/2', hint:'u = 2x+1, du = 2dx → (1/2)∫du/u = (1/2)ln|2x+1|.'},
+          {type:'mcq', q:'Czynnik $(x^2+1)$ w mianowniku jest nierozkładalny nad ℝ, bo:', options:['Stopień parzystu','Jego wyróżnik Δ = −4 < 0','Współczynnik wiodący = 1','Ma postać sumy kwadratów'], correct:1, hint:'Δ = 0² − 4·1·1 = −4 < 0 → brak pierwiastków rzeczywistych → nierozkładalny.'}
+        ]
+      },
+      // ---- LEKCJA 7 ----
+      {
+        id:'calki-7',
+        title:'Całka oznaczona – definicja',
+        subtitle:'Granice całkowania i suma Riemanna',
+        theory:[
+          {
+            text:'Całka oznaczona funkcji f na przedziale [a,b] to granica sum Riemanna — sum pól prostokątów przybliżających pole pod wykresem:',
+            formula:'\\int_a^b f(x)\\,dx = \\lim_{n \\to \\infty} \\sum_{k=1}^{n} f(x_k^*) \\cdot \\Delta x, \\quad \\Delta x = \\frac{b-a}{n}',
+            explanation:'Dzielimy przedział [a,b] na n równych części, na każdej budujemy prostokąt o wysokości f(xₖ*). W granicy n→∞ suma daje dokładne pole.'
+          },
+          {
+            text:'Interpretacja geometryczna: całka oznaczona to pole algebraiczne — pole nad osią x jest dodatnie, pole pod osią x jest ujemne:',
+            formula:'\\int_a^b f(x)\\,dx = P_{\\text{nad}} - P_{\\text{pod}}',
+            explanation:'Gdy funkcja jest nieujemna na [a,b], całka oznaczona = pole obszaru między wykresem a osią x.'
+          },
+          {
+            text:'Podstawowe własności całki oznaczonej:',
+            formula:'\\int_a^a f\\,dx = 0 \\quad \\int_a^b f\\,dx = -\\int_b^a f\\,dx \\quad \\int_a^b f\\,dx = \\int_a^c f\\,dx + \\int_c^b f\\,dx',
+            explanation:'Ostatnia własność (addytywność względem przedziału) jest szczególnie przydatna przy podziale całkowania.'
+          }
+        ],
+        tasks:[
+          {type:'mcq', q:'Co oznacza $\\int_1^3 f(x)\\,dx$?', options:['Pochodną f na [1,3]','Pole algebraiczne pod wykresem f na [1,3]','f(3) − f(1)','Średnią f na [1,3]'], correct:1, hint:'Całka oznaczona = pole algebraiczne (z uwzględnieniem znaku) pod wykresem.'},
+          {type:'mcq', q:'Ile wynosi $\\int_2^2 x^3\\,dx$?', options:['8','0','4','16'], correct:1, hint:'Gdy granice są równe, całka zawsze = 0.'},
+          {type:'mcq', q:'Jak zmieni się wartość $\\int_a^b f\\,dx$ gdy zamienimy granice?', options:['Nie zmieni się','Zmieni znak','Podwoi się','Stanie się 0'], correct:1, hint:'∫ₐᵇ f dx = −∫ᵦᵃ f dx — zamiana granic odwraca znak.'},
+          {type:'mcq', q:'Suma Riemanna przybliża całkę oznaczoną za pomocą:', options:['Trójkątów','Prostokątów','Trapezów (tylko)','Kół'], correct:1, hint:'W podstawowej definicji Riemanna używamy prostokątów (choć trapezy też działają jako aproksymacja).'},
+          {type:'input', q:'Oblicz $\\Delta x$ dla przedziału [0,4] podzielonego na n=8 części:', answer:'0.5', hint:'Δx = (4−0)/8 = 0,5.'},
+          {type:'mcq', q:'Jeśli f(x) ≥ 0 na [a,b], to $\\int_a^b f\\,dx$ jest:', options:['Zawsze 0','Ujemna','Nieujemna','Może być dowolna'], correct:2, hint:'Dla funkcji nieujemnej pole pod wykresem ≥ 0.'},
+          {type:'mcq', q:'Własność addytywności mówi, że $\\int_1^5 f\\,dx =$', options:['∫₁³f dx · ∫₃⁵f dx','∫₁³f dx + ∫₃⁵f dx','∫₁⁵f dx + ∫₃⁵f dx','2·∫₁⁵f dx'], correct:1, hint:'Można rozbić: ∫₁⁵ = ∫₁³ + ∫₃⁵ dla dowolnego punktu podziału c=3.'},
+          {type:'mcq', q:'Gdy f(x) < 0 na całym [a,b], to $\\int_a^b f\\,dx$ jest:', options:['Dodatnia','Zero','Ujemna','Niezdefiniowana'], correct:2, hint:'Pole "pod" osią x liczy się jako ujemne — stąd ujemna wartość całki.'},
+          {type:'input', q:'Ile prostokątów używamy w sumie Riemanna dla n=10?', answer:'10', hint:'Dzielimy na n=10 podprzedziałów, każdy daje jeden prostokąt.'},
+          {type:'mcq', q:'Im większe n w sumie Riemanna, tym przybliżenie jest:', options:['Gorsze','Dokładniejsze','Bez zmian','Zależy od f'], correct:1, hint:'W granicy n→∞ suma Riemanna dąży dokładnie do wartości całki.'}
+        ]
+      },
+      // ---- LEKCJA 8 ----
+      {
+        id:'calki-8',
+        title:'Twierdzenie Newtona–Leibniza',
+        subtitle:'Podstawowe twierdzenie rachunku całkowego',
+        theory:[
+          {
+            text:'Twierdzenie Newtona–Leibniza łączy całkę oznaczoną z funkcją pierwotną — pozwala obliczać całki oznaczone bez sumowania nieskończonych szeregów:',
+            formula:'\\int_a^b f(x)\\,dx = F(b) - F(a) \\quad \\text{gdzie } F\'(x) = f(x)',
+            explanation:'Wystarczy znaleźć dowolną funkcję pierwotną F, obliczyć jej wartości w granicach i odjąć. Stała C znika przy odejmowaniu!'
+          },
+          {
+            text:'Notacja: zamiast $F(b) - F(a)$ piszemy $\\Big[F(x)\\Big]_a^b$. Przykład: $\\int_0^2 x^2\\,dx$:',
+            formula:'\\int_0^2 x^2\\,dx = \\left[\\frac{x^3}{3}\\right]_0^2 = \\frac{8}{3} - 0 = \\frac{8}{3}',
+            explanation:'Obliczamy F(2) = 8/3 i F(0) = 0, wynik to różnica.'
+          },
+          {
+            text:'Drugie twierdzenie (o pochodnej całki z górną granicą) — funkcja G(x) = ∫ₐˣ f(t) dt jest różniczkowalna i:',
+            formula:'G\'(x) = \\frac{d}{dx}\\int_a^x f(t)\\,dt = f(x)',
+            explanation:'Różniczkowanie i całkowanie są wzajemnie odwrotne — to fundament całego rachunku różniczkowego i całkowego.'
+          }
+        ],
+        tasks:[
+          {type:'mcq', q:'Twierdzenie Newtona–Leibniza mówi, że $\\int_a^b f\\,dx =$', options:['F(a) − F(b)','F(b) − F(a)','F(b) + F(a)','f(b) − f(a)'], correct:1, hint:'Zawsze: górna granica minus dolna, F(b) − F(a).'},
+          {type:'input', q:'Oblicz $\\int_0^1 x\\,dx$. Wynik (jako ułamek, np. 1/2):', answer:'1/2', hint:'[x²/2]₀¹ = 1/2 − 0 = 1/2.'},
+          {type:'mcq', q:'Oblicz $\\int_1^3 2x\\,dx$:', options:['4','8','6','12'], correct:1, hint:'[x²]₁³ = 9 − 1 = 8.'},
+          {type:'input', q:'Oblicz $\\int_0^\\pi \\sin x\\,dx$:', answer:'2', hint:'[−cos x]₀^π = −cos π − (−cos 0) = 1 + 1 = 2.'},
+          {type:'mcq', q:'Dlaczego stała C znika w twierdzeniu N–L?', options:['Bo C = 0 zawsze','Bo C − C = 0 przy odejmowaniu F(b) − F(a)','Bo całki oznaczone nie mają C','Bo stosujemy inną funkcję pierwotną'], correct:1, hint:'F(b)+C − (F(a)+C) = F(b) − F(a). Stała się skraca!'},
+          {type:'mcq', q:'Oblicz $\\int_0^1 e^x\\,dx$:', options:['e','e − 1','1','e + 1'], correct:1, hint:'[e^x]₀¹ = e¹ − e⁰ = e − 1.'},
+          {type:'input', q:'Oblicz $\\int_1^2 \\frac{1}{x}\\,dx$ (zostaw jako ln):', answer:'ln2', hint:'[ln|x|]₁² = ln 2 − ln 1 = ln 2 − 0 = ln 2.'},
+          {type:'mcq', q:'$\\frac{d}{dx}\\int_0^x \\cos t\\,dt =$', options:['sin x','cos x','−sin x','0'], correct:1, hint:'Drugie twierdzenie: pochodna całki z górną granicą x to wartość podcałkowa w x: cos x.'},
+          {type:'mcq', q:'Oblicz $\\int_{-1}^{1} x^3\\,dx$:', options:['2','1/2','0','−1/2'], correct:2, hint:'x³ jest funkcją nieparzystą, całkujemy na przedziale symetrycznym → wynik 0.'},
+          {type:'input', q:'Oblicz $\\int_0^2 3x^2\\,dx$:', answer:'8', hint:'[x³]₀² = 8 − 0 = 8.'}
+        ]
+      },
+      // ---- LEKCJA 9 ----
+      {
+        id:'calki-9',
+        title:'Obliczanie pól płaskich',
+        subtitle:'Zastosowania geometryczne całki oznaczonej',
+        theory:[
+          {
+            text:'Pole obszaru ograniczonego wykresem $y = f(x)$ i osią x na $[a,b]$ obliczamy całkując wartość bezwzględną:',
+            formula:'P = \\int_a^b |f(x)|\\,dx',
+            explanation:'Gdy f zmienia znak na przedziale, musimy podzielić na podprzedziały (w miejscach zerowych) i sumować pola z właściwymi znakami.'
+          },
+          {
+            text:'Pole między dwoma wykresami $y = f(x)$ i $y = g(x)$, gdzie $f(x) \\geq g(x)$ na $[a,b]$:',
+            formula:'P = \\int_a^b [f(x) - g(x)]\\,dx',
+            explanation:'Granice a, b to często punkty przecięcia obu wykresów — wyznaczamy je z równania f(x) = g(x).'
+          },
+          {
+            text:'Przykład: pole między parabolą $y = x^2$ a prostą $y = x$ na odcinku między ich przecięciami:',
+            formula:'x^2 = x \\implies x = 0,\\, x = 1 \\implies P = \\int_0^1 (x - x^2)\\,dx = \\left[\\frac{x^2}{2} - \\frac{x^3}{3}\\right]_0^1 = \\frac{1}{6}',
+            explanation:'Na [0,1]: x ≥ x², więc odejmujemy niższą (x²) od wyższej (x). Wynik: 1/2 − 1/3 = 1/6.'
+          }
+        ],
+        tasks:[
+          {type:'mcq', q:'Pole pod wykresem $f(x) = x^2$ na $[0,3]$ to:', options:['6','9','9/1','9'], correct:1, hint:'∫₀³ x² dx = [x³/3]₀³ = 9.'},
+          {type:'input', q:'Oblicz pole pod $f(x) = 2x$ na $[0, 4]$:', answer:'16', hint:'∫₀⁴ 2x dx = [x²]₀⁴ = 16.'},
+          {type:'mcq', q:'Gdy $f(x) < 0$ na $[a,b]$, pole geometryczne (dodatnie) obliczamy jako:', options:['∫ₐᵇ f dx','−∫ₐᵇ f dx','∫ₐᵇ f² dx','|∫ₐᵇ f dx| (tylko gdy f stały znak)'], correct:1, hint:'Dla f < 0 całka jest ujemna, więc mnożymy przez −1 by dostać dodatnie pole.'},
+          {type:'mcq', q:'Punkty przecięcia $y = x$ i $y = x^2$ to:', options:['x = 0 i x = 2','x = 0 i x = 1','x = 1 i x = 2','x = −1 i x = 1'], correct:1, hint:'x = x² → x(x−1) = 0 → x = 0 lub x = 1.'},
+          {type:'input', q:'Pole między $y = x$ a $y = x^2$ na $[0,1]$ (wynik jako ułamek):', answer:'1/6', hint:'∫₀¹(x − x²)dx = [x²/2 − x³/3]₀¹ = 1/2 − 1/3 = 1/6.'},
+          {type:'mcq', q:'Pole między $y = \\sqrt{x}$ a $y = x$ na $[0,1]$ — która funkcja jest wyżej?', options:['y = x','y = √x','Są równe','Zależy od x'], correct:1, hint:'Dla 0 < x < 1: √x > x (np. √0,25 = 0,5 > 0,25).'},
+          {type:'mcq', q:'Oblicz pole między $y = 4$ a $y = x^2$ (przecięcia: x = ±2):', options:['16/3','32/3','8','16'], correct:1, hint:'∫₋₂² (4−x²) dx = [4x − x³/3]₋₂² = (8−8/3) − (−8+8/3) = 32/3.'},
+          {type:'mcq', q:'Jeśli $f$ zmienia znak na $[a,b]$ w punkcie $c$, pole geometryczne to:', options:['∫ₐᵇ f dx','|∫ₐᵇ f dx|','∫ₐᶜ f dx − ∫ᶜᵇ f dx','∫ₐᶜ f dx + |∫ᶜᵇ f dx|'], correct:3, hint:'Dzielimy na dwa podprzedziały i sumujemy pola bezwzględne każdego.'},
+          {type:'input', q:'Pole trójkąta pod $y = 2−x$ na $[0,2]$ (całka):', answer:'2', hint:'∫₀²(2−x)dx = [2x − x²/2]₀² = 4 − 2 = 2.'},
+          {type:'mcq', q:'Pole obszaru zamkniętego = całka z różnicy funkcji, gdzie odejmujemy:', options:['Funkcję o większych wartościach','Funkcję o mniejszych wartościach','Zawsze funkcję dolną od górnej','b i c są tym samym'], correct:3, hint:'Odejmujemy zawsze dolną (mniejszą) od górnej (większej): ∫(f_górna − f_dolna)dx.'}
+        ]
+      },
+      // ---- LEKCJA 10 ----
+      {
+        id:'calki-10',
+        title:'Całki niewłaściwe I rodzaju',
+        subtitle:'Nieskończone granice całkowania',
+        theory:[
+          {
+            text:'Całka niewłaściwa I rodzaju ma co najmniej jedną nieskończoną granicę. Definiujemy ją jako granicę całki właściwej:',
+            formula:'\\int_a^{+\\infty} f(x)\\,dx = \\lim_{b \\to +\\infty} \\int_a^b f(x)\\,dx',
+            explanation:'Jeśli ta granica istnieje i jest skończona — całka jest zbieżna. W przeciwnym razie — rozbieżna.'
+          },
+          {
+            text:'Kluczowy przykład — całka z $x^{-p}$ na $[1, +\\infty)$:',
+            formula:'\\int_1^{+\\infty} \\frac{1}{x^p}\\,dx = \\begin{cases} \\frac{1}{p-1} & p > 1 \\text{ (zbieżna)} \\\\ +\\infty & p \\leq 1 \\text{ (rozbieżna)} \\end{cases}',
+            explanation:'Dla p=1: ∫1/x dx = ln x → ∞. Dla p=2: [−1/x]₁^∞ = 0 − (−1) = 1 (zbieżna!).'
+          },
+          {
+            text:'Przykład: $\\int_0^{+\\infty} e^{-x}\\,dx$',
+            formula:'\\int_0^{+\\infty} e^{-x}\\,dx = \\lim_{b\\to+\\infty} \\left[-e^{-x}\\right]_0^b = \\lim_{b\\to+\\infty}(-e^{-b} + 1) = 0 + 1 = 1',
+            explanation:'e^{-b} → 0 gdy b → +∞, więc całka jest zbieżna i równa 1.'
+          }
+        ],
+        tasks:[
+          {type:'mcq', q:'Całka $\\int_1^{+\\infty} \\frac{1}{x^2}\\,dx$ jest:', options:['Rozbieżna','Zbieżna i = 1','Zbieżna i = 1/2','Zbieżna i = 2'], correct:1, hint:'[−1/x]₁^∞ = 0−(−1) = 1.'},
+          {type:'mcq', q:'Całka $\\int_1^{+\\infty} \\frac{1}{x}\\,dx$ jest:', options:['Zbieżna i = 1','Zbieżna i = ln 2','Rozbieżna','Zbieżna i = e'], correct:2, hint:'[ln x]₁^∞ → +∞ — całka rozbieżna.'},
+          {type:'input', q:'Oblicz $\\int_0^{+\\infty} e^{-x}\\,dx$:', answer:'1', hint:'[−e^{−x}]₀^∞ = 0 − (−1) = 1.'},
+          {type:'mcq', q:'Dla jakich p całka $\\int_1^{+\\infty} x^{-p}\\,dx$ jest zbieżna?', options:['p > 0','p > 1','p ≥ 1','p < 1'], correct:1, hint:'Zbieżna dokładnie dla p > 1.'},
+          {type:'mcq', q:'Jak definiujemy $\\int_a^{+\\infty} f\\,dx$?', options:['f(a) − f(∞)','lim_{b→∞} ∫ₐᵇ f dx','∫ₐ^∞ f dx (wprost)','F(∞) − F(a)'], correct:1, hint:'Przez granicę całki właściwej z górną granicą b → ∞.'},
+          {type:'mcq', q:'Oblicz $\\int_1^{+\\infty} \\frac{1}{x^3}\\,dx$:', options:['1/2','1/3','1','∞'], correct:0, hint:'[−1/(2x²)]₁^∞ = 0 − (−1/2) = 1/2.'},
+          {type:'mcq', q:'Całka $\\int_{-\\infty}^{+\\infty} e^{-x^2}\\,dx$ (całka Gaussa) wynosi:', options:['1','0','√π','π'], correct:2, hint:'Słynny wynik: ∫_{-∞}^{+∞} e^{-x²} dx = √π.'},
+          {type:'input', q:'Oblicz $\\int_2^{+\\infty} \\frac{1}{x^2}\\,dx$:', answer:'1/2', hint:'[−1/x]₂^∞ = 0 − (−1/2) = 1/2.'},
+          {type:'mcq', q:'Całka $\\int_0^{+\\infty} \\cos x\\,dx$ jest:', options:['Zbieżna i = 0','Zbieżna i = 1','Rozbieżna','Zbieżna i = −1'], correct:2, hint:'sin b nie ma granicy gdy b→∞ — całka rozbieżna (oscyluje).'},
+          {type:'mcq', q:'Całka niewłaściwa jest zbieżna, gdy jej granica jest:', options:['Dodatnia','Skończona (istnieje)','Równa 1','Większa niż 0'], correct:1, hint:'Zbieżność = granica istnieje i jest liczbą rzeczywistą (skończoną).'}
+        ]
+      },
+      { id:'calki-11', title:'Całki niewłaściwe II rodzaju', subtitle:'Nieciągłość podcałkowania', theory:[], tasks:[] },
+      { id:'calki-12', title:'Objętość brył obrotowych', subtitle:'Metoda krążków i powłok', theory:[], tasks:[] },
+      { id:'calki-13', title:'Całki podwójne – wstęp', subtitle:'Obszary płaskie, zamiana kolejności', theory:[], tasks:[] },
+      { id:'calki-14', title:'Całki podwójne – obliczenia', subtitle:'Wzory i techniki wyznaczania', theory:[], tasks:[] },
+      { id:'calki-15', title:'Współrzędne biegunowe', subtitle:'Podstawienie biegunowe w całkach', theory:[], tasks:[] },
+      { id:'calki-16', title:'Całki krzywoliniowe', subtitle:'Całkowanie wzdłuż krzywych', theory:[], tasks:[] },
+      { id:'calki-17', title:'Twierdzenie Greena', subtitle:'Całki krzywoliniowe i powierzchniowe', theory:[], tasks:[] },
+      { id:'calki-18', title:'Całki potrójne', subtitle:'Wyznaczanie objętości brył', theory:[], tasks:[] },
+      { id:'calki-19', title:'Zastosowania fizyczne całek', subtitle:'Środek masy, momenty bezwładności', theory:[], tasks:[] },
+      { id:'calki-20', title:'Szeregi a całki – powiązania', subtitle:'Całki i sumy nieskończone', theory:[], tasks:[] }
+    ]
+  },
+  pochodne: {
+    id:'pochodne', title:'Pochodne', icon:'d/dx', desc:'Różniczkowanie od definicji po reguły zaawansowane.',
+    color:'#9f7aea', gradient:'linear-gradient(135deg,#9f7aea,#f687b3)',
+    lessons: Array.from({length:20},(_,i)=>({id:`pochodne-${i+1}`,title:`Lekcja ${i+1}: Pochodne`,subtitle:'Temat lekcji',theory:[],tasks:[]}))
+  },
+  logarytmy: {
+    id:'logarytmy', title:'Logarytmy', icon:'log', desc:'Własności logarytmów i równania logarytmiczne.',
+    color:'#68d391', gradient:'linear-gradient(135deg,#68d391,#63b3ed)',
+    lessons: Array.from({length:20},(_,i)=>({id:`logarytmy-${i+1}`,title:`Lekcja ${i+1}: Logarytmy`,subtitle:'Temat lekcji',theory:[],tasks:[]}))
+  },
+  macierze: {
+    id:'macierze', title:'Macierze', icon:'[ ]', desc:'Algebara liniowa: macierze, wyznaczniki, układy równań.',
+    color:'#f6d860', gradient:'linear-gradient(135deg,#f6d860,#fc8181)',
+    lessons: Array.from({length:20},(_,i)=>({id:`macierze-${i+1}`,title:`Lekcja ${i+1}: Macierze`,subtitle:'Temat lekcji',theory:[],tasks:[]}))
+  },
+  nierownosci: {
+    id:'nierownosci',
+    title:'Nierówności',
+    icon:'≤',
+    desc:'Od nierówności liniowych po układy i nierówności z wartością bezwzględną.',
+    color:'#f6ad55',
+    gradient:'linear-gradient(135deg,#f6ad55,#fc8181)',
+    lessons: [
+      // ---- LEKCJA 1 ----
+      {
+        id:'nierownosci-1',
+        title:'Pojęcie nierówności i notacja',
+        subtitle:'Definicja, symbole i oś liczbowa',
+        theory:[
+          {
+            text:'Nierówność to zdanie matematyczne stwierdzające, że jedna wielkość jest mniejsza lub większa od drugiej. Używamy czterech symboli podstawowych:',
+            formula:'a < b \\quad a > b \\quad a \\leq b \\quad a \\geq b',
+            explanation:'Czytamy odpowiednio: "a mniejsze od b", "a większe od b", "a mniejsze lub równe b", "a większe lub równe b".'
+          },
+          {
+            text:'Rozwiązaniem nierówności jest zbiór wszystkich wartości zmiennej spełniających warunek. Zapisujemy go jako przedział lub za pomocą symboli teorii mnogości:',
+            formula:'x > 3 \\implies x \\in (3, +\\infty)',
+            explanation:'Nawias okrągły ( oznacza koniec otwarty (liczba nie należy do zbioru), nawias kwadratowy [ oznacza koniec zamknięty (liczba należy).'
+          },
+          {
+            text:'Na osi liczbowej koniec otwarty rysujemy jako kółko puste ○, koniec zamknięty jako kółko pełne ●. Przykład: rozwiązanie $x \\leq 5$ zaznaczamy strzałką w lewo od ●5.',
+            formula:'x \\leq 5 \\iff x \\in (-\\infty,\\, 5]',
+            explanation:'Przedziały można też zapisywać w notacji zbiorowej: {x ∈ ℝ : x ≤ 5}.'
+          }
+        ],
+        tasks:[
+          {type:'mcq', q:'Jak zapisać przedziałowo zbiór rozwiązań $x > 7$?', options:['[7, +∞)','(7, +∞)','(-∞, 7)','(-∞, 7]'], correct:1, hint:'x > 7 to koniec otwarty — używamy nawiasu okrągłego przy 7.'},
+          {type:'mcq', q:'Który symbol oznacza "mniejsze lub równe"?', options:['<','≥','≤','>'], correct:2, hint:'≤ to "less than or equal to" — linia pod symbolem nierówności.'},
+          {type:'input', q:'Zapisz słownie: $x \\in (-\\infty, 3)$. Wpisz odpowiadającą nierówność (np. x<3):', answer:'x<3', hint:'Nawias okrągły przy 3 oznacza koniec otwarty: x < 3.'},
+          {type:'mcq', q:'Jak zapisać $x \\geq -2$ jako przedział?', options:['(-2, +∞)','[-2, +∞)','(-∞, -2]','(-∞, -2)'], correct:1, hint:'≥ to koniec zamknięty — nawias kwadratowy [-2, ...).'},
+          {type:'mcq', q:'Liczba 5 należy do przedziału $(5, 10)$?', options:['Tak','Nie','Tylko gdy x = 5','Zależy od kontekstu'], correct:1, hint:'Nawias okrągły przy 5 oznacza, że 5 NIE należy do przedziału.'},
+          {type:'input', q:'Przedział $[-3, +\\infty)$ odpowiada nierówności (format: x>=-3):', answer:'x>=-3', hint:'Nawias kwadratowy przy -3 → x ≥ -3.'},
+          {type:'mcq', q:'Jaki jest zapis $-1 < x \\leq 4$ jako przedział?', options:['[-1, 4]','(-1, 4]','[-1, 4)','(-1, 4)'], correct:1, hint:'-1 — otwarte (okrągłe), 4 — zamknięte (kwadratowe).'},
+          {type:'mcq', q:'Kółko puste ○ na osi liczbowej oznacza:', options:['Koniec zamknięty','Koniec otwarty','Punkt należy do zbioru','Nieskończoność'], correct:1, hint:'Puste kółko = punkt NIE należy; pełne kółko = punkt należy.'},
+          {type:'input', q:'Jak zapisać "$x$ należy do przedziału otwartego od -5 do 5"? (format: -5<x<5):', answer:'-5<x<5', hint:'Oba końce otwarte: -5 < x < 5.'},
+          {type:'mcq', q:'Który przedział odpowiada nierówności $x < 0$?', options:['[0, +∞)','(0, +∞)','(-∞, 0)','(-∞, 0]'], correct:2, hint:'x < 0 — koniec otwarty przy 0, kierunek w lewo: (-∞, 0).'}
+        ]
+      },
+      // ---- LEKCJA 2 ----
+      {
+        id:'nierownosci-2',
+        title:'Nierówności liniowe jednej zmiennej',
+        subtitle:'Rozwiązywanie i zmiana znaku',
+        theory:[
+          {
+            text:'Nierówność liniową rozwiązujemy analogicznie do równania — wykonując te same operacje na obu stronach. Kluczowa różnica: mnożenie lub dzielenie przez liczbę ujemną odwraca znak nierówności!',
+            formula:'\\text{Jeśli } a < b \\text{ i } c < 0, \\text{ to } ac > bc',
+            explanation:'To najczęstszy błąd uczniów — pamiętaj, by przy mnożeniu/dzieleniu przez ujemną liczbę odwrócić znak < na > (lub ≤ na ≥).'
+          },
+          {
+            text:'Przykład rozwiązania: $3x - 6 > 9$',
+            formula:'3x - 6 > 9 \\implies 3x > 15 \\implies x > 5',
+            explanation:'Dodajemy 6 do obu stron, potem dzielimy przez 3 (liczba dodatnia — znak bez zmian).'
+          },
+          {
+            text:'Przykład z odwróceniem znaku: $-2x + 4 \\leq 10$',
+            formula:'-2x + 4 \\leq 10 \\implies -2x \\leq 6 \\implies x \\geq -3',
+            explanation:'Dzielimy przez -2 (ujemna!) — znak ≤ zmienia się na ≥. Wynik: x ∈ [-3, +∞).'
+          }
+        ],
+        tasks:[
+          {type:'input', q:'Rozwiąż: $2x + 4 > 10$. Podaj wynik jako nierówność (np. x>3):', answer:'x>3', hint:'2x > 6 → x > 3'},
+          {type:'mcq', q:'Co się dzieje ze znakiem nierówności przy mnożeniu obu stron przez -1?', options:['Nic się nie zmienia','Znak odwraca się','Nierówność staje się równaniem','Dodajemy 1 do obu stron'], correct:1, hint:'Mnożenie przez ujemną liczbę odwraca kierunek nierówności.'},
+          {type:'input', q:'Rozwiąż: $-3x > 9$. Wynik (np. x<-3):', answer:'x<-3', hint:'Dzielimy przez -3 (ujemna!) → odwracamy znak: x < -3.'},
+          {type:'mcq', q:'Rozwiąż: $5x - 10 \\leq 0$', options:['x ≤ 0','x ≤ 2','x ≥ 2','x ≤ -2'], correct:1, hint:'5x ≤ 10 → x ≤ 2.'},
+          {type:'input', q:'Rozwiąż: $4 - x < 7$. Wynik (np. x>-3):', answer:'x>-3', hint:'-x < 3 → dzielimy przez -1 (odwracamy): x > -3.'},
+          {type:'mcq', q:'Rozwiąż: $-4x + 8 \\geq 0$', options:['x ≥ 2','x ≤ 2','x ≥ -2','x ≤ -2'], correct:1, hint:'-4x ≥ -8 → dzielimy przez -4 (odwrót): x ≤ 2.'},
+          {type:'input', q:'Rozwiąż: $3(x-1) > 6$. Wynik:', answer:'x>3', hint:'3x - 3 > 6 → 3x > 9 → x > 3.'},
+          {type:'mcq', q:'Jakie jest rozwiązanie $2x + 1 < x + 5$?', options:['x < 4','x > 4','x < 6','x > -4'], correct:0, hint:'x < 4 — przenosimy x na lewą stronę: x < 4.'},
+          {type:'input', q:'Rozwiąż: $\\frac{x}{2} \\geq 3$. Wynik:', answer:'x>=6', hint:'Mnożymy obu stronach przez 2 (dodatnia — bez zmiany): x ≥ 6.'},
+          {type:'mcq', q:'Rozwiązanie $1 - 2x > 5$ to:', options:['x > -2','x < -2','x > 2','x < 2'], correct:1, hint:'-2x > 4 → dzielimy przez -2 (odwrót): x < -2.'}
+        ]
+      },
+      // ---- LEKCJA 3 ----
+      {
+        id:'nierownosci-3',
+        title:'Nierówności kwadratowe',
+        subtitle:'Parabola, delta i analiza znaku',
+        theory:[
+          {
+            text:'Nierówność kwadratową $ax^2 + bx + c > 0$ (lub $< 0$) rozwiązujemy w trzech krokach: (1) znajdź miejsca zerowe, (2) naszkicuj parabolę, (3) odczytaj przedział.',
+            formula:'ax^2 + bx + c = 0 \\implies x_{1,2} = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}, \\quad \\Delta = b^2 - 4ac',
+            explanation:'Miejsca zerowe to "granice" przedziałów. Znak trójmianu zależy od ramion paraboli (a > 0: ∪ kształt, a < 0: ∩ kształt).'
+          },
+          {
+            text:'Dla $a > 0$ (parabola otwarta ku górze) trójmian jest ujemny między pierwiastkami:',
+            formula:'a > 0:\\quad ax^2+bx+c < 0 \\iff x \\in (x_1,\\, x_2)',
+            explanation:'Poza pierwiastkami trójmian jest dodatni: x < x₁ lub x > x₂.'
+          },
+          {
+            text:'Przykład: rozwiąż $x^2 - 5x + 6 > 0$. Pierwiastki: x₁ = 2, x₂ = 3. Parabola ∪ (a=1>0), więc wynik to część zewnętrzna:',
+            formula:'x^2 - 5x + 6 > 0 \\iff x \\in (-\\infty, 2) \\cup (3, +\\infty)',
+            explanation:'Sprawdzamy: dla x=0: 0-0+6=6>0 ✓ (0 leży na zewnątrz); dla x=2.5: 6.25-12.5+6=-0.25<0 ✓ (2.5 leży między pierwiastkami).'
+          }
+        ],
+        tasks:[
+          {type:'mcq', q:'Pierwiastki $x^2 - 4 = 0$ to:', options:['x = 4','x = ±2','x = 2','x = 0 i x = 4'], correct:1, hint:'x² = 4 → x = ±2.'},
+          {type:'mcq', q:'Rozwiąż $x^2 - 5x + 6 > 0$. Pierwiastki to x=2 i x=3. Wynik?', options:['(2,3)','(-∞,2)∪(3,+∞)','(-∞,2]∪[3,+∞)','[2,3]'], correct:1, hint:'a=1>0 (parabola ∪) — trójmian > 0 NA ZEWNĄTRZ pierwiastków.'},
+          {type:'mcq', q:'Rozwiąż $x^2 - x - 6 < 0$. (x₁=-2, x₂=3)', options:['(-∞,-2)∪(3,+∞)','(-2,3)','[-2,3]','(-∞,-2]'], correct:1, hint:'a>0, szukamy gdzie trójmian < 0 — między pierwiastkami: (-2, 3).'},
+          {type:'input', q:'Oblicz Δ dla $x^2 - 6x + 9$. Wpisz wartość:', answer:'0', hint:'Δ = (-6)² - 4·1·9 = 36 - 36 = 0.'},
+          {type:'mcq', q:'Gdy Δ < 0 i a > 0, nierówność $ax^2+bx+c > 0$ jest spełniona:', options:['Dla żadnego x','Tylko dla x=0','Dla wszystkich x ∈ ℝ','Dla x > 0'], correct:2, hint:'Brak pierwiastków rzeczywistych + parabola ∪ = trójmian zawsze dodatni.'},
+          {type:'mcq', q:'Rozwiąż $-x^2 + 4 > 0$.', options:['(-2,2)','(-∞,-2)∪(2,+∞)','(-2,2]','[-2,2]'], correct:0, hint:'-x²+4>0 → x²<4 → -2<x<2, czyli (-2,2).'},
+          {type:'input', q:'Pierwiastki $x^2 - 7x + 12 = 0$ to x=3 i x=?', answer:'4', hint:'(x-3)(x-4)=0 → x₁=3, x₂=4.'},
+          {type:'mcq', q:'Rozwiąż $x^2 + 2x + 1 \\leq 0$.', options:['x = -1','(-∞,-1]∪[-1,+∞)','(-1,1)','ℝ'], correct:0, hint:'Δ=0, x₁=x₂=-1. Trójmian ≤ 0 tylko gdy x = -1 (jeden punkt).'},
+          {type:'mcq', q:'Dla a < 0, trójmian kwadratowy jest dodatni:', options:['Poza pierwiastkami','Między pierwiastkami','Wszędzie','Nigdzie'], correct:1, hint:'Parabola ∩ (a<0) jest powyżej osi x między pierwiastkami.'},
+          {type:'input', q:'Rozwiąż $x^2 - 9 \\leq 0$. Wpisz przedział (format: [-3,3]):', answer:'[-3,3]', hint:'x²≤9 → -3≤x≤3, bo pierwiastki ±3, a≥0, więc zawieramy końce.'}
+        ]
+      },
+      // ---- LEKCJA 4 ----
+      {
+        id:'nierownosci-4',
+        title:'Nierówności z wartością bezwzględną',
+        subtitle:'|x| < a oraz |x| > a',
+        theory:[
+          {
+            text:'Wartość bezwzględna $|x|$ to odległość liczby x od zera na osi liczbowej. Kluczowe wzory do rozwiązywania nierówności:',
+            formula:'|x| < a \\iff -a < x < a \\qquad (a > 0)',
+            explanation:'Nierówność |x| < a opisuje "otoczenie" zera — zbiór punktów bliżej niż a od zera.'
+          },
+          {
+            text:'Dla nierówności z większym znakiem wynik jest dopełnieniem — dwa rozłączne przedziały:',
+            formula:'|x| > a \\iff x < -a \\;\\lor\\; x > a \\qquad (a > 0)',
+            explanation:'Wynik to suma dwóch przedziałów: (-∞, -a) ∪ (a, +∞).'
+          },
+          {
+            text:'Przykład ogólny: $|2x - 3| \\leq 5$. Stosujemy wzór $|\\cdot| \\leq a \\Rightarrow -a \\leq \\cdot \\leq a$:',
+            formula:'-5 \\leq 2x - 3 \\leq 5 \\implies -2 \\leq 2x \\leq 8 \\implies -1 \\leq x \\leq 4',
+            explanation:'Rozwiązanie: x ∈ [-1, 4]. Zawsze sprawdź wynik podstawiając wartości brzegowe.'
+          }
+        ],
+        tasks:[
+          {type:'mcq', q:'Rozwiąż $|x| < 4$.', options:['(-4,4)','(-∞,-4)∪(4,+∞)','[-4,4]','(-4,4]'], correct:0, hint:'|x| < 4 → -4 < x < 4, przedział otwarty.'},
+          {type:'mcq', q:'Rozwiąż $|x| \\geq 3$.', options:['(-3,3)','[-3,3]','(-∞,-3]∪[3,+∞)','(-∞,-3)∪(3,+∞)'], correct:2, hint:'|x| ≥ 3 → x ≤ -3 lub x ≥ 3, końce zamknięte.'},
+          {type:'input', q:'Rozwiąż $|x - 2| < 5$. Podaj przedział (format: (-3,7)):', answer:'(-3,7)', hint:'-5 < x-2 < 5 → -3 < x < 7.'},
+          {type:'mcq', q:'Rozwiąż $|2x| < 6$.', options:['(-3,3)','(-6,6)','(-∞,-3)∪(3,+∞)','[-3,3]'], correct:0, hint:'|2x| < 6 → |x| < 3 → -3 < x < 3.'},
+          {type:'input', q:'Rozwiąż $|x + 1| \\leq 4$. Podaj przedział (format: [-5,3]):', answer:'[-5,3]', hint:'-4 ≤ x+1 ≤ 4 → -5 ≤ x ≤ 3.'},
+          {type:'mcq', q:'Rozwiąż $|3x - 6| > 0$.', options:['x = 2','x ≠ 2','x ∈ ℝ','x > 2'], correct:1, hint:'|wyrażenie| > 0 wtedy i tylko wtedy, gdy wyrażenie ≠ 0, czyli 3x-6 ≠ 0 → x ≠ 2.'},
+          {type:'mcq', q:'Ile wynosi $|{-7}|$?', options:['-7','7','49','0'], correct:1, hint:'Wartość bezwzględna to zawsze liczba nieujemna: |-7| = 7.'},
+          {type:'input', q:'Rozwiąż $|2x + 4| < 8$. Wynik (format: (-6,2)):', answer:'(-6,2)', hint:'-8 < 2x+4 < 8 → -12 < 2x < 4 → -6 < x < 2.'},
+          {type:'mcq', q:'Rozwiąż $|x - 5| > 2$.', options:['(3,7)','(-∞,3)∪(7,+∞)','(-∞,3]∪[7,+∞)','[3,7]'], correct:1, hint:'x-5 < -2 lub x-5 > 2 → x < 3 lub x > 7.'},
+          {type:'mcq', q:'Nierówność $|x| < 0$ ma rozwiązanie:', options:['x = 0','x ∈ (-1,1)','Brak rozwiązań','x ∈ ℝ'], correct:2, hint:'Wartość bezwzględna jest zawsze ≥ 0, nigdy < 0.'}
+        ]
+      },
+      // ---- LEKCJA 5 ----
+      {
+        id:'nierownosci-5',
+        title:'Nierówności iloczynowe i ilorazowe',
+        subtitle:'Metoda tabelki znaków',
+        theory:[
+          {
+            text:'Do rozwiązywania nierówności typu $(x-a)(x-b) > 0$ lub $\\frac{x-a}{x-b} > 0$ używamy tabelki znaków. Wyznaczamy punkty krytyczne (zera licznika i mianownika), a następnie badamy znak wyrażenia w każdym przedziale.',
+            formula:'(x-a)(x-b) > 0 \\iff x \\in (-\\infty, a) \\cup (b, +\\infty) \\quad \\text{dla } a < b',
+            explanation:'Tabelka znaków to niezawodna metoda — działa dla dowolnej liczby czynników.'
+          },
+          {
+            text:'Schemat tabelki znaków dla $(x-1)(x-4)$: wypisujemy punkty krytyczne 1 i 4, badamy znak każdego czynnika po kolei:',
+            formula:'\\begin{array}{c|ccc} x & (-\\infty,1) & (1,4) & (4,+\\infty) \\\\ \\hline x-1 & - & + & + \\\\ x-4 & - & - & + \\\\ \\hline \\text{iloczyn} & + & - & + \\end{array}',
+            explanation:'Iloczyn jest dodatni gdy oba czynniki mają ten sam znak (oba + lub oba -).'
+          },
+          {
+            text:'Dla ułamka $\\frac{x-a}{x-b}$ postępujemy identycznie, lecz pamiętamy: mianownik ≠ 0 (punkt x=b jest wyłączony ze zbioru rozwiązań nawet przy znaku ≥).',
+            formula:'\\frac{x-1}{x-4} > 0 \\iff x \\in (-\\infty, 1) \\cup (4, +\\infty)',
+            explanation:'Punkt x=4 wykluczamy (dzielenie przez zero), x=1 włączamy dla ≥, wykluczamy dla >.'
+          }
+        ],
+        tasks:[
+          {type:'mcq', q:'Ile punktów krytycznych ma $(x-2)(x+3)(x-5)$?', options:['1','2','3','4'], correct:2, hint:'Każdy czynnik liniowy daje jeden punkt krytyczny: x=2, x=-3, x=5.'},
+          {type:'mcq', q:'Rozwiąż $(x-1)(x-4) > 0$.', options:['(1,4)','(-∞,1)∪(4,+∞)','(-∞,1]∪[4,+∞)','[1,4]'], correct:1, hint:'Iloczyn > 0 na zewnątrz pierwiastków (parabola ∪).'},
+          {type:'mcq', q:'Rozwiąż $(x+2)(x-3) \\leq 0$.', options:['[-2,3]','(-2,3)','(-∞,-2]∪[3,+∞)','(-∞,-2)∪(3,+∞)'], correct:0, hint:'Iloczyn ≤ 0 między pierwiastkami (włącznie): [-2, 3].'},
+          {type:'mcq', q:'Dla $\\frac{x-3}{x+1} > 0$, które przedziały są poprawne?', options:['(-1,3)','(-∞,-1)∪(3,+∞)','(-∞,-1]∪[3,+∞)','(-1,3]'], correct:1, hint:'Tabelka znaków: oba czynniki + lub oba −. Punkt x=-1 wykluczony (mianownik=0).'},
+          {type:'mcq', q:'Dla $\\frac{x+2}{x-5} \\leq 0$, wynik to:', options:['(-∞,-2)∪(5,+∞)','[-2,5)','(-2,5)','[-2,5]'], correct:1, hint:'Iloraz ≤ 0 między punktami krytycznymi; x=5 wykluczamy (mianownik=0), x=-2 włączamy.'},
+          {type:'mcq', q:'Rozwiąż $(x-3)^2 > 0$.', options:['x > 3','x ≠ 3','x ∈ ℝ','x ∈ (-3,3)'], correct:1, hint:'Kwadrat jest ≥ 0 zawsze, = 0 tylko gdy x=3. Więc > 0 dla wszystkich x ≠ 3.'},
+          {type:'input', q:'Ile wynosi iloczyn znaków (-)·(-) w tabelce? Wpisz + lub -:', answer:'+', hint:'Dwa minusy dają plus: (-)·(-) = +.'},
+          {type:'mcq', q:'Rozwiąż $(x-1)(x-2)(x-3) > 0$ — ile przedziałów wchodzi do rozwiązania?', options:['1','2','3','4'], correct:1, hint:'Dla 3 pierwiastków mamy 4 przedziały, naprzemiennie +/-. Dla x→+∞ wynik +, więc dwa przedziały to rozwiązanie — ale odpowiedź liczymy jako "2 przedziały rozdzielone": (1,2) i (3,+∞)... Łącznie 2 otwarte przedziały w rozwiązaniu.'},
+          {type:'mcq', q:'Przy nierówności ilorazowej $\\frac{f(x)}{g(x)} \\geq 0$ punkt zerowy mianownika g(x)=0:', options:['Zawsze należy do rozwiązania','Nigdy nie należy do rozwiązania','Zależy od znaku licznika','Należy gdy g(x) > 0'], correct:1, hint:'Mianownik = 0 powoduje nieistnienie ułamka — ten punkt zawsze jest wyłączony.'},
+          {type:'mcq', q:'Rozwiąż $x(x-4) \\leq 0$.', options:['[0,4]','(-∞,0]∪[4,+∞)','(0,4)','(-4,0)'], correct:0, hint:'Pierwiastki: x=0 i x=4. Iloczyn ≤ 0 między nimi: [0,4].'}
+        ]
+      },
+      // ---- LEKCJA 6 ----
+      {
+        id:'nierownosci-6',
+        title:'Układy nierówności',
+        subtitle:'Część wspólna i suma zbiorów rozwiązań',
+        theory:[
+          {
+            text:'Układ nierówności to zbiór co najmniej dwóch nierówności, które muszą być spełnione jednocześnie. Rozwiązaniem jest część wspólna (przecięcie) zbiorów rozwiązań każdej z nierówności.',
+            formula:'\\begin{cases} x > 2 \\\\ x < 7 \\end{cases} \\implies x \\in (2, 7)',
+            explanation:'Szukamy wartości x należących DO OBU zbiorów jednocześnie. Graficznie: część wspólna na osi liczbowej.'
+          },
+          {
+            text:'Metoda rozwiązywania układu: (1) rozwiąż każdą nierówność osobno, (2) zaznacz rozwiązania na osi, (3) znajdź część wspólną (przekrój):',
+            formula:'\\begin{cases} 2x - 1 > 3 \\\\ x + 4 < 10 \\end{cases} \\implies \\begin{cases} x > 2 \\\\ x < 6 \\end{cases} \\implies x \\in (2, 6)',
+            explanation:'Jeśli przecięcie jest puste (∅), układ nie ma rozwiązań.'
+          },
+          {
+            text:'Szczególny przypadek — układ bez rozwiązań i układ tożsamościowy:',
+            formula:'\\begin{cases} x > 5 \\\\ x < 3 \\end{cases} \\implies \\emptyset \\qquad \\begin{cases} x > 0 \\\\ x > -1 \\end{cases} \\implies x \\in (0, +\\infty)',
+            explanation:'W drugim przykładzie warunek x > 0 jest silniejszy od x > -1, więc wystarczy ten ostrzejszy.'
+          }
+        ],
+        tasks:[
+          {type:'input', q:'Rozwiąż układ: $x > 1$ i $x < 6$. Podaj przedział (format: (1,6)):', answer:'(1,6)', hint:'Część wspólna (1,+∞) i (-∞,6) to (1,6).'},
+          {type:'mcq', q:'Rozwiąż układ: $x \\geq 3$ i $x \\leq 7$.', options:['(3,7)','[3,7]','(-∞,3]∪[7,+∞)','∅'], correct:1, hint:'Oba warunki zamknięte → [3,7].'},
+          {type:'mcq', q:'Układ $x > 5$ i $x < 3$ ma rozwiązanie:', options:['(3,5)','(5,+∞)','∅','(-∞,3)'], correct:2, hint:'Nie istnieje x będące jednocześnie > 5 i < 3 — zbiór pusty.'},
+          {type:'input', q:'Rozwiąż: $2x > 4$ i $x - 1 < 4$. Podaj przedział:', answer:'(2,5)', hint:'x > 2 i x < 5 → (2,5).'},
+          {type:'mcq', q:'Rozwiąż układ: $x > 0$ i $x > 3$.', options:['(0,3)','(0,+∞)','(3,+∞)','(-∞,3)'], correct:2, hint:'Ostrzejszy warunek wygrywa: x > 3 jest silniejsze niż x > 0.'},
+          {type:'mcq', q:'Rozwiąż układ $3x + 1 \\geq 7$ i $x < 5$:', options:['[2,5)','(2,5)','[2,5]','(-∞,2]∪[5,+∞)'], correct:0, hint:'3x ≥ 6 → x ≥ 2; łącznie x ∈ [2,5).'},
+          {type:'input', q:'Rozwiąż: $x + 2 > 1$ i $2x < 10$. Podaj przedział (format: (-1,5)):', answer:'(-1,5)', hint:'x > -1 i x < 5 → (-1,5).'},
+          {type:'mcq', q:'Ile rozwiązań całkowitych ma układ $1 < x \\leq 5$?', options:['3','4','5','6'], correct:1, hint:'x ∈ {2, 3, 4, 5} — cztery liczby całkowite.'},
+          {type:'mcq', q:'Rozwiąż układ $x \\geq -2$ i $x \\leq -2$.', options:['(-2,-2)','∅','x = -2','[-2,+∞)'], correct:2, hint:'Jedyne x spełniające oba warunki to x = -2 (jeden punkt).'},
+          {type:'input', q:'Rozwiąż: $-3 < x+1$ i $x+1 < 4$. Podaj przedział (format: (-4,3)):', answer:'(-4,3)', hint:'-3 < x+1 → x > -4; x+1 < 4 → x < 3; wynik: (-4,3).'}
+        ]
+      },
+      // ---- LEKCJA 7 ----
+      {
+        id:'nierownosci-7',
+        title:'Nierówności wykładnicze',
+        subtitle:'Baza > 1 i baza ∈ (0,1) — zmiana kierunku',
+        theory:[
+          {
+            text:'W nierównościach wykładniczych kluczowa jest podstawa a. Jeśli a > 1, funkcja $a^x$ jest rosnąca — znak nierówności pozostaje bez zmian. Jeśli 0 < a < 1, funkcja jest malejąca — znak się odwraca.',
+            formula:'a^{f(x)} > a^{g(x)} \\iff \\begin{cases} f(x) > g(x) & \\text{gdy } a > 1 \\\\ f(x) < g(x) & \\text{gdy } 0 < a < 1 \\end{cases}',
+            explanation:'Sprowadzamy obie strony do tej samej podstawy, a następnie porównujemy wykładniki z uwzględnieniem monotoniczności.'
+          },
+          {
+            text:'Przykład z podstawą a > 1: rozwiąż $2^x > 8 = 2^3$',
+            formula:'2^x > 2^3 \\xrightarrow{a=2>1} x > 3 \\implies x \\in (3, +\\infty)',
+            explanation:'Podstawa 2 > 1, funkcja rosnąca → zachowujemy znak >.'
+          },
+          {
+            text:'Przykład z podstawą 0 < a < 1: rozwiąż $\\left(\\frac{1}{3}\\right)^x < \\frac{1}{9} = \\left(\\frac{1}{3}\\right)^2$',
+            formula:'\\left(\\tfrac{1}{3}\\right)^x < \\left(\\tfrac{1}{3}\\right)^2 \\xrightarrow{a=\\frac{1}{3}<1} x > 2 \\implies x \\in (2, +\\infty)',
+            explanation:'Podstawa 1/3 < 1, funkcja malejąca → odwracamy znak < na >.'
+          }
+        ],
+        tasks:[
+          {type:'mcq', q:'Rozwiąż $2^x > 2^5$.', options:['x > 5','x < 5','x ≥ 5','x ≤ 5'], correct:0, hint:'a=2>1, funkcja rosnąca → znak pozostaje: x > 5.'},
+          {type:'mcq', q:'Rozwiąż $(0{,}5)^x < (0{,}5)^3$.', options:['x < 3','x > 3','x ≤ 3','x ≥ 3'], correct:1, hint:'a=0,5<1, funkcja malejąca → odwracamy znak: x > 3.'},
+          {type:'input', q:'Rozwiąż $3^x \\leq 27$. Zapisz jako nierówność (format: x<=3):', answer:'x<=3', hint:'27 = 3³. Podstawa 3 > 1: x ≤ 3.'},
+          {type:'mcq', q:'Rozwiąż $5^{2x} > 5^{x+3}$.', options:['x > 3','x < 3','x > -3','2x > x+3 → x > 3'], correct:0, hint:'a=5>1 → 2x > x+3 → x > 3.'},
+          {type:'mcq', q:'Jakie kryterium decyduje o odwróceniu znaku w nierówności wykładniczej?', options:['Wykładnik jest ujemny','Podstawa jest < 1','Podstawa jest > 1','Wyraz wolny jest ujemny'], correct:1, hint:'Gdy podstawa ∈ (0,1), funkcja jest malejąca — stąd odwrócenie znaku.'},
+          {type:'input', q:'Rozwiąż $2^{x-1} > 4$. Wpisz wynik (format: x>3):', answer:'x>3', hint:'4 = 2², więc 2^(x-1) > 2² → x-1 > 2 → x > 3.'},
+          {type:'mcq', q:'Rozwiąż $\\left(\\frac{1}{2}\\right)^x \\geq 8$.', options:['x ≥ -3','x ≤ -3','x ≥ 3','x ≤ 3'], correct:1, hint:'8 = 2³ = (1/2)^{-3}. a=1/2<1 → x ≤ -3.'},
+          {type:'mcq', q:'Rozwiąż $3^{2x+1} \\leq 3^{5}$.', options:['x ≤ 1','x ≤ 2','x ≤ -1','x ≥ 2'], correct:1, hint:'a=3>1 → 2x+1 ≤ 5 → 2x ≤ 4 → x ≤ 2.'},
+          {type:'input', q:'Rozwiąż $10^x > 1000$. Wynik (format: x>3):', answer:'x>3', hint:'1000 = 10³. a=10>1 → x > 3.'},
+          {type:'mcq', q:'Równanie $a^x = a^y$ implikuje x = y, gdy:', options:['a = 0','a = 1','a > 0 i a ≠ 1','a < 0'], correct:2, hint:'Funkcja wykładnicza jest różnowartościowa dla a > 0, a ≠ 1.'}
+        ]
+      },
+      // ---- LEKCJA 8 ----
+      {
+        id:'nierownosci-8',
+        title:'Nierówności logarytmiczne',
+        subtitle:'Dziedzina i monotoniczność log',
+        theory:[
+          {
+            text:'Przy nierównościach logarytmicznych musimy pamiętać o dwóch rzeczach: (1) dziedzinie — argument logarytmu musi być > 0, (2) monotoniczności — zależnej od podstawy.',
+            formula:'\\log_a f(x) > \\log_a g(x) \\iff \\begin{cases} f(x) > g(x) & a > 1 \\\\ f(x) < g(x) & 0 < a < 1 \\end{cases} \\;(\\text{przy } f,g > 0)',
+            explanation:'Analogia do nierówności wykładniczych — podstawa > 1 to wzrost, podstawa < 1 to malenie.'
+          },
+          {
+            text:'Przykład: rozwiąż $\\log_2(x-1) > 3$. Dziedzina: x - 1 > 0 → x > 1.',
+            formula:'\\log_2(x-1) > 3 = \\log_2 8 \\xrightarrow{a=2>1} x-1 > 8 \\implies x > 9',
+            explanation:'Pamiętamy o sprawdzeniu dziedziny: wynik x > 9 spełnia też warunek x > 1 ✓.'
+          },
+          {
+            text:'Przykład z koniecznością uwzględnienia dziedziny: $\\log_3(x^2 - 4) > 1$',
+            formula:'x^2 - 4 > 0 \\;\\text{(dziedzina)} \\quad \\land \\quad x^2 - 4 > 3 \\implies x^2 > 7',
+            explanation:'Rozwiązanie końcowe to część wspólna dziedziny i wyniku nierówności.'
+          }
+        ],
+        tasks:[
+          {type:'mcq', q:'Jaka jest dziedzina $\\log(x-3)$?', options:['x ∈ ℝ','x > 3','x ≥ 3','x > 0'], correct:1, hint:'Argument musi być > 0: x - 3 > 0 → x > 3.'},
+          {type:'mcq', q:'Rozwiąż $\\log_2 x > \\log_2 5$.', options:['x > 5','x < 5','x > 2','x < 2'], correct:0, hint:'a=2>1, funkcja rosnąca → x > 5.'},
+          {type:'input', q:'Rozwiąż $\\log_3 x \\leq 2$. Pamiętaj o dziedzinie. Podaj przedział (format: (0,9]):', answer:'(0,9]', hint:'log₃x ≤ 2 → x ≤ 3² = 9; dziedzina x > 0. Wynik: (0, 9].'},
+          {type:'mcq', q:'Rozwiąż $\\log_{0,5} x > \\log_{0,5} 4$.', options:['x > 4','x < 4','x > 0','0 < x < 4'], correct:3, hint:'a=0,5<1, malejąca → x < 4; plus dziedzina x > 0: 0 < x < 4.'},
+          {type:'mcq', q:'Rozwiąż $\\log_2(x+3) > 4$.', options:['x > 13','x > 11','x > 7','x > 19'], correct:0, hint:'x+3 > 2⁴=16 → x > 13. Dziedzina x > -3 — spełniona.'},
+          {type:'input', q:'Jaki warunek na argument spełniamy przy logarytmowaniu? (wpisz: >0):', answer:'>0', hint:'Logarytm istnieje tylko dla argumentów ściśle większych od zera.'},
+          {type:'mcq', q:'Rozwiąż $\\ln x < \\ln 7$ (ln = log_e, e > 1).', options:['x < 7','x > 7','0 < x < 7','x ∈ ℝ'], correct:2, hint:'e > 1, rosnąca → x < 7; plus dziedzina x > 0: 0 < x < 7.'},
+          {type:'mcq', q:'Czy $\\log_3(-2)$ istnieje (w ℝ)?', options:['Tak, = -log₃2','Nie','Tak, = 0','Tak, jest ujemny'], correct:1, hint:'Argument logarytmu musi być > 0. Liczba -2 nie spełnia tego warunku.'},
+          {type:'input', q:'Rozwiąż $\\log_5(2x) \\geq \\log_5 10$. Wynik (format: x>=5):', answer:'x>=5', hint:'a=5>1 → 2x ≥ 10 → x ≥ 5. Dziedzina: 2x > 0 → x > 0, spełniona.'},
+          {type:'mcq', q:'Kluczowy krok przy rozwiązywaniu nierówności logarytmicznych to:', options:['Potęgowanie obu stron','Wyznaczenie dziedziny i sprawdzenie monotoniczności','Tylko zamiana na postać wykładniczą','Stosowanie wzoru sumy logarytmów'], correct:1, hint:'Zawsze zaczynamy od dziedziny (arg > 0), potem uwzględniamy czy log rośnie czy maleje.'}
+        ]
+      },
+      // ---- LEKCJA 9 ----
+      {
+        id:'nierownosci-9',
+        title:'Nierówności z parametrem',
+        subtitle:'Analiza przypadków i zbiory rozwiązań',
+        theory:[
+          {
+            text:'Nierówność z parametrem zawiera literę (np. a, m, k) obok zmiennej x. Rozwiązanie to opis zbioru wartości x w zależności od wartości parametru — musimy rozpatrzyć różne przypadki.',
+            formula:'ax > b \\implies \\begin{cases} x > b/a & a > 0 \\\\ x < b/a & a < 0 \\\\ \\text{brak rozw. lub } \\mathbb{R} & a = 0 \\end{cases}',
+            explanation:'Dla a = 0 nierówność 0·x > b staje się 0 > b — jest zawsze fałszywa gdy b ≥ 0, zawsze prawdziwa gdy b < 0.'
+          },
+          {
+            text:'Przykład pełnej analizy: rozwiąż $ax > 6$ ze względu na x (dla różnych wartości a):',
+            formula:'\\begin{cases} x > 6/a & \\text{gdy } a > 0 \\\\ x < 6/a & \\text{gdy } a < 0 \\\\ 0 > 6 \\text{ (sprzeczność) } & \\text{gdy } a = 0 \\end{cases}',
+            explanation:'Gdy a = 0, nie ma rozwiązań (0 nie jest > 6). Zawsze analizuj przypadek a = 0 osobno!'
+          },
+          {
+            text:'Przy nierówności kwadratowej z parametrem np. $x^2 + ax + 1 > 0$ badamy deltę:',
+            formula:'\\Delta = a^2 - 4 \\implies \\begin{cases} \\Delta < 0 \\iff |a| < 2 \\to \\text{brak zer, nierówność dla } x \\in \\mathbb{R} \\\\ \\Delta \\geq 0 \\iff |a| \\geq 2 \\to \\text{istnieją zera} \\end{cases}',
+            explanation:'Gdy trójmian nie ma zer rzeczywistych i a=1>0, jest zawsze dodatni.'
+          }
+        ],
+        tasks:[
+          {type:'mcq', q:'Rozwiąż $ax > 2$ dla a > 0.', options:['x > 2a','x < 2/a','x > 2/a','x < 2a'], correct:2, hint:'a > 0 → dzielimy bez odwrócenia: x > 2/a.'},
+          {type:'mcq', q:'Rozwiąż $ax > 2$ dla a < 0.', options:['x > 2/a','x < 2/a','x > -2/a','x < a/2'], correct:1, hint:'a < 0 → odwracamy znak: x < 2/a.'},
+          {type:'mcq', q:'Rozwiąż $ax > 2$ dla a = 0.', options:['x > 0','x ∈ ℝ','Brak rozwiązań','x = 2'], correct:2, hint:'0·x > 2 to 0 > 2 — fałsz dla każdego x.'},
+          {type:'mcq', q:'Dla jakich wartości parametru m nierówność $x^2 - mx + 1 > 0$ jest spełniona dla wszystkich x?', options:['m > 2','m < -2','|m| < 2','m ∈ ℝ'], correct:2, hint:'Δ = m²-4 < 0 → m² < 4 → |m| < 2.'},
+          {type:'mcq', q:'Dla a = -3 rozwiąż $ax + 6 < 0$.', options:['x > 2','x < 2','x > -2','x < -2'], correct:0, hint:'-3x + 6 < 0 → -3x < -6 → x > 2 (odwrót znaku).'},
+          {type:'input', q:'Dla a = 2, rozwiąż $ax - 4 \\geq 2$. Wynik (format: x>=3):', answer:'x>=3', hint:'2x - 4 ≥ 2 → 2x ≥ 6 → x ≥ 3.'},
+          {type:'mcq', q:'Rozwiąż $(a-1)x > 0$ dla a > 1.', options:['x > 0','x < 0','x ∈ ℝ','x = 0'], correct:0, hint:'a > 1 → a-1 > 0, więc dzielimy bez odwrócenia: x > 0.'},
+          {type:'mcq', q:'Rozwiąż $(a-1)x > 0$ dla a < 1 (i a ≠ 1).', options:['x > 0','x < 0','x ∈ ℝ','x = 0'], correct:1, hint:'a < 1 → a-1 < 0 → odwracamy: x < 0.'},
+          {type:'mcq', q:'Ile przypadków analizujemy przy nierówności liniowej $ax > b$?', options:['1','2','3','4'], correct:2, hint:'Przypadki: a > 0, a < 0, a = 0 — trzy.'},
+          {type:'input', q:'Dla a = -1 rozwiąż $ax + 3 > 1$. Wpisz wynik (format: x<2):', answer:'x<2', hint:'-x + 3 > 1 → -x > -2 → x < 2 (odwrót).'}
+        ]
+      },
+      // ---- LEKCJA 10 ----
+      {
+        id:'nierownosci-10',
+        title:'Nierówności — zadania złożone',
+        subtitle:'Kombinacja metod i zastosowania',
+        theory:[
+          {
+            text:'W zadaniach złożonych często łączymy kilka technik: rozkład na czynniki, tabelkę znaków, wartość bezwzględną i układy. Klucz to właściwa kolejność kroków.',
+            formula:'\\frac{x^2-4}{x-3} \\geq 0 \\implies \\frac{(x-2)(x+2)}{x-3} \\geq 0',
+            explanation:'Rozkładamy licznik na czynniki, wyznaczamy punkty krytyczne: x = -2, 2, 3. Budujemy tabelkę — uwaga: x = 3 jest wyłączone (mianownik = 0).'
+          },
+          {
+            text:'Tabelka znaków dla $(x+2)(x-2)(x-3)$ — cztery przedziały z naprzemiennymi znakami. Wynik $\\geq 0$:',
+            formula:'x \\in [-2, 2] \\cup (3, +\\infty)',
+            explanation:'Włączamy zera licznika (x = ±2), wykluczamy zero mianownika (x = 3).'
+          },
+          {
+            text:'Zadanie z wartością bezwzględną i nierównością kwadratową: $|x^2 - 4| < 5$',
+            formula:'-5 < x^2 - 4 < 5 \\implies \\begin{cases} x^2 > -1 \\;(\\text{zawsze}) \\\\ x^2 < 9 \\end{cases} \\implies x \\in (-3, 3)',
+            explanation:'Pierwsza nierówność jest zawsze spełniona. Liczy się tylko druga: x² < 9 → -3 < x < 3.'
+          }
+        ],
+        tasks:[
+          {type:'mcq', q:'Rozwiąż $\\frac{x+1}{x-2} \\geq 0$. Punkty krytyczne: x=-1 i x=2.', options:['(-∞,-1]∪(2,+∞)','[-1,2)','(-1,2)','(-∞,-1)∪[2,+∞)'], correct:0, hint:'Tabelka znaków: wynik ≥ 0 na (-∞,-1] i (2,+∞). Punkt x=2 wyłączony (mianownik=0).'},
+          {type:'mcq', q:'Rozwiąż $|x^2 - 1| < 3$.', options:['(-2,2)','(-2,2]','x ∈ ℝ','(-∞,-2)∪(2,+∞)'], correct:0, hint:'-3 < x²-1 < 3 → x² < 4 → -2 < x < 2. (Lewa: x²>-2 zawsze spełniona.)'},
+          {type:'mcq', q:'Rozwiąż $\\frac{(x-1)(x+3)}{x} > 0$. Punkty krytyczne: -3, 0, 1.', options:['(-3,0)∪(1,+∞)','(-∞,-3)∪(0,1)','(-∞,-3]∪[0,1]','(-3,0)∪[1,+∞)'], correct:0, hint:'Tabelka: + na (-3,0) i (1,+∞). Punkt 0 wyłączony (mianownik).'},
+          {type:'mcq', q:'Rozwiąż $x^2 - |x| - 6 < 0$ (podpowiedź: dla x≥0 to x²-x-6<0).', options:['(-2,3)','(-3,3)','(-3,2)','(-2,2)'], correct:1, hint:'Dla x≥0: (x-3)(x+2)<0 → 0≤x<3. Dla x<0: (x+3)(x-2)<0 → -3<x≤0. Suma: (-3,3).'},
+          {type:'input', q:'Ile punktów krytycznych ma $\\frac{(x-1)(x+2)}{(x-3)(x+4)}$? Wpisz liczbę:', answer:'4', hint:'Każdy czynnik liniowy daje jeden punkt: x=1, x=-2, x=3, x=-4. Razem 4.'},
+          {type:'mcq', q:'Rozwiąż układ: $x^2 < 9$ i $x > 0$.', options:['(0,3)','(0,9)','(-3,3)','(0,3]'], correct:0, hint:'x²<9 → (-3,3); x>0 → (0,+∞). Przecięcie: (0,3).'},
+          {type:'mcq', q:'Rozwiąż $|2x - 1| \\leq x + 4$.', options:['[-1,5]','(-1,5)','x ≥ -1','[-3,5]'], correct:0, hint:'Dwa przypadki: 2x-1 ≤ x+4 → x ≤ 5; -(2x-1) ≤ x+4 → x ≥ -1. Wynik: [-1,5].'},
+          {type:'mcq', q:'Rozwiąż $\\frac{x^2-9}{x+1} \\leq 0$. Punkty: -3, -1, 3.', options:['(-∞,-3]∪(-1,3]','[-3,-1)∪[3,+∞)','(-3,-1)∪(1,3)','(-∞,-3]∪[-1,3)'], correct:0, hint:'Tabelka znaków: wynik ≤ 0 na (-∞,-3] i (-1,3]. Punkt x=-1 wyłączony.'},
+          {type:'input', q:'Rozwiąż $2|x| < 6$. Podaj przedział (format: (-3,3)):', answer:'(-3,3)', hint:'|x| < 3 → -3 < x < 3.'},
+          {type:'mcq', q:'Które twierdzenie uzasadnia zmianę znaku przy mnożeniu nierówności przez liczbę ujemną?', options:['Twierdzenie Pitagorasa','Aksjomat porządku liczb rzeczywistych','Twierdzenie Weierstrassa','Lemat Riemanna'], correct:1, hint:'Monotoniczność mnożenia wynika z aksjomatów porządku na ℝ — ujemna liczba odwraca relację >.'}
+        ]
+      },
+      // ---- LEKCJE 11-20 (szkielet) ----
+      { id:'nierownosci-11', title:'Nierówności trygonometryczne', subtitle:'sin x > a, cos x < a na jednostkowym okręgu', theory:[], tasks:[] },
+      { id:'nierownosci-12', title:'Nierówności wymierne — zaawansowane', subtitle:'Wielokrotne pierwiastki i ich wpływ na znak', theory:[], tasks:[] },
+      { id:'nierownosci-13', title:'Nierówności z funkcją podłogą i sufitem', subtitle:'⌊x⌋ i ⌈x⌉ w nierównościach', theory:[], tasks:[] },
+      { id:'nierownosci-14', title:'Nierówności Cauchy\'ego i AM-GM', subtitle:'Klasyczne nierówności analityczne', theory:[], tasks:[] },
+      { id:'nierownosci-15', title:'Nierówności a optymalizacja', subtitle:'Minimum i maksimum — zastosowania', theory:[], tasks:[] },
+      { id:'nierownosci-16', title:'Nierówności w geometrii', subtitle:'Nierówność trójkąta i jej uogólnienia', theory:[], tasks:[] },
+      { id:'nierownosci-17', title:'Nierówności a ciągi', subtitle:'Nierówności Bernoulliego i indukcja', theory:[], tasks:[] },
+      { id:'nierownosci-18', title:'Nierówności różniczkowe', subtitle:'Związek z monotoniczością funkcji', theory:[], tasks:[] },
+      { id:'nierownosci-19', title:'Nierówności a wartości własne', subtitle:'Nierówności macierzowe', theory:[], tasks:[] },
+      { id:'nierownosci-20', title:'Podsumowanie i zadania maturalne', subtitle:'Kompleksowe zadania egzaminacyjne', theory:[], tasks:[] }
+    ]
+  }
+};
+
+// ================== STATE ==================
+let progress = JSON.parse(localStorage.getItem('mm_progress') || '{}');
+let currentSection = null;
+let currentLessonIdx = 0;
+let taskAnswers = {};
+
+function saveProgress() {
+  localStorage.setItem('mm_progress', JSON.stringify(progress));
+}
+
+function getLessonProgress(sectionId) {
+  const s = CURRICULUM[sectionId];
+  const done = s.lessons.filter(l => progress[l.id] === 'done').length;
+  return { done, total: s.lessons.length, pct: Math.round((done/s.lessons.length)*100) };
+}
+
+// ================== NAVIGATION ==================
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function updateNav(breadcrumb, showBack, backFn) {
+  const bc = document.getElementById('nav-breadcrumb');
+  const btn = document.getElementById('nav-back');
+  bc.innerHTML = breadcrumb;
+  if (showBack) {
+    btn.style.display = 'block';
+    btn.onclick = backFn;
+  } else {
+    btn.style.display = 'none';
+  }
+}
+
+// ================== DASHBOARD ==================
+function renderDashboard() {
+  const grid = document.getElementById('section-grid');
+  grid.innerHTML = '';
+  let totalDone = 0, totalAll = 0;
+
+  Object.values(CURRICULUM).forEach(sec => {
+    const prog = getLessonProgress(sec.id);
+    totalDone += prog.done; totalAll += prog.total;
+    const card = document.createElement('div');
+    card.className = 'section-card';
+    card.style.setProperty('--card-accent', sec.color);
+    card.innerHTML = `
+      <div class="card-icon">${sec.icon}</div>
+      <div class="card-title">${sec.title}</div>
+      <div class="card-subtitle">${sec.desc}</div>
+      <div class="card-lessons"><b>${prog.done}</b> / ${prog.total} lekcji ukończonych</div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" style="width:${prog.pct}%;background:${sec.gradient}"></div>
+      </div>
+      <div class="progress-label">${prog.pct}% ukończono</div>`;
+    card.onclick = () => openSection(sec.id);
+    grid.appendChild(card);
+  });
+
+  const totalPct = totalAll ? Math.round(totalDone/totalAll*100) : 0;
+  document.getElementById('total-progress').textContent = totalPct + '%';
+  updateNav('', false, null);
+}
+
+// ================== SECTION ==================
+function openSection(sectionId) {
+  currentSection = sectionId;
+  const sec = CURRICULUM[sectionId];
+  document.getElementById('section-title').textContent = sec.title;
+  document.getElementById('section-desc').textContent = sec.desc;
+
+  const list = document.getElementById('lessons-list');
+  list.innerHTML = '';
+
+  sec.lessons.forEach((lesson, i) => {
+    const isDone = progress[lesson.id] === 'done';
+    const isFirst3 = (currentSection === 'nierownosci' || currentSection === 'calki') ? i < 10 : i < 3;
+    const item = document.createElement('div');
+    item.className = 'lesson-item';
+    item.innerHTML = `
+      <div class="lesson-num">0${i<9?'0':''}${i+1}</div>
+      <div class="lesson-info">
+        <strong>${lesson.title}</strong>
+        <span>${lesson.subtitle}</span>
+      </div>
+      <div class="lesson-status ${isDone?'done':isFirst3?'':'locked'}">
+        ${isDone ? '✓ Ukończono' : isFirst3 ? 'Dostępna' : '🔒 Wkrótce'}
+      </div>`;
+    if (isFirst3) {
+      item.onclick = () => openLesson(sectionId, i);
+    } else {
+      item.style.opacity = '0.5';
+    }
+    list.appendChild(item);
+  });
+
+  updateNav(`<span>${sec.title}</span>`, true, () => { renderDashboard(); showPage('dashboard'); });
+  showPage('section');
+}
+
+// ================== LESSON ==================
+function openLesson(sectionId, lessonIdx) {
+  currentSection = sectionId;
+  currentLessonIdx = lessonIdx;
+  taskAnswers = {};
+
+  const sec = CURRICULUM[sectionId];
+  const lesson = sec.lessons[lessonIdx];
+  const layout = document.getElementById('lesson-layout');
+  layout.innerHTML = '';
+
+  // HEADER
+  const header = document.createElement('div');
+  header.className = 'lesson-title-block';
+  header.innerHTML = `
+    <h2>${lesson.title}</h2>
+    <div class="lesson-meta">
+      <span class="tag theory">Lekcja ${lessonIdx+1} z ${sec.lessons.length}</span>
+      <span class="tag">${sec.title}</span>
+      ${lesson.tasks.length ? `<span class="tag practice">${lesson.tasks.length} zadań</span>` : ''}
+    </div>`;
+  layout.appendChild(header);
+
+  // THEORY
+  if (lesson.theory && lesson.theory.length > 0) {
+    const theory = document.createElement('div');
+    theory.className = 'theory-block';
+    theory.innerHTML = `<div class="block-header"><div class="dot"></div>Teoria krok po kroku</div>
+      <div class="theory-steps">${lesson.theory.map((step, i) => `
+        <div class="theory-step">
+          <div class="step-num">${i+1}</div>
+          <div class="step-content">
+            <p>${step.text}</p>
+            <div class="formula-box">
+              <div class="formula-label">Wzór</div>
+              <div class="math-display">$$${step.formula}$$</div>
+            </div>
+            <p style="font-size:0.82rem;color:var(--text3)">${step.explanation}</p>
+          </div>
+        </div>`).join('')}
+      </div>`;
+    layout.appendChild(theory);
+  } else if (lessonIdx >= 3) {
+    const coming = document.createElement('div');
+    coming.className = 'theory-block';
+    coming.innerHTML = `<div class="block-header"><div class="dot"></div>Teoria</div>
+      <div style="padding:2rem;text-align:center;color:var(--text3)">
+        <div style="font-size:2rem;margin-bottom:0.5rem">🚧</div>
+        <p>Pełna treść lekcji w przygotowaniu. Moduł demo pokazuje lekcje 1-3.</p>
+      </div>`;
+    layout.appendChild(coming);
+  }
+
+  // TASKS
+  if (lesson.tasks && lesson.tasks.length > 0) {
+    const taskBlock = document.createElement('div');
+    taskBlock.className = 'theory-block';
+    taskBlock.innerHTML = `<div class="block-header"><div class="dot purple"></div>Zadania praktyczne (${lesson.tasks.length})</div>
+      <div class="tasks-grid" id="tasks-container"></div>`;
+    layout.appendChild(taskBlock);
+
+    const container = taskBlock.querySelector('#tasks-container');
+    lesson.tasks.forEach((task, ti) => renderTask(task, ti, container, lesson.id));
+  }
+
+  // SCORE & NAV
+  const navBlock = document.createElement('div');
+  navBlock.className = 'lesson-nav';
+  navBlock.innerHTML = `
+    ${lessonIdx > 0 ? `<button class="nav-btn" onclick="openLesson('${sectionId}',${lessonIdx-1})">← Poprzednia</button>` : '<div></div>'}
+    <div class="lesson-score" id="lesson-score">Wynik: <b>—</b></div>
+    ${lessonIdx < sec.lessons.length-1 ? `<button class="nav-btn primary" onclick="openLesson('${sectionId}',${lessonIdx+1})">Następna →</button>` : '<div></div>'}`;
+  layout.appendChild(navBlock);
+
+  // Completion banner
+  const banner = document.createElement('div');
+  banner.className = 'completion-banner';
+  banner.id = 'completion-banner';
+  banner.innerHTML = `<h3>🎉 Lekcja ukończona!</h3><p>Świetna robota! Możesz przejść do następnej lekcji.</p>`;
+  layout.appendChild(banner);
+
+  updateNav(
+    `<span>${sec.title}</span> / <span>${lesson.title}</span>`,
+    true,
+    () => openSection(sectionId)
+  );
+
+  showPage('lesson');
+
+  // Render KaTeX
+  setTimeout(() => {
+    if (window.renderMathInElement) {
+      renderMathInElement(layout, {
+        delimiters: [
+          {left:'$$',right:'$$',display:true},
+          {left:'$',right:'$',display:false}
+        ],
+        throwOnError: false
+      });
+    }
+  }, 100);
+}
+
+function renderTask(task, idx, container, lessonId) {
+  const card = document.createElement('div');
+  card.className = 'task-card';
+  card.id = `task-${lessonId}-${idx}`;
+
+  let inner = `<div class="task-num">Zadanie ${idx+1}</div>
+    <div class="task-question">${task.q}</div>`;
+
+  if (task.type === 'input') {
+    inner += `<div class="task-input-row">
+      <input class="task-input" id="inp-${lessonId}-${idx}" placeholder="Twoja odpowiedź" autocomplete="off" spellcheck="false"/>
+      <button class="check-btn" onclick="checkInput('${lessonId}',${idx},'${task.answer}','${(task.hint||'').replace(/'/g,"\\'")}')">Sprawdź</button>
+    </div>
+    <div class="feedback" id="fb-${lessonId}-${idx}"></div>`;
+  } else {
+    inner += `<div class="mcq-options" id="mcq-${lessonId}-${idx}">`;
+    task.options.forEach((opt, oi) => {
+      inner += `<div class="mcq-opt" onclick="checkMCQ('${lessonId}',${idx},${oi},${task.correct},'${(task.hint||'').replace(/'/g,"\\'")}')">
+        <span>${['A','B','C','D'][oi]})</span> ${opt}</div>`;
+    });
+    inner += `</div><div class="feedback" id="fb-${lessonId}-${idx}"></div>`;
+  }
+
+  card.innerHTML = inner;
+  container.appendChild(card);
+}
+
+function checkInput(lessonId, idx, correct, hint) {
+  const inp = document.getElementById(`inp-${lessonId}-${idx}`);
+  const fb = document.getElementById(`fb-${lessonId}-${idx}`);
+  const card = document.getElementById(`task-${lessonId}-${idx}`);
+  const val = inp.value.replace(/\s/g,'').toLowerCase();
+  const ans = correct.replace(/\s/g,'').toLowerCase();
+  const isOk = val === ans;
+
+  inp.classList.toggle('correct', isOk);
+  inp.classList.toggle('wrong', !isOk);
+  card.classList.toggle('correct', isOk);
+  card.classList.toggle('wrong', !isOk);
+  fb.className = `feedback show ${isOk ? 'correct' : 'wrong'}`;
+  fb.innerHTML = isOk
+    ? `✓ Poprawnie! Brawo — odpowiedź to: <strong>${correct}</strong>`
+    : `✗ Błędnie. ${hint} <br>Poprawna odpowiedź: <strong>${correct}</strong>`;
+
+  inp.disabled = true;
+  document.querySelector(`#task-${lessonId}-${idx} .check-btn`).disabled = true;
+
+  taskAnswers[idx] = isOk;
+  updateScore(lessonId);
+
+  setTimeout(() => {
+    if (window.renderMathInElement) renderMathInElement(fb, {delimiters:[{left:'$',right:'$',display:false}],throwOnError:false});
+  }, 50);
+}
+
+function checkMCQ(lessonId, idx, chosen, correct, hint) {
+  const container = document.getElementById(`mcq-${lessonId}-${idx}`);
+  const fb = document.getElementById(`fb-${lessonId}-${idx}`);
+  const card = document.getElementById(`task-${lessonId}-${idx}`);
+  if (container.classList.contains('answered')) return;
+  container.classList.add('answered');
+
+  const opts = container.querySelectorAll('.mcq-opt');
+  opts.forEach((o, i) => {
+    o.classList.add('disabled');
+    if (i === correct) o.classList.add('correct-opt');
+    if (i === chosen && chosen !== correct) o.classList.add('wrong-opt');
+  });
+
+  const isOk = chosen === correct;
+  card.classList.toggle('correct', isOk);
+  card.classList.toggle('wrong', !isOk);
+  fb.className = `feedback show ${isOk ? 'correct' : 'wrong'}`;
+  fb.innerHTML = isOk
+    ? `✓ Poprawnie! Dobra robota.`
+    : `✗ Błędna odpowiedź. ${hint}`;
+
+  taskAnswers[idx] = isOk;
+  updateScore(lessonId);
+}
+
+function updateScore(lessonId) {
+  const answered = Object.keys(taskAnswers).length;
+  const correct = Object.values(taskAnswers).filter(Boolean).length;
+  const scoreEl = document.getElementById('lesson-score');
+  if (scoreEl) scoreEl.innerHTML = `Wynik: <b>${correct}/${answered}</b>`;
+
+  const sec = CURRICULUM[currentSection];
+  const lesson = sec.lessons[currentLessonIdx];
+  if (lesson.tasks.length && answered >= lesson.tasks.length) {
+    progress[lessonId] = 'done';
+    saveProgress();
+    const banner = document.getElementById('completion-banner');
+    if (banner) banner.classList.add('show');
+  }
+}
+
+// ================== INIT ==================
+renderDashboard();
+showPage('dashboard');
+</script>
+</body>
+</html>
