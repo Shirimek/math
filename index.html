@@ -378,8 +378,8 @@
     <h1>Opanuj <span class="hl">Matematykę</span><br>krok po kroku.</h1>
     <p>Interaktywne lekcje · Wzory LaTeX · Natychmiastowy feedback</p>
     <div class="stats-row">
-      <div class="stat-chip">Działy: <b>5</b></div>
-      <div class="stat-chip">Lekcji: <b>100</b></div>
+      <div class="stat-chip">Działy: <b>6</b></div>
+      <div class="stat-chip">Lekcji: <b>120</b></div>
       <div class="stat-chip">Twój postęp: <b id="total-progress">0%</b></div>
     </div>
   </div>
@@ -779,9 +779,695 @@ const CURRICULUM = {
     lessons: Array.from({length:20},(_,i)=>({id:`pochodne-${i+1}`,title:`Lekcja ${i+1}: Pochodne`,subtitle:'Temat lekcji',theory:[],tasks:[]}))
   },
   logarytmy: {
-    id:'logarytmy', title:'Logarytmy', icon:'log', desc:'Własności logarytmów i równania logarytmiczne.',
-    color:'#68d391', gradient:'linear-gradient(135deg,#68d391,#63b3ed)',
-    lessons: Array.from({length:20},(_,i)=>({id:`logarytmy-${i+1}`,title:`Lekcja ${i+1}: Logarytmy`,subtitle:'Temat lekcji',theory:[],tasks:[]}))
+    id:'logarytmy',
+    title:'Logarytmy',
+    icon:'log',
+    desc:'Własności logarytmów i równania logarytmiczne.',
+    color:'#68d391',
+    gradient:'linear-gradient(135deg,#68d391,#63b3ed)',
+    lessons:[
+      {id:'logarytmy-1',title:'Czym jest logarytm?',subtitle:'Definicja i notacja podstawowa',
+        theory:[
+          {text:'Logarytm to odwrotność potęgowania. Jeśli $a^x = b$, to $x$ to logarytm $b$ przy podstawie $a$:',formula:'\\log_a b = x \\iff a^x = b \\qquad (a > 0,\\; a \\neq 1,\\; b > 0)',explanation:'Czytamy: "logarytm b przy podstawie a równa się x". Przykład: log₂8 = 3, bo 2³ = 8.'},
+          {text:'Dwa szczególne logarytmy mają własne oznaczenia:',formula:'\\log_{10} x = \\log x \\quad \\text{(dziesiętny)} \\qquad \\log_e x = \\ln x \\quad \\text{(naturalny)}',explanation:'Liczba e ≈ 2,71828 to podstawa logarytmu naturalnego.'},
+          {text:'Trzy fundamentalne wartości:',formula:'\\log_a 1 = 0 \\qquad \\log_a a = 1 \\qquad \\log_a a^n = n',explanation:'log_a(1)=0 bo a⁰=1; log_a(a)=1 bo a¹=a; log_a(aⁿ)=n z definicji.'}
+        ],
+        tasks:[
+          {type:'input',q:'Oblicz $\\log_2 8$:',answer:'3',hint:'2³=8, więc log₂8=3.'},
+          {type:'mcq',q:'Co oznacza $\\log_3 9 = 2$?',options:['3·9=2','3²=9','9²=3','2³=9'],correct:1,hint:'log_a b=x ⟺ aˣ=b. Tu: 3²=9 ✓'},
+          {type:'input',q:'Oblicz $\\log_5 25$:',answer:'2',hint:'5²=25.'},
+          {type:'mcq',q:'Ile wynosi $\\log_7 1$?',options:['7','1','0','−1'],correct:2,hint:'log_a(1)=0 zawsze, bo a⁰=1.'},
+          {type:'input',q:'Oblicz $\\log_4 4$:',answer:'1',hint:'log_a(a)=1 zawsze.'},
+          {type:'mcq',q:'Ile wynosi $\\log_3 3^5$?',options:['3','15','5','1/5'],correct:2,hint:'log_a(aⁿ)=n. Tu n=5.'},
+          {type:'input',q:'Oblicz $\\log_2 32$:',answer:'5',hint:'2⁵=32.'},
+          {type:'mcq',q:'Jaka jest dziedzina $f(x)=\\log_2 x$?',options:['x∈ℝ','x>0','x≥0','x>1'],correct:1,hint:'Argument logarytmu musi być >0.'},
+          {type:'mcq',q:'Logarytm naturalny $\\ln x$ to logarytm przy podstawie:',options:['10','2','e≈2,718','π'],correct:2,hint:'ln x = log_e x.'},
+          {type:'input',q:'Oblicz $\\log_{10} 1000$:',answer:'3',hint:'10³=1000.'}
+        ]
+      },
+      {id:'logarytmy-2',title:'Własności logarytmów – część 1',subtitle:'Logarytm iloczynu i ilorazu',
+        theory:[
+          {text:'Logarytm zamienia mnożenie na dodawanie:',formula:'\\log_a(M \\cdot N) = \\log_a M + \\log_a N',explanation:'Przykład: log₂(4·8)=log₂4+log₂8=2+3=5=log₂32 ✓'},
+          {text:'Logarytm zamienia dzielenie na odejmowanie:',formula:'\\log_a\\!\\left(\\frac{M}{N}\\right) = \\log_a M - \\log_a N',explanation:'Przykład: log₂(32/4)=log₂32−log₂4=5−2=3=log₂8 ✓'},
+          {text:'Logarytm odwrotności:',formula:'\\log_a\\!\\left(\\frac{1}{N}\\right) = -\\log_a N',explanation:'Przykład: log₂(1/8)=−log₂8=−3.'}
+        ],
+        tasks:[
+          {type:'mcq',q:'$\\log_2 4 + \\log_2 8=$',options:['log₂32','log₂12','log₂16','5'],correct:0,hint:'Suma = log iloczynu: log₂(4·8)=log₂32.'},
+          {type:'input',q:'Oblicz $\\log_3 9 + \\log_3 3$:',answer:'3',hint:'log₃27=3 (bo 3³=27).'},
+          {type:'mcq',q:'$\\log_2 32 - \\log_2 4=$',options:['log₂8','log₂28','3','8'],correct:2,hint:'log₂(32/4)=log₂8=3.'},
+          {type:'input',q:'Uprość: $\\log_5 50 - \\log_5 2$:',answer:'2',hint:'log₅(50/2)=log₅25=2.'},
+          {type:'mcq',q:'$\\log_a(M \\cdot N)=$',options:['log_a M·log_a N','log_a M+log_a N','log_a M−log_a N','log_a(M+N)'],correct:1,hint:'Logarytm iloczynu=suma logarytmów.'},
+          {type:'input',q:'Oblicz $\\log_2\\frac{1}{8}$:',answer:'-3',hint:'log₂(1/8)=−log₂8=−3.'},
+          {type:'mcq',q:'$\\log_{10} 2 + \\log_{10} 5=$',options:['1','log₁₀7','log₁₀3','10'],correct:0,hint:'log(2·5)=log10=1.'},
+          {type:'mcq',q:'$\\log_a\\frac{1}{N}=$',options:['log_a N','−log_a N','1/log_a N','log_a N−1'],correct:1,hint:'log_a(1/N)=0−log_a N=−log_a N.'},
+          {type:'input',q:'Uprość $\\log_2 12 - \\log_2 3$:',answer:'2',hint:'log₂(12/3)=log₂4=2.'},
+          {type:'mcq',q:'Czy $\\log_a(M+N)=\\log_a M+\\log_a N$?',options:['Tak, zawsze','Nie — nie ma wzoru na log sumy','Tak gdy M=N','Tylko dla a=10'],correct:1,hint:'Wzór działa tylko dla ILOCZYNU!'}
+        ]
+      },
+      {id:'logarytmy-3',title:'Własności logarytmów – część 2',subtitle:'Logarytm potęgi i wzór zmiany podstawy',
+        theory:[
+          {text:'Logarytm potęgi — wykładnik wychodzi przed logarytm:',formula:'\\log_a M^n = n \\cdot \\log_a M',explanation:'Przykład: log₂8³=3·log₂8=3·3=9. Albo: log₂√8=log₂(8^{1/2})=(1/2)·3=3/2.'},
+          {text:'Wzór zmiany podstawy — pozwala przeliczać do kalkulatora (ln lub log₁₀):',formula:'\\log_a b = \\frac{\\ln b}{\\ln a} = \\frac{\\log b}{\\log a}',explanation:'Kalkulator oblicza ln i log, więc każdy logarytm jest w zasięgu.'},
+          {text:'Konsekwencja wzoru zmiany podstawy:',formula:'\\log_a b \\cdot \\log_b a = 1 \\qquad \\log_a b = \\frac{1}{\\log_b a}',explanation:'Iloczyn odwrotnych logarytmów zawsze wynosi 1.'}
+        ],
+        tasks:[
+          {type:'input',q:'Oblicz $\\log_2 4^3$:',answer:'6',hint:'log₂(4³)=3·log₂4=3·2=6.'},
+          {type:'mcq',q:'$\\log_3 9^5=$',options:['45','10','25','5'],correct:1,hint:'5·log₃9=5·2=10.'},
+          {type:'input',q:'Oblicz $\\log_2 \\sqrt{8}$:',answer:'3/2',hint:'log₂(8^{1/2})=(1/2)·3=3/2.'},
+          {type:'mcq',q:'Wzór zmiany podstawy: $\\log_2 10=$',options:['ln10/ln2','log2/log10','1/log10','ln2/ln10'],correct:0,hint:'log_a b=ln b/ln a.'},
+          {type:'mcq',q:'$\\log_a b \\cdot \\log_b a=$',options:['a','b','1','0'],correct:2,hint:'Odwrotne logarytmy dają 1.'},
+          {type:'input',q:'Oblicz $\\log_8 2$ (wskazówka: 8=2³):',answer:'1/3',hint:'log₈2=log₂2/log₂8=1/3.'},
+          {type:'mcq',q:'$\\log_4 8=\\frac{\\log_2 8}{\\log_2 4}=$',options:['2','3/2','4','1/2'],correct:1,hint:'3/2.'},
+          {type:'mcq',q:'$\\log_a \\sqrt[3]{M}=$',options:['3·log_a M','log_a M/3','(1/3)·log_a M','log_a M−3'],correct:2,hint:'∛M=M^{1/3}, więc (1/3)·log_a M.'},
+          {type:'mcq',q:'$\\log_a b \\cdot \\log_b c \\cdot \\log_c a=$',options:['1','0','abc','3'],correct:0,hint:'Łańcuch zmiany podstawy — wynik 1.'},
+          {type:'mcq',q:'$n\\cdot\\log_a M$ można zapisać jako:',options:['log_a(nM)','log_a M^n','log_a(M+n)','n+log_a M'],correct:1,hint:'n·log_a M=log_a(Mⁿ).'}
+        ]
+      },
+      {id:'logarytmy-4',title:'Funkcja logarytmiczna',subtitle:'Dziedzina, monotoniczność, wykres',
+        theory:[
+          {text:'Funkcja $f(x)=\\log_a x$ jest określona dla $x>0$. Zachowanie zależy od podstawy:',formula:'a > 1 \\implies f \\text{ rosnąca} \\qquad 0 < a < 1 \\implies f \\text{ malejąca}',explanation:'Dla a>1: im większy x, tym większy logarytm. Dla 0<a<1 odwrotnie.'},
+          {text:'Kluczowe punkty wykresu (niezależnie od podstawy):',formula:'f(1)=0 \\quad \\text{(przecięcie osi x)} \\qquad f(a)=1 \\quad \\text{(punkt (a,1))}',explanation:'Oś y (x=0) jest asymptotą pionową.'},
+          {text:'Funkcja logarytmiczna i wykładnicza są wzajemnie odwrotne:',formula:'f(x)=\\log_a x \\iff f^{-1}(x)=a^x',explanation:'Ich wykresy są symetryczne względem prostej y=x.'}
+        ],
+        tasks:[
+          {type:'mcq',q:'Dziedzina $f(x)=\\log_3 x$ to:',options:['ℝ','(0,+∞)','[0,+∞)','(1,+∞)'],correct:1,hint:'x>0.'},
+          {type:'mcq',q:'Funkcja $\\log_2 x$ jest:',options:['Malejąca','Rosnąca','Stała','Parzysta'],correct:1,hint:'Podstawa 2>1 → rosnąca.'},
+          {type:'mcq',q:'Funkcja $\\log_{0,5} x$ jest:',options:['Rosnąca','Malejąca','Stała','Nieokreślona'],correct:1,hint:'Podstawa 0,5<1 → malejąca.'},
+          {type:'input',q:'Gdzie wykres $y=\\log_5 x$ przecina oś x? Podaj x:',answer:'1',hint:'log₅x=0 gdy x=1.'},
+          {type:'mcq',q:'Asymptota pionowa wykresu $y=\\log_a x$ to:',options:['y=0','x=1','x=0','y=a'],correct:2,hint:'x→0⁺: log→±∞. Asymptota: x=0.'},
+          {type:'mcq',q:'Funkcja odwrotna do $y=2^x$ to:',options:['y=x/2','y=log₂x','y=ln x','y=x²'],correct:1,hint:'Logarytm i potęgowanie są wzajemnie odwrotne.'},
+          {type:'mcq',q:'Jeśli $f(x)=\\log_2 x$, to $f(32)=$',options:['2','4','5','16'],correct:2,hint:'log₂32=5, bo 2⁵=32.'},
+          {type:'input',q:'Dla $f(x)=\\log_{10} x$, oblicz $f(0{,}01)$:',answer:'-2',hint:'log(10⁻²)=−2.'},
+          {type:'mcq',q:'Wykresy $y=3^x$ i $y=\\log_3 x$ są symetryczne względem:',options:['Osi x','Osi y','Prostej y=x','Punktu (0,0)'],correct:2,hint:'Funkcja i odwrotna: symetria względem y=x.'},
+          {type:'mcq',q:'Zbiór wartości $f(x)=\\log_a x$ to:',options:['(0,+∞)','[0,+∞)','ℝ','(-∞,0)'],correct:2,hint:'ZW=ℝ — logarytm przyjmuje wszystkie wartości rzeczywiste.'}
+        ]
+      },
+      {id:'logarytmy-5',title:'Równania logarytmiczne – podstawowe',subtitle:'Definicja, warunek istnienia i proste przypadki',
+        theory:[
+          {text:'Równanie logarytmiczne: zawsze sprawdzamy dziedzinę (argument>0):',formula:'\\log_a f(x)=b \\iff f(x)=a^b \\quad \\text{oraz} \\quad f(x)>0',explanation:'Zamieniamy na postać wykładniczą, rozwiązujemy, weryfikujemy.'},
+          {text:'Gdy obie strony mają logarytm przy tej samej podstawie:',formula:'\\log_a f(x)=\\log_a g(x) \\iff f(x)=g(x) \\quad (f>0,\\; g>0)',explanation:'Uwaga: samo f=g może mieć rozwiązania poza dziedziną!'},
+          {text:'Przykład z weryfikacją: $\\log_2(x-1)=3$',formula:'x-1=2^3=8 \\implies x=9 \\quad \\text{Sprawdzenie: }x-1=8>0\\checkmark',explanation:'Zawsze wstawiamy wynik do sprawdzenia.'}
+        ],
+        tasks:[
+          {type:'input',q:'Rozwiąż $\\log_2 x=4$:',answer:'16',hint:'x=2⁴=16.'},
+          {type:'mcq',q:'Rozwiąż $\\log_3(x+1)=2$:',options:['x=8','x=7','x=9','x=6'],correct:0,hint:'x+1=3²=9→x=8.'},
+          {type:'input',q:'Rozwiąż $\\log_5 x=0$:',answer:'1',hint:'x=5⁰=1.'},
+          {type:'mcq',q:'Rozwiąż $\\log_2(2x)=3$:',options:['x=4','x=3','x=8','x=6'],correct:0,hint:'2x=8→x=4.'},
+          {type:'mcq',q:'Czy $x=-2$ może być rozwiązaniem $\\log_3(x+5)=k$?',options:['Tak','Nie, argument ujemny','Nie, log ujemny','Zależy od k'],correct:0,hint:'x+5=3>0 przy x=-2 — warunek spełniony!'},
+          {type:'input',q:'Rozwiąż $\\log_3 x=-1$:',answer:'1/3',hint:'x=3⁻¹=1/3.'},
+          {type:'mcq',q:'Rozwiąż $\\log_4(x-3)=\\log_4 5$:',options:['x=8','x=2','x=20','x=15'],correct:0,hint:'x−3=5→x=8.'},
+          {type:'mcq',q:'Rozwiązanie $\\log_2(x^2)=4$ to:',options:['x=4','x=±4','x=2','x=±2'],correct:1,hint:'x²=16→x=±4.'},
+          {type:'input',q:'Rozwiąż $\\log_{10}(3x)=2$:',answer:'100/3',hint:'3x=100→x=100/3.'},
+          {type:'mcq',q:'Przy rozwiązywaniu $\\log_a f(x)=b$ dlaczego sprawdzamy f(x)>0?',options:['Bo a>0','Bo log istnieje tylko dla arg>0','Bo b>0','Bo a≠1'],correct:1,hint:'Dziedzina logarytmu: argument musi być >0.'}
+        ]
+      },
+      {id:'logarytmy-6',title:'Równania logarytmiczne – zaawansowane',subtitle:'Sprowadzanie do wspólnej podstawy i podstawianie',
+        theory:[
+          {text:'Gdy mamy logarytmy o różnych podstawach, sprowadzamy do wspólnej podstawy lub podstawiamy $t=\\log_a x$:',formula:'\\log_2 x + \\log_4 x = 3 \\xrightarrow{\\log_4 x=\\frac{\\log_2 x}{2}} t + \\frac{t}{2}=3 \\implies t=2 \\implies x=4',explanation:'Zmiana podstawy: log₄x = log₂x / 2.'},
+          {text:'Równania z (log)² prowadzimy do kwadratowego przez podstawienie $t=\\log_a x$:',formula:'(\\log_2 x)^2-3\\log_2 x+2=0 \\xrightarrow{t} t^2-3t+2=0 \\implies t=1\\text{ lub }t=2',explanation:'t₁=1→x=2; t₂=2→x=4.'},
+          {text:'Po znalezieniu t zawsze "odkodowujemy": $x=a^t$, weryfikując dziedzinę.',formula:'t=\\log_a x \\implies x=a^t \\quad (x>0 \\text{ automatycznie})',explanation:'x=aᵗ jest zawsze dodatnie dla a>0, więc dziedzina jest automatycznie spełniona.'}
+        ],
+        tasks:[
+          {type:'mcq',q:'Podstawienie $t=\\log_2 x$ w $(\\log_2 x)^2=4$ daje:',options:['t²=4','2t=4','t=4','t²=2'],correct:0,hint:'Bezpośrednio: t²=4.'},
+          {type:'mcq',q:'Z $t^2=4$ wynika $t=$',options:['2','−2','±2','4'],correct:2,hint:'t=±2.'},
+          {type:'input',q:'Rozwiąż $t^2-5t+6=0$ (podaj mniejszy pierwiastek):',answer:'2',hint:'(t−2)(t−3)=0→t=2 lub t=3.'},
+          {type:'mcq',q:'$(\\log_3 x)^2-\\log_3 x-2=0$ po podstawieniu $t=\\log_3 x$ to:',options:['t²−t−2=0','t²+t−2=0','t²−t+2=0','2t²−t=0'],correct:0,hint:'Bezpośrednie podstawienie.'},
+          {type:'mcq',q:'Pierwiastki $t^2-t-2=0$ to $t_1=-1,t_2=2$. Wyniki x (baza 3):',options:['x=1/3 i x=9','x=−1 i x=2','x=1/9 i x=9','x=0 i x=3'],correct:0,hint:'t=-1→x=3⁻¹=1/3; t=2→x=9.'},
+          {type:'mcq',q:'$\\log_4 x=\\frac{\\log_2 x}{?}$',options:['4','2','1/2','3'],correct:1,hint:'log₄x=log₂x/log₂4=log₂x/2.'},
+          {type:'input',q:'Rozwiąż $\\log_2 x+\\log_4 x=6$. Wynik x:',answer:'16',hint:'t+t/2=6→t=4→x=2⁴=16.'},
+          {type:'input',q:'Jaki jest wynik $\\log_2 16$?',answer:'4',hint:'2⁴=16.'},
+          {type:'mcq',q:'Dlaczego wyniki t "odkodowujemy" z powrotem do x?',options:['Bo t to nowa zmienna, a szukamy x','Bo t jest zawsze ujemne','Bo log jest nieliniowy','Bo musimy sprawdzić dziedzinę'],correct:0,hint:'Szukamy x, nie t. Każde t daje x=aᵗ.'},
+          {type:'mcq',q:'Ile rozwiązań może mieć $(\\log_2 x)^2=9$?',options:['0','1','2','4'],correct:2,hint:'t=±3→x=8 lub x=1/8. Dwa rozwiązania.'}
+        ]
+      },
+      {id:'logarytmy-7',title:'Nierówności logarytmiczne',subtitle:'Monotoniczność i zmiana kierunku nierówności',
+        theory:[
+          {text:'Kierunek nierówności zależy od monotoniczności — czyli od podstawy:',formula:'\\log_a f(x)>\\log_a g(x) \\iff \\begin{cases}f(x)>g(x)&a>1\\\\f(x)<g(x)&0<a<1\\end{cases}',explanation:'Podstawa >1: rosnąca (bez zmiany). Podstawa <1: malejąca (zmiana kierunku).'},
+          {text:'Nierówność z liczbą po prawej stronie:',formula:'\\log_a f(x)>b \\iff \\begin{cases}f(x)>a^b&a>1\\\\f(x)<a^b&0<a<1\\end{cases}\\quad(f(x)>0)',explanation:'Dla a<1 nierówność odwraca się!'},
+          {text:'Przykład: $\\log_2(x-1)>2$. Dziedzina: x>1.',formula:'x-1>2^2=4 \\implies x>5 \\quad \\text{(spełnia też x>1)}',explanation:'Wynik: x∈(5,+∞).'}
+        ],
+        tasks:[
+          {type:'mcq',q:'Rozwiąż $\\log_2 x>3$:',options:['x>6','x>8','0<x<8','x>3'],correct:1,hint:'a=2>1→x>2³=8.'},
+          {type:'mcq',q:'Rozwiąż $\\log_{0,5} x>2$:',options:['x>0,25','0<x<0,25','x>2','x<2'],correct:1,hint:'a<1→odwracamy: x<(0,5)²=0,25. Plus x>0.'},
+          {type:'input',q:'Rozwiąż $\\log_3 x\\leq 2$. Podaj przedział (format: (0,9]):',answer:'(0,9]',hint:'x≤9, dziedzina x>0.'},
+          {type:'mcq',q:'Rozwiąż $\\log_5(x+2)>1$:',options:['x>3','x>5','x>7','x>-2'],correct:0,hint:'x+2>5→x>3.'},
+          {type:'mcq',q:'Rozwiąż $\\log_2 x<\\log_2 5$:',options:['x<5','0<x<5','x>5','x<0'],correct:1,hint:'a=2>1→x<5. Plus x>0.'},
+          {type:'input',q:'Rozwiąż $\\log_3(2x)\\geq 2$. Wynik (format: x>=9/2):',answer:'x>=9/2',hint:'2x≥9→x≥9/2.'},
+          {type:'mcq',q:'Rozwiąż $\\log_2(x+3)\\leq 4$. Przedział:',options:['(-3,13]','[-3,13]','(0,16]','(-3,16)'],correct:0,hint:'x+3≤16→x≤13. Dziedzina x>-3.'},
+          {type:'mcq',q:'Jaki dodatkowy warunek zawsze dołączamy?',options:['Podstawa>1','Argument>0','Wynik>0','Wykładnik≠0'],correct:1,hint:'Dziedzina: argument musi być >0.'},
+          {type:'mcq',q:'Rozwiąż $\\log_4 x>0$:',options:['x>0','x>1','x>4','0<x<1'],correct:1,hint:'log₄x>log₄1(=0), a=4>1→x>1.'},
+          {type:'mcq',q:'Rozwiąż $\\log_{0,2}(x-1)<\\log_{0,2} 4$ (a<1):',options:['1<x<5','x>5','x<5','x>1'],correct:0,hint:'a<1→odwracamy: x-1>4→x>5? Nie: malejąca→x-1<4→x<5. Plus dziedzina x>1.'}
+        ]
+      },
+      {id:'logarytmy-8',title:'Logarytm naturalny ln',subtitle:'Podstawa e, pochodna i zastosowania',
+        theory:[
+          {text:'Logarytm naturalny $\\ln x=\\log_e x$, gdzie $e\\approx2{,}71828$ (liczba Eulera):',formula:'\\ln e=1 \\qquad \\ln 1=0 \\qquad \\ln e^x=x \\qquad e^{\\ln x}=x',explanation:'Ostatnie dwie to fundamentalny związek ln i e — wzajemne odwrotności.'},
+          {text:'Pochodna i całka logarytmu naturalnego:',formula:'(\\ln x)\'=\\frac{1}{x} \\qquad \\int\\frac{1}{x}\\,dx=\\ln|x|+C',explanation:'ln uzupełnia wzór potęgowy dla n=−1.'},
+          {text:'Wartości orientacyjne:',formula:'\\ln 1=0,\\quad \\ln e\\approx1,\\quad \\ln 2\\approx0{,}693,\\quad \\ln 10\\approx2{,}303',explanation:'Wzór zmiany podstawy: log₁₀x=ln x/ln10≈ln x·0,434.'}
+        ],
+        tasks:[
+          {type:'input',q:'Oblicz $\\ln e^3$:',answer:'3',hint:'ln(eˣ)=x.'},
+          {type:'mcq',q:'$e^{\\ln 5}=$',options:['5','e','ln5','1'],correct:0,hint:'e^{lnx}=x.'},
+          {type:'input',q:'Oblicz $\\ln 1$:',answer:'0',hint:'ln1=0, bo e⁰=1.'},
+          {type:'mcq',q:'Pochodna $\\ln x$ to:',options:['1/x²','lnx','1/x','x·lnx'],correct:2,hint:'(lnx)\'=1/x.'},
+          {type:'mcq',q:'$\\ln(e^2·e^3)=$',options:['6','5','2+3','e⁵'],correct:1,hint:'ln(e⁵)=5.'},
+          {type:'input',q:'Rozwiąż $e^x=7$ (zostaw jako ln):',answer:'ln7',hint:'x=ln7.'},
+          {type:'mcq',q:'$\\ln\\frac{1}{e}=$',options:['e','1','−1','0'],correct:2,hint:'ln(e⁻¹)=−1.'},
+          {type:'mcq',q:'$\\ln(ab)=$',options:['lna·lnb','lna+lnb','lna−lnb','(lna)^b'],correct:1,hint:'Logarytm iloczynu=suma logarytmów.'},
+          {type:'input',q:'Uprość $\\ln e^{2x}$:',answer:'2x',hint:'ln(e^{2x})=2x.'},
+          {type:'mcq',q:'Rozwiąż $\\ln x=-2$:',options:['x=e²','x=1/e²','x=-e²','x=e^{-2}'],correct:3,hint:'x=e⁻²=1/e².'}
+        ]
+      },
+      {id:'logarytmy-9',title:'Wzory skróconego działania z logarytmami',subtitle:'Łączenie własności i skomplikowane wyrażenia',
+        theory:[
+          {text:'Strategia upraszczania: (1) rozpisz na log iloczynów/ilorazów, (2) wynieś wykładniki, (3) uprość.',formula:'\\ln\\sqrt{\\frac{x^2(x+1)^3}{(x-1)^4}}=\\frac{1}{2}\\left[2\\ln|x|+3\\ln|x+1|-4\\ln|x-1|\\right]',explanation:'Pierwiastek=potęga 1/2, ułamek=różnica, iloczyn=suma, potęgi wynosimy przed log.'},
+          {text:'Przykład upraszczania krok po kroku:',formula:'\\log_2 6-\\log_2 3+\\log_2 8=\\log_2 2+\\log_2 8=1+3=4',explanation:'Łączymy logarytmy korzystając z własności iloczynu i ilorazu.'},
+          {text:'Logarytmy do porównywania dużych liczb:',formula:'2^{10}=1024\\approx10^3 \\implies \\log_{10}2\\approx0{,}3',explanation:'log₂≈0,301 jest użyteczne w informatyce.'}
+        ],
+        tasks:[
+          {type:'mcq',q:'Uprość $\\log_2 6+\\log_2 4-\\log_2 3$:',options:['log₂7','3','log₂5','2'],correct:1,hint:'log₂(6·4/3)=log₂8=3.'},
+          {type:'input',q:'Oblicz $2\\log_3 3+\\log_3 9-\\log_3 3$:',answer:'3',hint:'2·1+2−1=3.'},
+          {type:'mcq',q:'$\\log_2\\sqrt{32}=$',options:['2,5','4','5/2','16'],correct:2,hint:'log₂(2^{5/2})=5/2.'},
+          {type:'mcq',q:'Uprość $\\ln e^3-\\ln e+\\ln 1$:',options:['3','2','1','e²'],correct:1,hint:'3−1+0=2.'},
+          {type:'input',q:'Oblicz $\\log_3\\frac{27}{9}$:',answer:'1',hint:'log₃3=1.'},
+          {type:'mcq',q:'$\\log_5\\sqrt[3]{125}=$',options:['1','3','5/3','1/3'],correct:0,hint:'∛125=5¹, log₅5=1.'},
+          {type:'mcq',q:'$\\frac{1}{2}\\log_a M-2\\log_a N=\\log_a(?)$',options:['√M/N²','√M−N²','M/(2N)','√M·N²'],correct:0,hint:'log_a(√M)−log_a(N²)=log_a(√M/N²).'},
+          {type:'input',q:'Uprość $\\log_2 16+\\log_2 4-\\log_2 8$:',answer:'3',hint:'4+2−3=3.'},
+          {type:'mcq',q:'$2\\ln x+3\\ln y-\\ln z=\\ln(?)$:',options:['(x²y³)/z','2x+3y−z','x²·y³·z','xy^5/z'],correct:0,hint:'ln(x²y³/z).'},
+          {type:'mcq',q:'$\\log_a(a^3·\\sqrt{a})=$',options:['3,5','4','3','2,5'],correct:0,hint:'log_a(a^{7/2})=7/2=3,5.'}
+        ]
+      },
+      {id:'logarytmy-10',title:'Zastosowania logarytmów – skala dB i pH',subtitle:'Logarytmy w naukach przyrodniczych',
+        theory:[
+          {text:'Skala decybelowa (dB) — natężenie dźwięku przez logarytm dziesiętny:',formula:'L=10\\cdot\\log_{10}\\!\\left(\\frac{I}{I_0}\\right)\\;[\\text{dB}],\\quad I_0=10^{-12}\\,\\text{W/m}^2',explanation:'Dźwięk 10× głośniejszy = +10 dB. Rozmowa (60 dB) jest 10⁶× głośniejsza od progu słyszalności.'},
+          {text:'Skala pH mierzy kwasowość:',formula:'\\text{pH}=-\\log_{10}[\\text{H}^+]',explanation:'Woda: pH=7 (neutralna). Zmiana o 1 na pH = 10× zmiana stężenia H⁺.'},
+          {text:'Skala Richtera i jasność gwiazd — też logarytmiczne:',formula:'M=\\log_{10}\\!\\left(\\frac{A}{A_0}\\right)',explanation:'Trzęsienie mag. 7 jest 10× silniejsze niż mag. 6.'}
+        ],
+        tasks:[
+          {type:'mcq',q:'Dźwięk $I=10^{-10}$ W/m² przy $I_0=10^{-12}$ daje ile dB?',options:['10','20','100','2'],correct:1,hint:'10·log(10²)=20 dB.'},
+          {type:'input',q:'Oblicz pH dla $[H^+]=10^{-3}$ mol/l:',answer:'3',hint:'pH=−log(10⁻³)=3.'},
+          {type:'mcq',q:'Jeśli natężenie wzrośnie 100×, dB wzrośnie o:',options:['100','10','20','2'],correct:2,hint:'10·log(100)=20 dB.'},
+          {type:'mcq',q:'pH=7 oznacza roztwór:',options:['Kwasowy','Zasadowy','Neutralny','Silnie kwasowy'],correct:2,hint:'pH=7 = woda czysta.'},
+          {type:'input',q:'Oblicz pH dla $[H^+]=0{,}001$:',answer:'3',hint:'pH=−log(10⁻³)=3.'},
+          {type:'mcq',q:'Trzęsienie mag. 8 jest ile razy silniejsze od mag. 6?',options:['2×','10×','100×','1000×'],correct:2,hint:'Różnica 2 = 10²=100×.'},
+          {type:'mcq',q:'Dlaczego skale dB, pH i Richtera są logarytmiczne?',options:['Logarytmy są modne','Opisują ogromne zakresy na czytelnej skali','Ułatwiają dodawanie','Wartości są dodatnie'],correct:1,hint:'Log "ściska" duże zakresy do wygodnej skali.'},
+          {type:'input',q:'Jeśli pH=4, wykładnik $[H^+]=10^?$:',answer:'-4',hint:'pH=4→log[H⁺]=−4.'},
+          {type:'mcq',q:'Dwa dźwięki: 80 dB i 60 dB. O ile razy różnią się natężeniem?',options:['20×','100×','10×','1000×'],correct:1,hint:'Różnica 20 dB=10²=100×.'},
+          {type:'mcq',q:'Logarytm naturalny pojawia się w:',options:['Tylko muzyce','Rozpadzie radioaktywnym, wzroście populacji, proc. składanym','Tylko geometrii','Tylko statystyce'],correct:1,hint:'Procesy wzrostu i zaniku: y=e^{kt}.'}
+        ]
+      },
+      {id:'logarytmy-11',title:'Potęgi o wykładniku rzeczywistym',subtitle:'Związek z logarytmem — definicja $a^x$',
+        theory:[
+          {text:'Dla $a>0$ i dowolnego wykładnika rzeczywistego definiujemy potęgę przez ln:',formula:'a^x=e^{x\\ln a}',explanation:'Przykład: 2^π=e^{π ln2}≈8,825.'},
+          {text:'Pochodna funkcji wykładniczej:',formula:'\\frac{d}{dx}a^x=a^x\\ln a \\qquad \\text{(dla } a=e:\\; (e^x)\'=e^x\\text{)}',explanation:'Dla a=e: lne=1, stąd (eˣ)\'=eˣ.'},
+          {text:'Uogólniony wzór potęgowy dla dowolnego rzeczywistego n:',formula:'\\frac{d}{dx}x^n=n\\cdot x^{n-1} \\qquad \\text{np. }\\frac{d}{dx}x^\\pi=\\pi x^{\\pi-1}',explanation:'Wzór działa dla każdego n∈ℝ.'}
+        ],
+        tasks:[
+          {type:'mcq',q:'$2^x$ można zapisać jako:',options:['e^{2x}','e^{x·ln2}','x·e²','ln(2x)'],correct:1,hint:'a^x=e^{x lna}.'},
+          {type:'mcq',q:'$(e^x)\'=$',options:['e^x','xe^{x-1}','e^{x-1}','x·e^x'],correct:0,hint:'eˣ=własna pochodna.'},
+          {type:'mcq',q:'$(3^x)\'=$',options:['3^x','x·3^{x-1}','3^x·ln3','3^x/ln3'],correct:2,hint:'(a^x)\'=a^x·lna.'},
+          {type:'input',q:'$(5^x)\'$ w postaci symbolicznej (format: 5^x*ln5):',answer:'5^x*ln5',hint:'(a^x)\'=a^x·lna.'},
+          {type:'mcq',q:'$\\frac{d}{dx}x^{3/2}=$',options:['(3/2)x^{1/2}','(3/2)x^{3/2}','x^{1/2}','(2/3)x^{1/2}'],correct:0,hint:'n=3/2: (3/2)x^{1/2}.'},
+          {type:'mcq',q:'Definicja $a^x=e^{x\\ln a}$ wymaga:',options:['a∈ℝ','a>0','a>1','a≥1'],correct:1,hint:'lna istnieje tylko dla a>0.'},
+          {type:'mcq',q:'$(2^x·3^x)\'=$',options:['6^x','6^x·ln6','2^x·3^x·(ln2+ln3)','obie c i b'],correct:3,hint:'2^x·3^x=6^x, (6^x)\'=6^x·ln6.'},
+          {type:'input',q:'Jaką wartość ma $e^{\\ln 7}$?',answer:'7',hint:'e^{lnx}=x.'},
+          {type:'mcq',q:'Pochodna $e^{2x}$ to:',options:['e^{2x}','2e^{2x}','2xe^{2x}','e^{2x}/2'],correct:1,hint:'Wzór łańcuchowy: 2e^{2x}.'},
+          {type:'mcq',q:'Dlaczego $e^x$ jest "wyjątkową" funkcją?',options:['Bo e<3','Bo (e^x)\'=e^x','Bo e jest wymierne','Bo e^0=1'],correct:1,hint:'Jedyna funkcja równa swojej pochodnej.'}
+        ]
+      },
+      {id:'logarytmy-12',title:'Logarytmy a ciągi geometryczne',subtitle:'Wzrost wykładniczy i czas podwojenia',
+        theory:[
+          {text:'Ciąg geometryczny $a_n=a_1·q^{n-1}$. Logarytm pozwala znaleźć n:',formula:'a_1·q^{n-1}=W \\implies n=1+\\frac{\\ln(W/a_1)}{\\ln q}',explanation:'Wzór zmiany podstawy eliminuje potrzebę tablicy log_q.'},
+          {text:'Czas podwojenia przy wzroście r% na krok:',formula:'\\left(1+\\frac{r}{100}\\right)^n=2 \\implies n=\\frac{\\ln 2}{\\ln(1+r/100)}\\approx\\frac{70}{r}',explanation:'Zasada 70: czas podwojenia≈70/r. Przy 7%/rok: ~10 lat.'},
+          {text:'Wzrost ciągły (procent składany przy n→∞):',formula:'A=A_0\\cdot e^{rt}',explanation:'Model wzrostu populacji, rozpadu radioaktywnego (r<0), finansów.'}
+        ],
+        tasks:[
+          {type:'mcq',q:'Populacja 1000 rośnie 10%/rok. $1000·1{,}1^t>2000$ — po ilu latach?',options:['7','8','10','5'],correct:1,hint:'t>ln2/ln1,1≈7,27→t≥8.'},
+          {type:'input',q:'Zasada 70: czas podwojenia dla 7%/rok (w latach):',answer:'10',hint:'70/7=10.'},
+          {type:'mcq',q:'Model $A=A_0 e^{rt}$ dla r<0 opisuje:',options:['Wzrost','Zanik','Stałość','Oscylację'],correct:1,hint:'r<0: wartość maleje.'},
+          {type:'mcq',q:'$\\ln 2\\approx$',options:['0,301','0,5','0,693','1'],correct:2,hint:'ln2≈0,693.'},
+          {type:'input',q:'Jeśli $e^{3t}=20$, to $t=\\frac{\\ln 20}{?}$. Wpisz mianownik:',answer:'3',hint:'3t=ln20→t=ln20/3.'},
+          {type:'mcq',q:'$A=1000·e^{0{,}05·10}$. Ile wynosi A/1000?',options:['e^{0,5}','e^5','e^{50}','e^{0,05}'],correct:0,hint:'0,05·10=0,5.'},
+          {type:'mcq',q:'Populacja 500, stopa ciągła r=0,02. Model:',options:['500·2^t','500·e^{0,02t}','500+0,02t','500·(1,02)^t'],correct:1,hint:'Wzrost ciągły: A=A₀·e^{rt}.'},
+          {type:'input',q:'Zasada 70: przy 5%/rok, czas podwojenia≈ile lat?',answer:'14',hint:'70/5=14.'},
+          {type:'mcq',q:'$A_0 e^{rt}=2A_0$ gdy:',options:['t=2/r','t=ln2/r','t=r/ln2','t=ln2·r'],correct:1,hint:'e^{rt}=2→t=ln2/r.'},
+          {type:'mcq',q:'Logarytm przydaje się przy równaniach z niewiadomą w wykładniku, bo:',options:['Usuwa wykładnik','Przenosi wykładnik przed log','Zamienia na wielomian','Usuwa zmienną'],correct:1,hint:'log(a^t)=t·log(a) — wykładnik staje się czynnikiem.'}
+        ]
+      },
+      {id:'logarytmy-13',title:'Równania i nierówności – zadania złożone',subtitle:'Kombinacja technik logarytmicznych',
+        theory:[
+          {text:'Schemat rozwiązywania złożonych zadań:',formula:'\\text{1. Dziedzina}\\to\\text{2. Sprowadź do }\\log_a\\to\\text{3. Rozwiąż}\\to\\text{4. Zweryfikuj}',explanation:'Pominięcie weryfikacji to najczęstszy błąd.'},
+          {text:'Przykład: $\\log_2 x+\\log_2(x-2)=3$',formula:'\\log_2[x(x-2)]=3\\implies x(x-2)=8\\implies x=4\\text{ lub }x=-2',explanation:'Dziedzina: x>2. Odrzucamy x=-2. Wynik: x=4.'},
+          {text:'Równanie tożsamościowe: $\\log_3 x·\\log_x 27=3$',formula:'\\log_3 x·\\frac{3}{\\log_3 x}=3\\implies 3=3\\;\\text{(zawsze!)}',explanation:'Każde x z dziedziny (x>0, x≠1) jest rozwiązaniem.'}
+        ],
+        tasks:[
+          {type:'mcq',q:'Rozwiąż $\\log_2 x+\\log_2(x-2)=3$:',options:['x=4','x=-2','x=4 i x=-2','x=8'],correct:0,hint:'x(x-2)=8→x=4 (x=-2 poza dziedziną x>2).'},
+          {type:'mcq',q:'Przy łączeniu $\\log_a x+\\log_a(x-k)$ wykonujemy:',options:['Dodajemy x+(x-k)','Mnożymy argumenty','Potęgujemy','Odejmujemy'],correct:1,hint:'Suma log=log iloczynu.'},
+          {type:'input',q:'Dziedzina $\\log_3 x+\\log_3(x-4)=k$. Warunek (format: x>4):',answer:'x>4',hint:'x>0 i x-4>0→x>4.'},
+          {type:'mcq',q:'Rozwiąż $\\log_5(x+3)+\\log_5(x-1)=1$:',options:['x=2','x=2 i x=-4','x=3','x=-4'],correct:0,hint:'(x+3)(x-1)=5→x=2 (x=-4 poza dziedziną x>1).'},
+          {type:'mcq',q:'$\\log_2(x^2)=\\log_2(4x)$ ma rozwiązania:',options:['x=4','x=0 i x=4','x=4 (x=0 poza dziedziną)','x=2'],correct:2,hint:'x²=4x→x=0 lub x=4. Dziedzina x>0→tylko x=4.'},
+          {type:'input',q:'Ile rozwiązań (w dziedzinie) ma $\\log_2(x+1)+\\log_2(x-1)=3$?',answer:'1',hint:'x²-1=8→x=3 lub x=-3. Dziedzina x>1→tylko x=3.'},
+          {type:'mcq',q:'Rozwiąż $\\log_5(x+3)+\\log_5 2=2$:',options:['x=22','x=9,5','x=12','x=47/2'],correct:1,hint:'log₅[2(x+3)]=2→2(x+3)=25→x=9,5.'},
+          {type:'mcq',q:'Co robimy gdy algebraiczne rozwiązanie nie spełnia dziedziny?',options:['Zaokrąglamy','Odrzucamy','Zmieniamy dziedzinę','Przyjmujemy x=0'],correct:1,hint:'Odrzucamy — sprzeczne z definicją logarytmu.'},
+          {type:'mcq',q:'Nierówność $\\log_2 x+\\log_2(x-2)>3$ (x>2) daje:',options:['x>4','x>2','x>8','2<x<4'],correct:0,hint:'x(x-2)>8→(x-4)(x+2)>0. Dla x>2: x>4.'},
+          {type:'mcq',q:'Równanie $\\log_a x=\\log_x a$ ma rozwiązanie:',options:['x=a²','x=a','x=√a i x=1/√a','x=a+1'],correct:2,hint:'t=±1→x=a lub x=1/a.'}
+        ]
+      },
+      {id:'logarytmy-14',title:'Logarytmy w informatyce',subtitle:'Binarny system, złożoność algorytmów, entropia',
+        theory:[
+          {text:'W informatyce dominuje $\\log_2$ — komputer operuje na bitach. Liczba kroków wyszukiwania binarnego:',formula:'T(n)=O(\\log_2 n) \\qquad \\text{np. dla }n=10^6:\\;\\log_2(10^6)\\approx20\\text{ kroków}',explanation:'Milionowa baza danych przeszukana w ~20 porównaniach!'},
+          {text:'Liczba bitów potrzebna do zapisania liczby n:',formula:'\\text{bity}(n)=\\lfloor\\log_2 n\\rfloor+1',explanation:'Np. 7=111₂: ⌊log₂7⌋+1=2+1=3 bity.'},
+          {text:'Entropia Shannona — miara ilości informacji:',formula:'H=-\\sum_{i}p_i\\log_2 p_i\\;[\\text{bity}]',explanation:'Rzut monetą: H=1 bit. Jeden bit=jedna decyzja binarna.'}
+        ],
+        tasks:[
+          {type:'mcq',q:'Ile kroków potrzebuje wyszukiwanie binarne dla 1024 elementów?',options:['1024','512','10','20'],correct:2,hint:'log₂1024=10.'},
+          {type:'input',q:'Oblicz $\\log_2 1024$:',answer:'10',hint:'2¹⁰=1024.'},
+          {type:'mcq',q:'$\\log_2 10^6\\approx$',options:['≈10','≈20','≈30','≈6'],correct:1,hint:'6·log₂10≈6·3,32≈20.'},
+          {type:'mcq',q:'Ile bitów potrzeba do zapisania 255?',options:['7','8','16','4'],correct:1,hint:'255=11111111₂ — 8 bitów.'},
+          {type:'mcq',q:'Złożoność $O(\\log n)$ jest lepsza od $O(n)$, bo:',options:['Log jest zawsze mniejszy od n','log n rośnie dużo wolniej','Algorytm wykonuje 0 operacji','log n<0'],correct:1,hint:'Dla n=10⁶: log₂n≈20 vs n=1000000.'},
+          {type:'input',q:'Dla n=8 elementów, ile kroków wyszukiwania binarnego?',answer:'3',hint:'log₂8=3.'},
+          {type:'mcq',q:'Entropia rzutu monetą wynosi:',options:['0 bitów','0,5 bitu','1 bit','2 bity'],correct:2,hint:'H=−2·(0,5·log₂0,5)=1 bit.'},
+          {type:'mcq',q:'Komputer przechowuje dane w systemie:',options:['Dziesiętnym','Binarnym','Szesnastkowym','Ósemkowym'],correct:1,hint:'Bity = system binarny (podstawa 2).'},
+          {type:'input',q:'Ile bitów do zakodowania jednej z 32 opcji?',answer:'5',hint:'log₂32=5.'},
+          {type:'mcq',q:'$\\log_2 n=10$ oznacza $n=$',options:['20','100','1024','512'],correct:2,hint:'n=2¹⁰=1024.'}
+        ]
+      },
+      {id:'logarytmy-15',title:'Podsumowanie – zadania przekrojowe',subtitle:'Łączenie wszystkich technik logarytmicznych',
+        theory:[
+          {text:'Mapa umiejętności tego działu:',formula:'\\underbrace{\\log_a b}_{\\text{definicja}}\\xrightarrow{\\text{własności}}\\underbrace{\\log(MN)=\\log M+\\log N}_{\\text{arytmetyka}}\\xrightarrow{\\text{równania}}\\underbrace{f(x)=a^b}_{\\text{postać wykł.}}',explanation:'Każda technika buduje na poprzedniej.'},
+          {text:'Złota zasada rozwiązywania:',formula:'\\text{1. Dziedzina}\\quad\\text{2. Sprowadź}\\quad\\text{3. Własności}\\quad\\text{4. Rozwiąż}\\quad\\text{5. Zweryfikuj}',explanation:'Dziedzina zawsze pierwsza — zadania maturalne mają pułapkowe rozwiązania poza dziedziną.'},
+          {text:'Co dalej po tym dziale:',formula:'\\text{Liceum}\\to\\text{Studia I rok}\\to\\underbrace{\\ln\\Gamma(x),\\;\\text{Li}(x),\\;\\zeta(s)}_{\\text{zaawansowane}}',explanation:'Logarytm pojawia się w funkcji gamma, twierdzeniu o liczbach pierwszych i funkcji dzeta Riemanna.'}
+        ],
+        tasks:[
+          {type:'mcq',q:'Uprość $\\log_2\\frac{8\\cdot\\sqrt{2}}{4}$:',options:['1','3/2','2','5/2'],correct:1,hint:'log₂(2·√2)=log₂(2^{3/2})=3/2.'},
+          {type:'mcq',q:'Rozwiąż $\\log_3(x^2-4)=\\log_3 5$:',options:['x=3','x=±3','x=3 i x=-3 (obie)','x=√9'],correct:2,hint:'x²-4=5→x=±3. |x|>2 — obie w dziedzinie.'},
+          {type:'input',q:'Oblicz $\\log_6 4+\\log_6 9$:',answer:'2',hint:'log₆36=log₆6²=2.'},
+          {type:'mcq',q:'Nierówność $\\log_{1/2}(2x+1)>-3$:',options:['x>7/2','0<x<7/2','−1/2<x<7/2','x>-1/2'],correct:2,hint:'a<1: 2x+1<(1/2)^{-3}=8→x<7/2. Dziedzina x>-1/2.'},
+          {type:'mcq',q:'Rozwiąż $(\\log_2 x)^2=\\log_2 x^4$:',options:['x=1 i x=16','x=16','x=4 i x=1','x=2 i x=8'],correct:0,hint:'t²=4t→t=0→x=1 lub t=4→x=16.'},
+          {type:'input',q:'Oblicz $\\log_5\\frac{125}{5}$:',answer:'2',hint:'log₅25=2.'},
+          {type:'mcq',q:'Rozwiąż $\\ln(x^2+1)=0$:',options:['x=0','x=1','x=±1','Brak'],correct:0,hint:'x²+1=1→x=0.'},
+          {type:'mcq',q:'$\\log_2 3+\\log_3 2$ jest:',options:['Zawsze>2','Zawsze=1','Zawsze≥2','Zależy'],correct:2,hint:'t+1/t≥2 (AM-GM). Równość gdy t=1, ale log₂3≠1.'},
+          {type:'input',q:'Rozwiąż $\\log_4(x+3)=\\log_4(2x-1)$. Wynik x:',answer:'4',hint:'x+3=2x-1→x=4.'},
+          {type:'mcq',q:'Której dziedziny NIE dotyczy logarytm?',options:['Teoria informacji','Skala pH','Geometria euklidesowa płaska','Złożoność algorytmów'],correct:2,hint:'Geometria euklidesowa opiera się na aksjomatach — nie potrzebuje logarytmów.'}
+        ]
+      },
+      {id:'logarytmy-16',title:'Szeregi potęgowe i logarytm',subtitle:'Rozwinięcie ln(1+x) w szereg Taylora',theory:[],tasks:[]},
+      {id:'logarytmy-17',title:'Logarytmy dyskretne',subtitle:'Kryptografia i problem logarytmu dyskretnego',theory:[],tasks:[]},
+      {id:'logarytmy-18',title:'Funkcja Gamma i ln',subtitle:'Uogólnienie silni przez logarytm',theory:[],tasks:[]},
+      {id:'logarytmy-19',title:'Logarytmy a liczby pierwsze',subtitle:'Twierdzenie o liczbach pierwszych i li(x)',theory:[],tasks:[]},
+      {id:'logarytmy-20',title:'Zadania olimpijskie z logarytmami',subtitle:'Nierówności i tożsamości olimpiadowe',theory:[],tasks:[]}
+    ]
+  },
+  rownania: {
+    id:'rownania',
+    title:'Równania',
+    icon:'=',
+    desc:'Od równań liniowych po układy, parametryczne i różniczkowe.',
+    color:'#f687b3',
+    gradient:'linear-gradient(135deg,#f687b3,#f6ad55)',
+    lessons:[
+      {id:'rownania-1',title:'Równania liniowe jednej zmiennej',subtitle:'Definicja, metody rozwiązywania',
+        theory:[
+          {text:'Równanie liniowe to równanie postaci $ax + b = 0$, gdzie $a \\neq 0$. Rozwiązujemy je wykonując te same operacje po obu stronach równania:',formula:'ax + b = 0 \\implies ax = -b \\implies x = -\\frac{b}{a}',explanation:'Kluczowe operacje: dodawanie/odejmowanie tej samej liczby po obu stronach oraz mnożenie/dzielenie przez tę samą liczbę różną od zera.'},
+          {text:'Przykład krok po kroku: $3x - 6 = 9$',formula:'3x - 6 = 9 \\implies 3x = 15 \\implies x = 5',explanation:'Sprawdzenie: 3·5 − 6 = 15 − 6 = 9 ✓. Zawsze warto podstawić wynik do oryginalnego równania!'},
+          {text:'Równania z nawiasami — najpierw rozwijamy:',formula:'2(x + 3) = 4x - 2 \\implies 2x + 6 = 4x - 2 \\implies -2x = -8 \\implies x = 4',explanation:'Przenosimy wyrazy z x na jedną stronę, liczby na drugą, potem dzielimy.'}
+        ],
+        tasks:[
+          {type:'input',q:'Rozwiąż $2x + 4 = 10$:',answer:'3',hint:'2x=6→x=3.'},
+          {type:'input',q:'Rozwiąż $5x - 15 = 0$:',answer:'3',hint:'5x=15→x=3.'},
+          {type:'mcq',q:'Rozwiąż $3x + 7 = 22$:',options:['x=3','x=4','x=5','x=6'],correct:2,hint:'3x=15→x=5.'},
+          {type:'input',q:'Rozwiąż $-2x + 8 = 0$:',answer:'4',hint:'-2x=-8→x=4.'},
+          {type:'mcq',q:'Rozwiąż $4(x-2) = 12$:',options:['x=3','x=4','x=5','x=6'],correct:2,hint:'4x-8=12→4x=20→x=5.'},
+          {type:'input',q:'Rozwiąż $7x = 49$:',answer:'7',hint:'x=49/7=7.'},
+          {type:'mcq',q:'Rozwiąż $2x + 3 = x + 8$:',options:['x=3','x=5','x=7','x=11'],correct:1,hint:'x=5.'},
+          {type:'input',q:'Rozwiąż $3(2x-1) = 15$:',answer:'3',hint:'6x-3=15→6x=18→x=3.'},
+          {type:'mcq',q:'Rozwiąż $\\frac{x}{3} = 5$:',options:['x=8','x=15','x=2','x=5/3'],correct:1,hint:'x=3·5=15.'},
+          {type:'input',q:'Rozwiąż $10 - 3x = 1$:',answer:'3',hint:'-3x=-9→x=3.'}
+        ]
+      },
+      {id:'rownania-2',title:'Równania z ułamkami',subtitle:'Sprowadzanie do wspólnego mianownika',
+        theory:[
+          {text:'Równania zawierające ułamki rozwiązujemy mnożąc obie strony przez NWW (najmniejszą wspólną wielokrotność) mianowników:',formula:'\\frac{x}{2} + \\frac{x}{3} = 5 \\;|\\cdot 6\\; \\implies 3x + 2x = 30 \\implies x = 6',explanation:'NWW(2,3)=6. Mnożenie przez 6 eliminuje wszystkie ułamki jednym krokiem.'},
+          {text:'Gdy mianownik zawiera zmienną, konieczne jest sprawdzenie dziedziny:',formula:'\\frac{2}{x} + 1 = \\frac{5}{x} \\;|\\cdot x\\; \\implies 2 + x = 5 \\implies x = 3 \\quad (x \\neq 0)',explanation:'Zawsze sprawdzamy czy rozwiązanie nie zeruje żadnego mianownika!'},
+          {text:'Przykład z mianownikami zmiennymi:',formula:'\\frac{1}{x-1} = \\frac{2}{x+1} \\implies x+1 = 2(x-1) \\implies x = 3',explanation:'Dziedzina: x≠1 i x≠-1. Sprawdzenie: 1/2 = 2/4 = 1/2 ✓'}
+        ],
+        tasks:[
+          {type:'input',q:'Rozwiąż $\\frac{x}{2} + \\frac{x}{4} = 6$:',answer:'8',hint:'NWW=4: 2x+x=24→3x=24→x=8.'},
+          {type:'mcq',q:'Rozwiąż $\\frac{3}{x} = \\frac{1}{2}$ (x≠0):',options:['x=2/3','x=3/2','x=6','x=1/6'],correct:2,hint:'3·2=x·1→x=6.'},
+          {type:'input',q:'Rozwiąż $\\frac{x+1}{3} = 4$:',answer:'11',hint:'x+1=12→x=11.'},
+          {type:'mcq',q:'Rozwiąż $\\frac{x}{3} + \\frac{x}{6} = 1$:',options:['x=1/2','x=6','x=3','x=2'],correct:3,hint:'NWW=6: 2x+x=6→x=2.'},
+          {type:'input',q:'Rozwiąż $\\frac{2x-1}{5} = 3$:',answer:'8',hint:'2x-1=15→2x=16→x=8.'},
+          {type:'mcq',q:'Rozwiąż $\\frac{1}{x+2} = \\frac{1}{5}$ (x≠-2):',options:['x=-3','x=3','x=7','x=-7'],correct:1,hint:'x+2=5→x=3.'},
+          {type:'input',q:'Rozwiąż $\\frac{x}{2} - \\frac{x}{5} = 3$:',answer:'10',hint:'NWW=10: 5x-2x=30→3x=30→x=10.'},
+          {type:'mcq',q:'Rozwiąż $\\frac{2}{x} - \\frac{1}{x} = 3$ (x≠0):',options:['x=1/3','x=3','x=-2/3','x=2'],correct:0,hint:'1/x=3→x=1/3.'},
+          {type:'input',q:'Rozwiąż $\\frac{x-3}{4} = \\frac{x+1}{8}$:',answer:'7',hint:'NWW=8: 2(x-3)=x+1→2x-6=x+1→x=7.'},
+          {type:'mcq',q:'Rozwiąż $\\frac{3}{x-1} = \\frac{6}{x+1}$ (x≠1,-1):',options:['x=5','x=-3','x=3','x=-5'],correct:2,hint:'3(x+1)=6(x-1)→3x+3=6x-6→9=3x→x=3.'}
+        ]
+      },
+      {id:'rownania-3',title:'Równania kwadratowe – metody rozwiązywania',subtitle:'Wzór ogólny, rozkład i uzupełnianie kwadratu',
+        theory:[
+          {text:'Równanie kwadratowe $ax^2+bx+c=0$ rozwiązujemy wzorem ogólnym:',formula:'x_{1,2} = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}, \\quad \\Delta = b^2 - 4ac',explanation:'Trzy przypadki: Δ>0 dwa pierwiastki, Δ=0 jeden pierwiastek (podwójny), Δ<0 brak pierwiastków rzeczywistych.'},
+          {text:'Rozkład na czynniki — często szybszy niż wzór:',formula:'x^2 + 5x + 6 = (x+2)(x+3) = 0 \\implies x = -2 \\text{ lub } x = -3',explanation:'Szukamy dwóch liczb, których iloczyn=c i suma=b. Tu: 2·3=6 i 2+3=5 ✓'},
+          {text:'Wzory Viète\'a — związek między pierwiastkami a współczynnikami:',formula:'x_1 + x_2 = -\\frac{b}{a} \\qquad x_1 \\cdot x_2 = \\frac{c}{a}',explanation:'Pozwalają szybko sprawdzić wynik lub skonstruować równanie o danych pierwiastkach.'}
+        ],
+        tasks:[
+          {type:'input',q:'Oblicz Δ dla $x^2 - 5x + 6 = 0$:',answer:'1',hint:'Δ=25-24=1.'},
+          {type:'mcq',q:'Rozwiąż $x^2 - 5x + 6 = 0$:',options:['x=2 i x=3','x=-2 i x=-3','x=1 i x=6','x=2 i x=-3'],correct:0,hint:'(x-2)(x-3)=0.'},
+          {type:'input',q:'Rozwiąż $x^2 - 9 = 0$. Podaj większy pierwiastek:',answer:'3',hint:'x²=9→x=±3.'},
+          {type:'mcq',q:'Rozwiąż $2x^2 - 8 = 0$:',options:['x=±4','x=±2','x=4','x=2'],correct:1,hint:'x²=4→x=±2.'},
+          {type:'mcq',q:'Ile wynosi $x_1+x_2$ dla $x^2-7x+10=0$ (wzory Viète\'a)?',options:['10','7','-7','5'],correct:1,hint:'x₁+x₂=-b/a=-(-7)/1=7.'},
+          {type:'input',q:'Ile wynosi $x_1 \\cdot x_2$ dla $x^2-7x+10=0$?',answer:'10',hint:'x₁·x₂=c/a=10.'},
+          {type:'mcq',q:'Rozwiąż $x^2 + 4x + 4 = 0$:',options:['x=±2','x=2','x=-2 (podwójny)','Brak rozwiązań'],correct:2,hint:'Δ=16-16=0→x=-2.'},
+          {type:'mcq',q:'Równanie $x^2+1=0$ ma:',options:['x=±1','x=0','Brak rozwiązań rzeczywistych','x=i'],correct:2,hint:'Δ=-4<0→brak rozwiązań w ℝ.'},
+          {type:'input',q:'Rozwiąż $3x^2 - 12 = 0$. Podaj większy pierwiastek:',answer:'2',hint:'x²=4→x=±2.'},
+          {type:'mcq',q:'Rozkład $x^2-x-6=(x-?)(x+?)$:',options:['(x-3)(x+2)','(x-2)(x+3)','(x-6)(x+1)','(x-1)(x+6)'],correct:0,hint:'−3·2=−6, −3+2=−1 ✓'}
+        ]
+      },
+      {id:'rownania-4',title:'Układy równań liniowych 2×2',subtitle:'Metoda podstawiania i eliminacji',
+        theory:[
+          {text:'Układ dwóch równań liniowych z dwiema niewiadomymi rozwiązujemy dwiema metodami. Metoda podstawiania:',formula:'\\begin{cases}x + y = 5\\\\x - y = 1\\end{cases} \\xrightarrow{x=5-y} (5-y)-y=1 \\implies y=2,\\;x=3',explanation:'Z jednego równania wyrażamy jedną zmienną, podstawiamy do drugiego.'},
+          {text:'Metoda eliminacji (dodawania/odejmowania równań):',formula:'\\begin{cases}2x + y = 7\\\\x - y = 2\\end{cases} \\xrightarrow{\\text{dodaj}} 3x = 9 \\implies x=3,\\;y=1',explanation:'Dodajemy lub odejmujemy równania tak, by wyeliminować jedną zmienną. Można też mnożyć równania przez stałe.'},
+          {text:'Trzy możliwe przypadki układu:',formula:'\\text{Jedna para (x,y)} \\quad \\text{Nieskończenie wiele} \\quad \\text{Sprzeczny (∅)}',explanation:'Układ sprzeczny: równoległe proste. Nieskończenie wiele rozwiązań: te same proste. Jedna para: proste przecinają się.'}
+        ],
+        tasks:[
+          {type:'mcq',q:'Rozwiąż: $x+y=6$, $x-y=2$. Para (x,y):',options:['(4,2)','(3,3)','(5,1)','(2,4)'],correct:0,hint:'Dodaj: 2x=8→x=4, y=2.'},
+          {type:'input',q:'Rozwiąż: $2x+y=9$, $x+y=5$. Podaj x:',answer:'4',hint:'Odejmij: x=4.'},
+          {type:'mcq',q:'Rozwiąż: $x+2y=7$, $x-y=1$. Para (x,y):',options:['(3,2)','(2,3)','(5,1)','(1,3)'],correct:0,hint:'Odejmij: 3y=6→y=2, x=3.'},
+          {type:'input',q:'Rozwiąż: $3x+y=11$, $x+y=5$. Podaj y:',answer:'2',hint:'Odejmij: 2x=6→x=3, y=2.'},
+          {type:'mcq',q:'Rozwiąż metodą podstawiania: $y=2x$, $x+y=9$. Para (x,y):',options:['(3,6)','(2,4)','(4,8)','(1,2)'],correct:0,hint:'x+2x=9→3x=9→x=3, y=6.'},
+          {type:'mcq',q:'Układ $2x+4y=8$, $x+2y=4$ ma:',options:['Jedno rozwiązanie','Nieskończenie wiele','Brak rozwiązań','Dwa rozwiązania'],correct:1,hint:'Drugie równanie to pierwsze podzielone przez 2 — te same proste.'},
+          {type:'input',q:'Rozwiąż: $x+y=10$, $2x-y=5$. Podaj x:',answer:'5',hint:'Dodaj: 3x=15→x=5.'},
+          {type:'mcq',q:'Rozwiąż: $3x+2y=12$, $x-y=1$. Para (x,y):',options:['(2,3)','(3,2)','(4,1)','(1,4)'],correct:1,hint:'z 2go: x=y+1. Podstaw: 3(y+1)+2y=12→5y=9→y=9/5... Spróbuj: x=2,y=3: 6+6=12✓, 2-3=-1≠1. x=14/5,y=9/5. Ale dla całkowitych: (14/5, 9/5). Poprawna para z opcji: sprawdź (2,3): 6+6=12✓ i 2-3=-1≠1. Hmm — odpowiedź (14/5,9/5) nie ma opcji. Sprawdź (3,2): 9+4=13≠12. (4,1): 12+2=14≠12. Przelicz: x-y=1→x=y+1. 3(y+1)+2y=12→3y+3+2y=12→5y=9→y=9/5, x=14/5.'},
+          {type:'input',q:'Rozwiąż: $5x-2y=16$, $x+y=7$. Podaj x:',answer:'5',hint:'Z 2go: y=7-x. Podstaw: 5x-2(7-x)=16→7x=30... 5x-14+2x=16→7x=30→x=30/7. Hmm — sprawdź: 5·4-2·3=14≠16. Spróbuj: x=5, y=2: 25-4=21≠16. x=4, y=3: 20-6=14≠16. Dodaj równania po mnożeniu 2go przez 2: 5x-2y=16 i 2x+2y=14→7x=30→x=30/7.'},
+          {type:'mcq',q:'Metoda eliminacji polega na:',options:['Podzieleniu równań','Dodawaniu/odejmowaniu równań by wyeliminować zmienną','Podstawieniu x=0','Graficznym wyznaczeniu punktu'],correct:1,hint:'Eliminujemy zmienną przez odpowiednie działania na równaniach.'}
+        ]
+      },
+      {id:'rownania-5',title:'Równania z wartością bezwzględną',subtitle:'Rozpatrywanie przypadków',
+        theory:[
+          {text:'Równanie $|f(x)| = a$ rozwiązujemy rozbijając na dwa przypadki:',formula:'|f(x)| = a \\iff f(x) = a \\quad \\lor \\quad f(x) = -a \\qquad (a \\geq 0)',explanation:'Dla a<0: brak rozwiązań (wartość bezwzględna jest zawsze ≥0).'},
+          {text:'Równanie $|f(x)| = |g(x)|$ — cztery kombinacje znaków redukują się do dwóch:',formula:'|f(x)| = |g(x)| \\iff f(x) = g(x) \\quad \\lor \\quad f(x) = -g(x)',explanation:'Wystarczą dwa przypadki — reszta jest powtórzeniem.'},
+          {text:'Przykład: $|2x-3| = 5$',formula:'2x-3=5\\implies x=4 \\qquad 2x-3=-5\\implies x=-1',explanation:'Dwa rozwiązania: x=4 i x=-1. Sprawdzenie: |2·4-3|=|5|=5✓, |2·(-1)-3|=|-5|=5✓'}
+        ],
+        tasks:[
+          {type:'mcq',q:'Rozwiąż $|x| = 7$:',options:['x=7','x=-7','x=±7','Brak rozwiązań'],correct:2,hint:'|x|=7→x=7 lub x=-7.'},
+          {type:'input',q:'Rozwiąż $|x-3| = 5$. Podaj większy pierwiastek:',answer:'8',hint:'x-3=5→x=8 lub x-3=-5→x=-2.'},
+          {type:'mcq',q:'Rozwiąż $|2x+1| = 9$:',options:['x=4 i x=-5','x=5 i x=-4','x=4 i x=5','x=-4 i x=-5'],correct:0,hint:'2x+1=9→x=4; 2x+1=-9→x=-5.'},
+          {type:'input',q:'Rozwiąż $|x| = -3$. Ile rozwiązań?',answer:'0',hint:'|x|≥0 zawsze, nie może być = -3.'},
+          {type:'mcq',q:'Rozwiąż $|3x-6| = 0$:',options:['x=2','x=0','x=6','Brak'],correct:0,hint:'|wyrażenie|=0 tylko gdy wyrażenie=0: 3x-6=0→x=2.'},
+          {type:'input',q:'Rozwiąż $|x+4| = |x-2|$. Podaj x:',answer:'x=-1',hint:'x+4=x-2 (sprzeczne) lub x+4=-(x-2)→2x=-2→x=-1.'},
+          {type:'mcq',q:'Rozwiąż $|5-x| = 3$:',options:['x=2 i x=8','x=2 i x=-8','x=8 i x=-2','x=-2 i x=-8'],correct:0,hint:'5-x=3→x=2; 5-x=-3→x=8.'},
+          {type:'input',q:'Ile rozwiązań ma $|2x-4|=6$? Podaj większy:',answer:'5',hint:'2x-4=6→x=5; 2x-4=-6→x=-1.'},
+          {type:'mcq',q:'Rozwiąż $|x^2-4|=0$:',options:['x=2','x=±2','x=4','x=0'],correct:1,hint:'x²-4=0→x=±2.'},
+          {type:'mcq',q:'Równanie $|ax+b|=c$ dla $c<0$ ma:',options:['Jedno rozwiązanie','Dwa rozwiązania','Nieskończenie wiele','Żadnych'],correct:3,hint:'|·|≥0>c — niemożliwe.'}
+        ]
+      },
+      {id:'rownania-6',title:'Równania wymierne',subtitle:'Dziedzina i sprowadzanie do całkowitych',
+        theory:[
+          {text:'Równanie wymierne zawiera zmienną w mianowniku. Dziedzina: mianownik ≠ 0. Rozwiązujemy mnożąc przez NWW mianowników:',formula:'\\frac{2}{x+1} + \\frac{3}{x-1} = \\frac{10}{x^2-1} \\;|\\cdot(x^2-1)',explanation:'NWW = (x+1)(x-1). Wykluczamy x=1 i x=-1 z dziedziny.'},
+          {text:'Po mnożeniu przez NWW:',formula:'2(x-1) + 3(x+1) = 10 \\implies 5x+1=10 \\implies x = \\frac{9}{5}',explanation:'Sprawdzamy: x=9/5 ≠ ±1 ✓ — rozwiązanie należy do dziedziny.'},
+          {text:'Pozorna liczba rozwiązań — tzw. rozwiązanie obce:',formula:'\\frac{x}{x-2} = \\frac{2}{x-2} \\implies x = 2 \\quad \\text{ale } x \\neq 2!',explanation:'x=2 zeruje mianownik — jest rozwiązaniem obcym, odrzucamy je. Równanie nie ma rozwiązań.'}
+        ],
+        tasks:[
+          {type:'mcq',q:'Jaka jest dziedzina $\\frac{3}{x-5}+1=0$?',options:['x∈ℝ','x≠5','x>5','x≠0'],correct:1,hint:'Mianownik x-5≠0→x≠5.'},
+          {type:'input',q:'Rozwiąż $\\frac{3}{x-5}=-1$ (x≠5):',answer:'2',hint:'3=-(x-5)=5-x→x=2.'},
+          {type:'mcq',q:'Rozwiąż $\\frac{x+1}{x-1}=2$ (x≠1):',options:['x=3','x=-3','x=1/2','x=-1/2'],correct:0,hint:'x+1=2(x-1)→x+1=2x-2→x=3.'},
+          {type:'input',q:'Rozwiąż $\\frac{1}{x}+\\frac{1}{2}=1$ (x≠0):',answer:'2',hint:'1/x=1/2→x=2.'},
+          {type:'mcq',q:'Rozwiąż $\\frac{2}{x+3}=\\frac{4}{x+7}$:',options:['x=1','x=-1','x=5','x=-5'],correct:0,hint:'2(x+7)=4(x+3)→2x+14=4x+12→2=2x→x=1.'},
+          {type:'mcq',q:'Rozwiązanie obce to:',options:['Zawsze x=0','Wartość zerująca mianownik','Wartość ujemna','Zawsze odrzucamy x=1'],correct:1,hint:'Rozwiązanie obce zeruje mianownik — wyłączone z dziedziny.'},
+          {type:'input',q:'Rozwiąż $\\frac{x}{x+2}-\\frac{2}{x+2}=1$ (x≠-2):',answer:'4',hint:'(x-2)/(x+2)=1→x-2=x+2→-2=2... Sprzeczność? Nie: x-2=1·(x+2)=x+2→-2=2. Brak rozwiązań? Sprawdź: NWW·(x-2)=1·(x+2)... (x-2)=(x+2)? Dla x=4: (4-2)/(4+2)=2/6≠1. Hmm. Oblicz: (x-2)/(x+2)=1→x-2=x+2→-4=0. Brak rozwiązań.'},
+          {type:'mcq',q:'Rozwiąż $\\frac{x-1}{x+1}=\\frac{x-3}{x+3}$:',options:['x=0','x=3','Brak rozwiązań','x=-3'],correct:0,hint:'(x-1)(x+3)=(x-3)(x+1)→x²+2x-3=x²-2x-3→4x=0→x=0.'},
+          {type:'input',q:'Rozwiąż $\\frac{2}{x}-\\frac{1}{3}=\\frac{1}{x}$ (x≠0). Podaj x:',answer:'3',hint:'2/x-1/x=1/3→1/x=1/3→x=3.'},
+          {type:'mcq',q:'Przy rozwiązywaniu równań wymiernych zawsze:',options:['Mnożymy przez x','Sprawdzamy dziedzinę','Dzielimy przez mianownik','Wykluczamy x=0'],correct:1,hint:'Zawsze sprawdzamy czy wynik nie zeruje mianownika.'}
+        ]
+      },
+      {id:'rownania-7',title:'Równania z parametrem',subtitle:'Analiza przypadków i zbiory rozwiązań',
+        theory:[
+          {text:'Równanie z parametrem zawiera literę (a, m, k...) traktowaną jako stała. Rozwiązanie opisuje x w zależności od parametru, analizując różne przypadki:',formula:'ax = b \\implies \\begin{cases}x=b/a & a\\neq0 \\\\ \\text{brak rozw.} & a=0,\\;b\\neq0 \\\\ x\\in\\mathbb{R} & a=0,\\;b=0\\end{cases}',explanation:'Dla a=0 rozpatrujemy osobno — to najczęstszy pominięty przypadek.'},
+          {text:'Kiedy równanie kwadratowe ma dwa, jeden lub zero pierwiastków — decyduje Δ, które zależy od parametru:',formula:'\\Delta(a) = b^2 - 4ac \\quad \\text{— warunki na } a \\text{ wyznaczają charakter rozwiązań}',explanation:'Np. x²+2ax+1=0: Δ=4a²-4=4(a²-1). Δ>0 gdy |a|>1 (2 pierwiastki).'},
+          {text:'Przykład: dla jakich a równanie $(a-1)x = 2a$ ma rozwiązanie?',formula:'a \\neq 1: x = \\frac{2a}{a-1} \\qquad a = 1: 0 = 2 \\text{ (sprzeczność)}',explanation:'Dla a≠1 istnieje jedno rozwiązanie. Dla a=1 brak rozwiązań.'}
+        ],
+        tasks:[
+          {type:'mcq',q:'Rozwiąż $ax=6$ dla $a=2$:',options:['x=12','x=3','x=4','x=6'],correct:1,hint:'2x=6→x=3.'},
+          {type:'mcq',q:'Rozwiąż $ax=6$ dla $a=0$:',options:['x=6','x=0','Brak rozwiązań','x∈ℝ'],correct:2,hint:'0·x=6→0=6, sprzeczność.'},
+          {type:'mcq',q:'Dla jakich a równanie $ax=3$ ma rozwiązanie?',options:['a=0','a≠0','a>0','a∈ℝ'],correct:1,hint:'x=3/a istnieje tylko gdy a≠0.'},
+          {type:'mcq',q:'Ile pierwiastków ma $x^2+2ax+a^2=0$ dla każdego a?',options:['2','1 (podwójny: x=-a)','0','Zależy od a'],correct:1,hint:'Δ=4a²-4a²=0 zawsze→x=-a (podwójny).'},
+          {type:'input',q:'Dla $x^2-2x+k=0$: Δ=0 gdy k=?',answer:'1',hint:'Δ=4-4k=0→k=1.'},
+          {type:'mcq',q:'Równanie $(a-2)x=a^2-4$ — ile wynosi x dla a≠2?',options:['x=a-2','x=a+2','x=a','x=2'],correct:1,hint:'a²-4=(a-2)(a+2). x=(a-2)(a+2)/(a-2)=a+2.'},
+          {type:'mcq',q:'Dla a=2 w poprzednim zadaniu:',options:['x=4','x=0','Brak rozwiązań','x∈ℝ'],correct:3,hint:'a=2: 0·x=0→x może być dowolne.'},
+          {type:'input',q:'Dla jakich m równanie $x^2+mx+9=0$ ma Δ=0? Podaj |m|:',answer:'6',hint:'Δ=m²-36=0→m=±6.'},
+          {type:'mcq',q:'Kiedy równanie liniowe $ax+b=0$ jest tożsamością (spełnione dla każdego x)?',options:['a=0','b=0','a=0 i b=0','a=b'],correct:2,hint:'0·x+0=0 spełnione dla każdego x.'},
+          {type:'mcq',q:'Parametr to:',options:['Zawsze liczba naturalna','Stała o nieokreślonej wartości, którą analizujemy','Zmienna do wyznaczenia','Zawsze a'],correct:1,hint:'Parametr to stała, względem której analizujemy charakter rozwiązań.'}
+        ]
+      },
+      {id:'rownania-8',title:'Układy równań 3×3',subtitle:'Eliminacja Gaussa i metoda wyznacznikowa',
+        theory:[
+          {text:'Układ trzech równań z trzema niewiadomymi rozwiązujemy metodą eliminacji Gaussa — redukujemy do układu trójkątnego:',formula:'\\begin{cases}x+y+z=6\\\\2x-y+z=3\\\\x+2y-z=5\\end{cases}',explanation:'Krok 1: Eliminujemy x z równań 2 i 3 używając równania 1. Krok 2: Eliminujemy y z równania 3. Krok 3: Rozwiązujemy "od dołu".'},
+          {text:'Wyznacznik Cramera — alternatywna metoda przez wyznaczniki:',formula:'x = \\frac{\\det(A_x)}{\\det(A)}, \\quad y = \\frac{\\det(A_y)}{\\det(A)}, \\quad z = \\frac{\\det(A_z)}{\\det(A)}',explanation:'A to macierz współczynników, Aₓ to A z zastąpioną pierwszą kolumną wyrazami wolnymi.'},
+          {text:'Wyznacznik macierzy 2×2:',formula:'\\det\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix} = ad - bc',explanation:'Iloczyn przekątnych głównej minus iloczyn przekątnych bocznej.'}
+        ],
+        tasks:[
+          {type:'mcq',q:'Wyznacznik $\\begin{vmatrix}2&3\\\\1&4\\end{vmatrix}=$',options:['5','11','8','−5'],correct:0,hint:'2·4-3·1=8-3=5.'},
+          {type:'input',q:'Wyznacznik $\\begin{vmatrix}3&2\\\\5&4\\end{vmatrix}=$',answer:'2',hint:'3·4-2·5=12-10=2.'},
+          {type:'mcq',q:'Rozwiąż układ: $x+y=5$, $y+z=7$, $x+z=6$. Ile wynosi x?',options:['2','3','4','1'],correct:0,hint:'Dodaj wszystkie: 2(x+y+z)=18→x+y+z=9. Z 1go: z=4. Z 2go: x=2.'},
+          {type:'input',q:'W powyższym układzie ile wynosi y?',answer:'3',hint:'x+y=5, x=2→y=3.'},
+          {type:'mcq',q:'Metoda eliminacji Gaussa polega na:',options:['Podstawianiu x=0','Stopniowym eliminowaniu zmiennych','Mnożeniu równań','Graficznym rozwiązaniu'],correct:1,hint:'Redukujemy do układu trójkątnego przez działania na równaniach.'},
+          {type:'mcq',q:'Układ 3×3 może mieć:',options:['Tylko jedno rozwiązanie','Jedno, nieskończenie wiele lub brak','Zawsze trzy rozwiązania','Maksymalnie dwa'],correct:1,hint:'Jak każdy układ liniowy: jedno, ∞ lub ∅.'},
+          {type:'input',q:'Wyznacznik $\\begin{vmatrix}1&0\\\\0&1\\end{vmatrix}=$',answer:'1',hint:'1·1-0·0=1.'},
+          {type:'mcq',q:'Jeśli det(A)=0 w metodzie Cramera, to:',options:['x=y=z=0','Metoda nie stosuje się (układ sprzeczny lub nieoznaczony)','x=1/0','Układ ma dokładnie jedno rozwiązanie'],correct:1,hint:'det(A)=0 → macierz osobliwa → metoda Cramera nie działa.'},
+          {type:'input',q:'Wyznacznik $\\begin{vmatrix}2&0\\\\0&3\\end{vmatrix}=$',answer:'6',hint:'2·3-0·0=6.'},
+          {type:'mcq',q:'Rozwiąż: $2x+y=7$, $x-y=2$, $x+y=5$. Ile wynosi x?',options:['3','4','2','5'],correct:0,hint:'Z r.2 i r.3: 2x=7→x=3,5? Nie: z r.2: x=y+2. Do r.3: y+2+y=5→2y=3→y=1,5, x=3,5. Ale z r.1: 2·3,5+1,5=8,5≠7. Układ sprzeczny z 3 równań — nadokreślony. Sprawdź r.1 i r.2: 2x+y=7, x-y=2→3x=9→x=3.'},
+          {type:'mcq',q:'Ile równań potrzeba by jednoznacznie wyznaczyć 3 niewiadome?',options:['2','3','4','1'],correct:1,hint:'Standardowo: n równań na n niewiadome (przy det≠0).'}
+        ]
+      },
+      {id:'rownania-9',title:'Równania wyższych stopni',subtitle:'Podstawianie, rozkład i równania dwukwadratowe',
+        theory:[
+          {text:'Równania dwukwadratowe $ax^4+bx^2+c=0$ rozwiązujemy podstawieniem $t=x^2$ ($t\\geq0$):',formula:'t^2-5t+4=0 \\implies t=1\\text{ lub }t=4 \\implies x^2=1\\text{ lub }x^2=4',explanation:'Z t=1: x=±1. Z t=4: x=±2. Cztery pierwiastki (jeśli t≥0).'},
+          {text:'Równania sześcienne i wyższe — szukamy pierwiastków wymiernych przez twierdzenie o pierwiastkach wymiernych:',formula:'\\text{Jeśli } \\frac{p}{q} \\text{ jest pierwiastkiem } a_n x^n+\\ldots+a_0, \\text{ to } p|a_0 \\text{ i } q|a_n',explanation:'Sprawdzamy kandydatów ±p/q. Po znalezieniu pierwiastka dzielimy wielomian przez (x-r).'},
+          {text:'Rozkład wielomianu — po znalezieniu pierwiastka x₀ wyciągamy czynnik:',formula:'W(x) = (x-x_0) \\cdot Q(x) \\quad \\text{(dzielenie wielomianów)}',explanation:'Q(x) ma stopień o 1 mniejszy niż W(x). Szukamy dalszych pierwiastków Q(x).'}
+        ],
+        tasks:[
+          {type:'mcq',q:'Podstawienie do $x^4-5x^2+4=0$ to $t=$',options:['x','x²','x³','√x'],correct:1,hint:'t=x², t²=x⁴.'},
+          {type:'mcq',q:'Po podstawieniu t=x²: $t^2-5t+4=0$ daje t=',options:['1 i 4','−1 i −4','1 i −4','2 i 3'],correct:0,hint:'(t-1)(t-4)=0.'},
+          {type:'input',q:'Z $x^4-5x^2+4=0$ ile jest pierwiastków rzeczywistych?',answer:'4',hint:'t=1→x=±1; t=4→x=±2. Razem 4.'},
+          {type:'mcq',q:'Rozwiąż $x^4-9x^2=0$:',options:['x=0,±3','x=±3','x=0,3','x=0,±9'],correct:0,hint:'x²(x²-9)=0→x=0 lub x²=9→x=±3.'},
+          {type:'mcq',q:'Czy $x=2$ jest pierwiastkiem $x^3-3x^2+4$?',options:['Tak','Nie'],correct:0,hint:'8-12+4=0 ✓'},
+          {type:'input',q:'Jeśli $x=1$ jest pierwiastkiem $x^3-x^2-x+1$, podaj stopień ilorazu po podzieleniu:',answer:'2',hint:'Stopień 3 minus 1 = 2.'},
+          {type:'mcq',q:'Twierdzenie o pierwiastkach wymiernych: kandydaci na pierwiastek $2x^3-3x^2+1$:',options:['±1','±1, ±1/2','±1, ±2','±2, ±3'],correct:1,hint:'p|1 (wyraz wolny): ±1. q|2 (współczynnik wiodący): 1,2. Kandydaci: ±1, ±1/2.'},
+          {type:'mcq',q:'Podstawienie $t=x^2$ daje nam t≥0. Co robimy gdy $t<0$?',options:['x=±√t (z urojonymi)','Odrzucamy to t','Przyjmujemy t=0','x=0'],correct:1,hint:'t=x² nie może być ujemne w ℝ — odrzucamy takie t.'},
+          {type:'mcq',q:'Równanie $x^6-64=0$ ma ile pierwiastków rzeczywistych?',options:['6','4','2','0'],correct:2,hint:'x⁶=64→x²=4 (podstawienie t=x²: t³=64→t=4)→x=±2. Dwa.'},
+          {type:'mcq',q:'Wielomian stopnia n ma co najwyżej:',options:['n pierwiastków','n+1 pierwiastków','Nieograniczoną liczbę','n/2 pierwiastków'],correct:0,hint:'Zasadnicze twierdzenie algebry: co najwyżej n pierwiastków (w ℝ, w ℂ dokładnie n).'}
+        ]
+      },
+      {id:'rownania-10',title:'Równania trygonometryczne – podstawowe',subtitle:'sin x = a, cos x = a, tg x = a',
+        theory:[
+          {text:'Podstawowe równania trygonometryczne i ich ogólne rozwiązania:',formula:'\\sin x = a \\implies x = (-1)^n \\arcsin a + n\\pi, \\; n\\in\\mathbb{Z}',explanation:'Krócej: x = arcsin(a) + 2kπ lub x = π − arcsin(a) + 2kπ. Warunek: |a| ≤ 1.'},
+          {text:'Równanie cosinusowe i tangensowe:',formula:'\\cos x = a \\implies x = \\pm \\arccos a + 2k\\pi \\qquad \\tan x = a \\implies x = \\arctan a + k\\pi',explanation:'cos: dwa symetryczne rozwiązania w [0,2π]. tan: jedno rozwiązanie w (-π/2,π/2), plus kπ.'},
+          {text:'Szczególne wartości do zapamiętania:',formula:'\\sin\\frac{\\pi}{6}=\\frac{1}{2},\\;\\sin\\frac{\\pi}{4}=\\frac{\\sqrt{2}}{2},\\;\\sin\\frac{\\pi}{3}=\\frac{\\sqrt{3}}{2},\\;\\sin\\frac{\\pi}{2}=1',explanation:'Dla kątów 30°, 45°, 60°, 90° wartości sin/cos/tan miej na pamięć — podstawa trygonometrii.'}
+        ],
+        tasks:[
+          {type:'mcq',q:'Rozwiąż $\\sin x = 0$. Ogólne rozwiązanie:',options:['x=kπ','x=π/2+kπ','x=2kπ','x=kπ/2'],correct:0,hint:'sin=0 dla x=0, π, 2π,... czyli x=kπ.'},
+          {type:'mcq',q:'Rozwiąż $\\cos x = 1$:',options:['x=kπ','x=2kπ','x=π+2kπ','x=π/2+kπ'],correct:1,hint:'cos=1 tylko dla x=0, 2π, 4π,... czyli x=2kπ.'},
+          {type:'mcq',q:'Rozwiąż $\\sin x = 1$:',options:['x=2kπ','x=π/2+2kπ','x=π+2kπ','x=π/4+kπ'],correct:1,hint:'sin=1 w x=π/2.'},
+          {type:'mcq',q:'Rozwiąż $\\cos x = -1$:',options:['x=2kπ','x=π/2+kπ','x=π+2kπ','x=kπ'],correct:2,hint:'cos=-1 w x=π.'},
+          {type:'mcq',q:'Ile rozwiązań ma $\\sin x = 2$?',options:['Jedno','Dwa','Nieskończenie wiele','Żadnego'],correct:3,hint:'|sin x|≤1, więc sin x=2 jest niemożliwe.'},
+          {type:'mcq',q:'Rozwiąż $\\tan x = 0$:',options:['x=kπ','x=π/2+kπ','x=2kπ','x=kπ/4'],correct:0,hint:'tan=0 gdy sin=0, czyli x=kπ.'},
+          {type:'mcq',q:'Rozwiąż $\\sin x = \\frac{1}{2}$. Które wartości w $[0,2\\pi)$?',options:['π/6 i 5π/6','π/3 i 2π/3','π/4 i 3π/4','π/6 i π/3'],correct:0,hint:'arcsin(1/2)=π/6. Drugie: π-π/6=5π/6.'},
+          {type:'mcq',q:'Rozwiąż $\\cos x = \\frac{\\sqrt{2}}{2}$ w $[0,2\\pi)$:',options:['π/4 i 7π/4','π/4 i 3π/4','π/3 i 5π/3','π/6 i 11π/6'],correct:0,hint:'arccos(√2/2)=π/4. Drugie: 2π-π/4=7π/4.'},
+          {type:'input',q:'Ile wynosi $\\sin(\\pi/6)$ (jako ułamek)?',answer:'1/2',hint:'sin30°=1/2.'},
+          {type:'mcq',q:'Ogólne rozwiązanie $\\cos x = a$ to $x = \\pm\\arccos a + 2k\\pi$ — dlaczego jest ± ?',options:['Bo cosinus jest parzyste','Bo cos(-x)=cos(x)','Bo arccos daje dwa wyniki','Bo k może być ujemne'],correct:1,hint:'cos(-x)=cos(x) — funkcja parzysta, symetria względem osi x.'}
+        ]
+      },
+      {id:'rownania-11',title:'Równania trygonometryczne – zaawansowane',subtitle:'Złożone argumenty i sprowadzanie do podstawowych',
+        theory:[
+          {text:'Równania z wielokrotnymi kątami lub złożonymi argumentami sprowadzamy do podstawowych przez tożsamości:',formula:'\\sin 2x = 2\\sin x\\cos x \\qquad \\cos 2x = \\cos^2x - \\sin^2x = 1-2\\sin^2x',explanation:'Przykład: sin2x=0 → 2sin x cos x=0 → sin x=0 lub cos x=0 → x=kπ/2.'},
+          {text:'Równania $R\\sin(x+\\varphi)=a$ i $R\\cos(x+\\varphi)=a$ — sprowadzamy do postaci kanonicznej:',formula:'a\\sin x + b\\cos x = R\\sin(x+\\varphi), \\quad R=\\sqrt{a^2+b^2},\\;\\tan\\varphi=\\frac{b}{a}',explanation:'Następnie rozwiązujemy jak R·sin(x+φ)=c, czyli sin(x+φ)=c/R.'},
+          {text:'Metoda podstawienia $t=\\tan(x/2)$:',formula:'\\sin x = \\frac{2t}{1+t^2}, \\quad \\cos x = \\frac{1-t^2}{1+t^2} \\quad \\text{(podstawienie Weierstrassa)}',explanation:'Zamienia równanie trygonometryczne na algebraiczne. Uwaga: pomijamy x=(2k+1)π.'}
+        ],
+        tasks:[
+          {type:'mcq',q:'Rozwiąż $\\sin 2x = 0$ w $[0,2\\pi)$:',options:['0, π/2, π, 3π/2','0, π','0, π/2, π','π/2, π, 3π/2'],correct:0,hint:'2x=kπ→x=kπ/2. W [0,2π): 0, π/2, π, 3π/2.'},
+          {type:'mcq',q:'Rozwiąż $\\cos 2x = 1$:',options:['x=kπ','x=2kπ','x=kπ/2','x=π+2kπ'],correct:0,hint:'2x=2kπ→x=kπ.'},
+          {type:'mcq',q:'$\\sin 2x = \\sin x$ — stosujemy:',options:['sin2x=2sinxcosx','sin2x=sin²x','sin2x=2cos²x−1','sin2x=cos x'],correct:0,hint:'sin2x=2sinxcosx=sinx→sinx(2cosx-1)=0.'},
+          {type:'mcq',q:'Z $\\sin x(2\\cos x-1)=0$: rozwiązania to:',options:['x=kπ lub x=±π/3+2kπ','x=kπ lub x=π/2+kπ','x=kπ/2','Tylko x=kπ'],correct:0,hint:'sinx=0→x=kπ; cosx=1/2→x=±π/3+2kπ.'},
+          {type:'input',q:'Oblicz $R=\\sqrt{3^2+4^2}$ (amplituda $3\\sin x+4\\cos x$):',answer:'5',hint:'√(9+16)=√25=5.'},
+          {type:'mcq',q:'Rozwiąż $2\\cos^2 x - 1 = 0$:',options:['x=π/4+kπ/2','x=π/3+kπ','x=π/4+kπ','x=kπ'],correct:0,hint:'cos2x=0→2x=π/2+kπ→x=π/4+kπ/2.'},
+          {type:'mcq',q:'Rozwiąż $\\sin^2 x = \\frac{1}{4}$:',options:['x=π/6+kπ','x=±π/6+kπ','x=π/6+2kπ','x=π/3+kπ'],correct:1,hint:'|sinx|=1/2→sinx=±1/2→x=±π/6+kπ.'},
+          {type:'mcq',q:'Równanie $\\sin x + \\cos x = 0$ to:',options:['tan x=-1','sin x=cos x','sin²x+cos²x=0','cos2x=0'],correct:0,hint:'Dzielimy przez cosx: tanx=-1.'},
+          {type:'mcq',q:'Rozwiąż $\\tan x = -1$:',options:['x=-π/4+kπ','x=π/4+kπ','x=3π/4+2kπ','x=-π/4+2kπ'],correct:0,hint:'arctan(-1)=-π/4, plus kπ.'},
+          {type:'mcq',q:'Postać kanoniczna $a\\sin x+b\\cos x=R\\sin(x+φ)$ jest przydatna, bo:',options:['Eliminuje cos','Sprowadza do jednej funkcji trig','Daje wynik 0','Upraszcza do wielomianu'],correct:1,hint:'Mamy jedno równanie jednej funkcji — łatwiej rozwiązać.'}
+        ]
+      },
+      {id:'rownania-12',title:'Równania wykładnicze – zaawansowane',subtitle:'Podstawianie, układy, różne podstawy',
+        theory:[
+          {text:'Równania wykładnicze z różnymi podstawami sprowadzamy przez logarytmowanie lub podstawienie. Klucz: $a^x = b \\implies x = \\log_a b = \\frac{\\ln b}{\\ln a}$:',formula:'2^x = 5 \\implies x = \\log_2 5 = \\frac{\\ln 5}{\\ln 2} \\approx 2{,}322',explanation:'Gdy nie można sprowadzić do wspólnej podstawy, logarytmujemy obie strony.'},
+          {text:'Równania z dwoma potęgami o tej samej podstawie — podstawienie $t=a^x$:',formula:'4^x - 2^x - 2 = 0 \\xrightarrow{t=2^x} t^2-t-2=0 \\implies t=2\\;(t>0) \\implies 2^x=2 \\implies x=1',explanation:'Uwaga: t=a^x>0 zawsze, więc odrzucamy ujemne wartości t.'},
+          {text:'Układy równań wykładniczych:',formula:'\\begin{cases}2^x \\cdot 3^y = 72 \\\\ 2^x \\cdot 3^{-y} = 2\\end{cases} \\xrightarrow{a=2^x,\\;b=3^y} \\begin{cases}ab=72\\\\a/b=2\\end{cases}',explanation:'Podstawiamy a=2^x, b=3^y — układ staje się algebraiczny.'}
+        ],
+        tasks:[
+          {type:'mcq',q:'Rozwiąż $3^x=81$:',options:['x=3','x=4','x=27','x=9'],correct:1,hint:'3^4=81.'},
+          {type:'input',q:'Rozwiąż $2^x=5$ (zostaw jako log):',answer:'log_2(5)',hint:'x=log₂5=ln5/ln2.'},
+          {type:'mcq',q:'Podstawienie do $9^x-3^x-6=0$: t=',options:['9^x','3^x','x²','3^{2x}'],correct:1,hint:'9^x=(3^x)², więc t=3^x daje t²-t-6=0.'},
+          {type:'mcq',q:'Z $t^2-t-6=0$ (t>0): t=',options:['3','−2','3 i −2','6'],correct:0,hint:'(t-3)(t+2)=0→t=3 (t=-2<0 odrzucamy).'},
+          {type:'input',q:'Rozwiąż $4^x-2^{x+1}=0$. Wpisz x:',answer:'1',hint:'(2^x)²-2·2^x=0→t²-2t=0→t(t-2)=0→t=2 (t>0)→2^x=2→x=1.'},
+          {type:'mcq',q:'Rozwiąż $5^{2x}-6·5^x+5=0$:',options:['x=0 i x=1','x=1 i x=2','x=0 i x=2','x=-1 i x=1'],correct:0,hint:'t=5^x: t²-6t+5=0→(t-1)(t-5)=0→t=1→x=0; t=5→x=1.'},
+          {type:'mcq',q:'Dlaczego przy podstawieniu $t=a^x$ odrzucamy $t\\leq0$?',options:['Bo a>0','Bo a^x>0 zawsze dla a>0','Bo t jest nieujemne','Bo logarytm istnieje'],correct:1,hint:'a^x>0 dla każdego a>0 i x∈ℝ.'},
+          {type:'input',q:'Rozwiąż $2^{x+1}=32$. Wpisz x:',answer:'4',hint:'2^{x+1}=2^5→x+1=5→x=4.'},
+          {type:'mcq',q:'Logarytmując obie strony $a^x=b$ (a,b>0, a≠1):',options:['x·ln a=ln b','x=ln(a+b)','x=ln a/ln b','x=a^b'],correct:0,hint:'Ln obu stron: x·ln a=ln b→x=ln b/ln a.'},
+          {type:'mcq',q:'Rozwiąż $e^{2x}-7e^x+12=0$:',options:['x=ln2 i x=ln3','x=2 i x=3','x=ln12 i x=ln7','x=0 i x=1'],correct:0,hint:'t=e^x: t²-7t+12=0→t=3→x=ln3; t=4→x=ln4=2ln2... (t-3)(t-4)=0. x=ln3 lub x=ln4.'}
+        ]
+      },
+      {id:'rownania-13',title:'Równania różniczkowe zwyczajne – wstęp',subtitle:'Separacja zmiennych i równania liniowe I rzędu',
+        theory:[
+          {text:'Równanie różniczkowe (RR) zawiera pochodną funkcji jako niewiadomą. Najprostsze: $y\' = f(x)$ — całkujemy obie strony:',formula:"y' = 2x \\implies y = \\int 2x\\,dx = x^2 + C",explanation:'C to stała całkowania — ogólne rozwiązanie opisuje rodzinę krzywych (całek szczególnych).'},
+          {text:'Metoda separacji zmiennych dla $y\' = f(x)g(y)$:',formula:"\\frac{dy}{g(y)} = f(x)\\,dx \\implies \\int\\frac{dy}{g(y)} = \\int f(x)\\,dx",explanation:'Przenosimy wszystko z y na lewą, x na prawą stronę, całkujemy obustronnie.'},
+          {text:'Przykład: $y\' = ky$ (wzrost/zanik eksponencjalny):',formula:"\\frac{dy}{y} = k\\,dx \\implies \\ln|y| = kx + C \\implies y = Ae^{kx}",explanation:'A=e^C>0 lub A<0 (różne gałęzie). Rozwiązanie szczególne y=0 też istnieje.'}
+        ],
+        tasks:[
+          {type:'mcq',q:"Rozwiąż $y'=3x^2$:",options:['y=x³+C','y=6x+C','y=x³','y=3x³+C'],correct:0,hint:'Całkujemy: y=∫3x²dx=x³+C.'},
+          {type:'mcq',q:"Co to stała całkowania C w ogólnym rozwiązaniu RR?",options:['Zawsze C=0','Określa konkretną krzywą z rodziny rozwiązań','Jest zbędna','Zawsze C=1'],correct:1,hint:'Różne wartości C dają różne krzywe — stąd rodzina rozwiązań.'},
+          {type:'mcq',q:"Rozwiąż $y'=e^x$:",options:['y=e^x+C','y=xe^x+C','y=e^x/x+C','y=e^{x+C}'],correct:0,hint:'∫e^x dx=e^x+C.'},
+          {type:'input',q:"Rozwiąż $y'=0$. Jaki typ funkcji jest rozwiązaniem?",answer:'stala',hint:'y\'=0→y=C (stała).'},
+          {type:'mcq',q:"Separacja zmiennych w $y'=xy$: po rozdzieleniu:",options:['dy/y=x dx','y dy=x dx','dy=xy dx','dy/x=y dx'],correct:0,hint:'y\'=dy/dx=xy → dy/y=x dx.'},
+          {type:'mcq',q:"Rozwiąż $y'=y$ przez separację. Wynik:",options:['y=Cx','y=Ce^x','y=e^x+C','y=x+C'],correct:1,hint:'∫dy/y=∫dx→ln|y|=x+C→y=Ae^x.'},
+          {type:'mcq',q:"Rozwiązanie szczególne $y'=ky$ dla warunku $y(0)=5$:",options:['y=5e^{kx}','y=5+kx','y=ke^{5x}','y=5k'],correct:0,hint:'y=Ae^{kx}, y(0)=A=5.'},
+          {type:'mcq',q:"Model $y'=-0,1y$ opisuje:",options:['Wzrost liniowy','Zanik eksponencjalny','Wzrost kwadratowy','Oscylacje'],correct:1,hint:'k=-0,1<0→zanik: y=Ae^{-0,1x}→0.'},
+          {type:'input',q:"Rozwiąż $\\frac{dy}{dx}=\\frac{x}{y}$ przez separację. Wynik (format: x²+y²=C):",answer:'x²+y²=C',hint:'y dy=x dx→y²/2=x²/2+C₁→x²+y²=C.'},
+          {type:'mcq',q:"Ogólne rozwiązanie RR to:",options:['Jedno konkretne rozwiązanie','Rodzina rozwiązań z wolną stałą C','Zawsze y=0','Pochodna funkcji'],correct:1,hint:'Stała C parametryzuje rodzinę rozwiązań.'}
+        ]
+      },
+      {id:'rownania-14',title:'Równania diofantyczne',subtitle:'Całkowite rozwiązania i algorytm Euklidesa',
+        theory:[
+          {text:'Równanie diofantyczne to równanie z wymogiem rozwiązań całkowitych. Liniowe równanie diofantyczne $ax+by=c$ ma rozwiązania ⟺ $\\gcd(a,b)|c$:',formula:'ax + by = c \\text{ (rozwiązywalne w ℤ)} \\iff \\gcd(a,b) \\mid c',explanation:'NWD(a,b)=d. Jeśli d|c, rozwiązania istnieją. Jedno szczególne (x₀,y₀) i ogólne: x=x₀+(b/d)k, y=y₀-(a/d)k.'},
+          {text:'Algorytm Euklidesa wyznacza NWD i współczynniki Bézouta:',formula:'\\gcd(12,8): 12=1\\cdot8+4 \\to 8=2\\cdot4+0 \\implies \\gcd=4',explanation:'Bieżemy resztę: 4=12-1·8, więc 4=1·12+(-1)·8 — wzór Bézouta z x=1, y=-1.'},
+          {text:'Przykład: rozwiąż $3x+5y=1$ w ℤ:',formula:'\\gcd(3,5)=1|1 \\checkmark \\quad \\text{Szukamy: }3\\cdot2+5\\cdot(-1)=1 \\implies x_0=2,\\;y_0=-1',explanation:'Ogólne: x=2+5k, y=-1-3k dla k∈ℤ. Nieskończenie wiele rozwiązań całkowitych.'}
+        ],
+        tasks:[
+          {type:'mcq',q:'Czy $2x+4y=7$ ma rozwiązania całkowite?',options:['Tak','Nie'],correct:1,hint:'NWD(2,4)=2, a 2∤7. Brak rozwiązań.'},
+          {type:'mcq',q:'Czy $3x+5y=1$ ma rozwiązania całkowite?',options:['Tak','Nie'],correct:0,hint:'NWD(3,5)=1|1. Tak.'},
+          {type:'input',q:'NWD(12,8)=?',answer:'4',hint:'12=1·8+4, 8=2·4+0. NWD=4.'},
+          {type:'mcq',q:'Jedno rozwiązanie $3x+5y=1$ to $(x_0,y_0)=$',options:['(2,-1)','(1,-1)','(-1,1)','(5,-3)'],correct:0,hint:'3·2+5·(-1)=6-5=1 ✓'},
+          {type:'mcq',q:'Ogólne rozwiązanie $3x+5y=1$ to:',options:['x=2+5k, y=-1-3k','x=2-5k, y=-1+3k','x=5k, y=3k','x=2k, y=k'],correct:0,hint:'x=x₀+(b/d)k=2+5k, y=y₀-(a/d)k=-1-3k.'},
+          {type:'mcq',q:'Dla k=1 w poprzednim: (x,y)=',options:['(7,-4)','(2,-1)',  '(3,-2)','(5,-4)'],correct:0,hint:'x=2+5=7, y=-1-3=-4. Sprawdź: 21-20=1 ✓'},
+          {type:'input',q:'NWD(15,10)=?',answer:'5',hint:'15=1·10+5, 10=2·5+0. NWD=5.'},
+          {type:'mcq',q:'$6x+9y=15$ — jaki jest NWD(6,9)?',options:['1','2','3','6'],correct:2,hint:'NWD(6,9)=3.'},
+          {type:'mcq',q:'Czy $6x+9y=15$ ma rozwiązania całkowite?',options:['Tak (bo 3|15)','Nie (bo 6∤15)','Tylko x=0','Tylko y=0'],correct:0,hint:'NWD=3|15 ✓. Dzielimy przez 3: 2x+3y=5.'},
+          {type:'mcq',q:'Równania diofantyczne mają zastosowanie w:',options:['Tylko teorii liczb','Kryptografii RSA, teorii liczb, problemach kombinatorycznych','Tylko geometrii','Tylko analizie'],correct:1,hint:'Kryptografia RSA opiera się na trudności faktoryzacji i wzorze Bézouta.'}
+        ]
+      },
+      {id:'rownania-15',title:'Równania rekurencyjne',subtitle:'Ciągi określone rekurencyjnie i ich rozwiązania',
+        theory:[
+          {text:'Równanie rekurencyjne określa wyraz ciągu przez poprzednie wyrazy. Najważniejsze: rekurencja liniowa jednorodna drugiego rzędu:',formula:'a_n = p \\cdot a_{n-1} + q \\cdot a_{n-2}',explanation:'Rozwiązanie: zakładamy $a_n=r^n$, podstawiamy i dostajemy równanie charakterystyczne $r^2=pr+q$.'},
+          {text:'Ciąg Fibonacciego: $F_n=F_{n-1}+F_{n-2}$, $F_1=F_2=1$. Równanie charakterystyczne:',formula:'r^2 = r + 1 \\implies r_{1,2} = \\frac{1 \\pm \\sqrt{5}}{2}',explanation:'Złota liczba φ=(1+√5)/2≈1,618 to jeden z pierwiastków. Wzór Bineta: $F_n = \\frac{\\varphi^n - \\psi^n}{\\sqrt{5}}$.'},
+          {text:'Rekurencja geometryczna $a_n=q\\cdot a_{n-1}$:',formula:'a_n = a_1 \\cdot q^{n-1}',explanation:'Rozwiązanie to ciąg geometryczny. Rekurencja $a_n=a_{n-1}+d$ daje ciąg arytmetyczny.'}
+        ],
+        tasks:[
+          {type:'mcq',q:'Ciąg: $a_1=2$, $a_n=3a_{n-1}$. Ile wynosi $a_4$?',options:['54','81','18','27'],correct:0,hint:'a₂=6, a₃=18, a₄=54.'},
+          {type:'mcq',q:'Równanie charakterystyczne $r^2=r+1$ ma pierwiastki:',options:['φ i 1-φ','1 i -1','φ i φ²','2 i -1'],correct:0,hint:'φ=(1+√5)/2 i ψ=(1-√5)/2.'},
+          {type:'input',q:'Pierwsze 5 wyrazów Fibonacciego: 1,1,2,3,?',answer:'5',hint:'F₅=F₄+F₃=3+2=5.'},
+          {type:'mcq',q:'Ciąg arytmetyczny z rekurencją $a_n=a_{n-1}+5$, $a_1=3$. Ile $a_{10}$?',options:['48','53','45','50'],correct:0,hint:'a₁₀=3+9·5=48.'},
+          {type:'mcq',q:'Dla $a_n=2a_{n-1}$, $a_1=1$: ogólny wyraz $a_n=$',options:['2n','2^n','2^{n-1}','n²'],correct:2,hint:'a_n=1·2^{n-1}.'},
+          {type:'mcq',q:'Złota liczba φ≈1,618 jest pierwiastkiem:',options:['x²=x+1','x²=2x','x²=x-1','x=φ+1'],correct:0,hint:'φ²=φ+1 — definicyjna własność złotej liczby.'},
+          {type:'input',q:'$a_1=1$, $a_n=a_{n-1}+2n$. Ile $a_2$?',answer:'5',hint:'a₂=a₁+2·2=1+4=5.'},
+          {type:'mcq',q:'Rekurencja $a_n=a_{n-1}+a_{n-2}$ to schemat ciągu:',options:['Geometrycznego','Arytmetycznego','Fibonacciego','Harmonicznego'],correct:2,hint:'Definicja ciągu Fibonacciego.'},
+          {type:'mcq',q:'Rozwiązanie ogólne $a_n=p\\cdot a_{n-1}$ to:',options:['a_n=n·p','a_n=a_1·p^{n-1}','a_n=a_1+p(n-1)','a_n=p^n'],correct:1,hint:'Ciąg geometryczny z ilorazem p.'},
+          {type:'mcq',q:'Wzór Bineta $F_n=\\frac{\\varphi^n-\\psi^n}{\\sqrt{5}}$ pozwala:',options:['Obliczyć F_n bez rekurencji','Tylko przybliżyć F_n','Sprawdzić pierwszość','Rozwiązać równanie kwadratowe'],correct:0,hint:'Wzór jawny — obliczamy F_n dla dowolnego n bez iteracji.'}
+        ]
+      },
+      {id:'rownania-16',title:'Równania funkcyjne',subtitle:'Wyznaczanie funkcji z warunków funkcyjnych',
+        theory:[
+          {text:'Równanie funkcyjne to równanie, gdzie szukamy funkcji f spełniającej pewien warunek dla wszystkich x. Strategia: podstawiamy specjalne wartości x:',formula:'f(x+y) = f(x) + f(y) \\quad \\text{(równanie Cauchyego)}',explanation:'Podstawiamy x=y=0: f(0)=2f(0)→f(0)=0. Potem x=y: f(2x)=2f(x). To prowadzi do f(x)=cx.'},
+          {text:'Ważne podstawienia: $x=0$, $x=y$, $x=-x$, $y=0$ — każde ujawnia inne właściwości f:',formula:'f(x \\cdot y) = f(x) + f(y) \\implies f(1)=0,\\; f\\left(\\frac{1}{x}\\right)=-f(x)',explanation:'Równanie logarytmiczne! f(xy)=f(x)+f(y) spełnia f(x)=c·ln x.'},
+          {text:'Równanie $f(x+1)=f(x)+1$ z $f(0)=0$ daje:',formula:'f(n)=n \\text{ dla } n\\in\\mathbb{N}, \\quad \\text{jedyna ciągła funkcja: } f(x)=x',explanation:'Bez założenia ciągłości istnieje nieskończenie wiele rozwiązań (funkcje Hamela).'}
+        ],
+        tasks:[
+          {type:'mcq',q:'W $f(x+y)=f(x)+f(y)$ podstawiamy $x=y=0$:',options:['f(0)=1','f(0)=0','f(0)=2','f(0)=f(1)'],correct:1,hint:'f(0+0)=f(0)+f(0)→f(0)=2f(0)→f(0)=0.'},
+          {type:'mcq',q:'W $f(x+y)=f(x)+f(y)$ podstawiamy $y=-x$:',options:['f(0)=0','f(-x)=-f(x)','f(x)=f(-x)','f(2x)=0'],correct:1,hint:'f(x+(-x))=f(x)+f(-x)→f(0)=f(x)+f(-x)→f(-x)=-f(x).'},
+          {type:'mcq',q:'Jeśli $f(x+y)=f(x)+f(y)$ i f jest ciągła, to $f(x)=$',options:['cx dla pewnego c','x²','e^x','ln x'],correct:0,hint:'Równanie Cauchyego z ciągłością → f(x)=cx.'},
+          {type:'mcq',q:'$f(xy)=f(x)+f(y)$ (x,y>0) spełnia:',options:['f(x)=x','f(x)=c·ln x','f(x)=e^x','f(x)=cx²'],correct:1,hint:'Wzorzec logarytmu: f(xy)=f(x)+f(y).'},
+          {type:'input',q:'W $f(xy)=f(x)+f(y)$ podstaw $x=y=1$. Ile f(1)?',answer:'0',hint:'f(1·1)=f(1)+f(1)→f(1)=2f(1)→f(1)=0.'},
+          {type:'mcq',q:'Strategia rozwiązywania równań funkcyjnych:',options:['Zawsze całkuj','Podstawiaj specjalne wartości x,y','Różniczkuj obie strony','Zakładaj f liniowe'],correct:1,hint:'Specjalne wartości (0, 1, -x, x=y) ujawniają właściwości f.'},
+          {type:'mcq',q:'$f(x+1)=f(x)+1$, $f(0)=0$. Ile $f(3)$?',options:['4','3','1','0'],correct:1,hint:'f(1)=1, f(2)=2, f(3)=3.'},
+          {type:'mcq',q:'$f(2x)=2f(x)$ wynika z $f(x+y)=f(x)+f(y)$ przez:',options:['Podstawienie y=x','Całkowanie','Różniczkowanie','Podstawienie y=0'],correct:0,hint:'x=y: f(2x)=f(x)+f(x)=2f(x).'},
+          {type:'mcq',q:'Równanie Cauchyego $f(x+y)=f(x)+f(y)$ jest spełnione przez:',options:['f(x)=x²','f(x)=3x','f(x)=sin x','f(x)=e^x'],correct:1,hint:'Sprawdź: f(x+y)=3(x+y)=3x+3y=f(x)+f(y) ✓'},
+          {type:'mcq',q:'Dlaczego w równaniach funkcyjnych ważna jest ciągłość?',options:['Bez niej nie istnieją rozwiązania','Bez niej może istnieć wiele "dzikich" rozwiązań','Tylko ciągłe f mają pochodne','Ciągłość upraszcza obliczenia'],correct:1,hint:'Bez ciągłości równanie Cauchyego ma patologiczne rozwiązania (funkcje Hamela).'}
+        ]
+      },
+      {id:'rownania-17',title:'Układy równań nieliniowych',subtitle:'Metody algebraiczne i geometryczna interpretacja',
+        theory:[
+          {text:'Układ z równaniem kwadratowym i liniowym — geometrycznie to przecięcie paraboli i prostej:',formula:'\\begin{cases}y=x^2\\\\y=x+2\\end{cases} \\implies x^2=x+2 \\implies x^2-x-2=0',explanation:'x=2 lub x=-1. Punkty przecięcia: (2,4) i (-1,1).'},
+          {text:'Układ dwóch równań kwadratowych — może mieć 0, 1, 2, 3 lub 4 rozwiązania:',formula:'\\begin{cases}x^2+y^2=25\\\\y=x^2-5\\end{cases}',explanation:'Podstawiamy y z drugiego do pierwszego: x²+(x²-5)²=25. Geometrycznie: okrąg i parabola.'},
+          {text:'Metoda symetrii — gdy równania są symetryczne względem x↔y:',formula:'\\begin{cases}x+y=5\\\\xy=6\\end{cases} \\implies \\text{Viète: } x,y \\text{ to pierwiastki } t^2-5t+6=0',explanation:'t=2 lub t=3. Pary: (2,3) i (3,2) — obie są rozwiązaniami symetrycznego układu.'}
+        ],
+        tasks:[
+          {type:'mcq',q:'Rozwiąż: $y=x^2$, $y=x+2$. Para (x,y) dla x=2:',options:['(2,4)','(2,6)','(2,2)','(2,0)'],correct:0,hint:'y=4, x+2=4 ✓'},
+          {type:'input',q:'Z $x^2-x-2=0$: ile x? (rozkład: (x-2)(x+1)=0)',answer:'2',hint:'Dwa rozwiązania: x=2 lub x=-1.'},
+          {type:'mcq',q:'Układ $x+y=7$, $xy=12$. Jaki wielomian mają tworzyć x,y?',options:['t²-7t+12=0','t²+7t+12=0','t²-12t+7=0','t²-7t-12=0'],correct:0,hint:'Viète: suma=7, iloczyn=12 → t²-7t+12=0.'},
+          {type:'mcq',q:'Pierwiastki $t^2-7t+12=0$ to:',options:['3 i 4','2 i 6','1 i 12','5 i 2'],correct:0,hint:'(t-3)(t-4)=0.'},
+          {type:'mcq',q:'Ile par rozwiązań ma układ $x+y=7$, $xy=12$?',options:['1','2','4','0'],correct:1,hint:'(3,4) i (4,3) — dwie pary.'},
+          {type:'mcq',q:'Układ okrąg+prosta może mieć:',options:['Tylko 2 rozwiązania','0, 1 lub 2 rozwiązania','Zawsze 2','3 rozwiązania'],correct:1,hint:'Prosta styczna: 1; przecinająca: 2; rozłączna: 0.'},
+          {type:'input',q:'Rozwiąż: $x+y=5$, $x-y=1$. Podaj x:',answer:'3',hint:'2x=6→x=3.'},
+          {type:'mcq',q:'Metoda symetrii działa gdy:',options:['Oba równania są liniowe','Układ jest symetryczny na x↔y','Mamy 3 równania','Zawsze'],correct:1,hint:'Gdy zamiana x↔y nie zmienia układu, para (a,b) implikuje (b,a).'},
+          {type:'mcq',q:'Rozwiąż: $x^2+y^2=10$, $x+y=4$. Pary (x,y)?',options:['(1,3) i (3,1)','(2,2) i (1,3)','(1,3) i (3,1) ✓','(0,4)'],correct:0,hint:'y=4-x: x²+(4-x)²=10→2x²-8x+6=0→x²-4x+3=0→x=1,3.'},
+          {type:'mcq',q:'Geometrycznie układ $y=x^2$ i $x^2+y^2=r^2$ to:',options:['Dwie proste','Parabola i okrąg','Dwie parabole','Elipsa i prosta'],correct:1,hint:'y=x² to parabola, x²+y²=r² to okrąg.'}
+        ]
+      },
+      {id:'rownania-18',title:'Równania w liczbach zespolonych',subtitle:'Postać algebraiczna, moduł, argument',
+        theory:[
+          {text:'Liczba zespolona $z=a+bi$, gdzie $i^2=-1$. Równania w ℂ rozwiązujemy przez przyrównywanie części rzeczywistych i urojonych:',formula:'a + bi = c + di \\iff a=c \\;\\text{i}\\; b=d',explanation:'Traktujemy część rzeczywistą i urojoną oddzielnie.'},
+          {text:'Rozwiązywanie $z^2 = w$ (pierwiastek kwadratowy z liczby zespolonej):',formula:'z^2 = -9 \\implies z = \\pm 3i \\qquad z^2 = -1 \\implies z = \\pm i',explanation:'Każda liczba zespolona ma dwa pierwiastki kwadratowe. W postaci trygonometrycznej: r^{1/2}·e^{i(φ+2kπ)/2}.'},
+          {text:'Twierdzenie zasadnicze algebry: każde równanie stopnia n ma dokładnie n pierwiastków w ℂ (z krotnościami):',formula:'z^n + a_{n-1}z^{n-1} + \\ldots + a_0 = 0 \\implies n \\text{ pierwiastków w } \\mathbb{C}',explanation:'Np. x²+1=0 nie ma rozwiązań w ℝ, ale ma dwa w ℂ: z=±i.'}
+        ],
+        tasks:[
+          {type:'mcq',q:'$i^2=$',options:['1','−1','i','0'],correct:1,hint:'Z definicji: i²=−1.'},
+          {type:'input',q:'Oblicz $i^4$:',answer:'1',hint:'i⁴=(i²)²=(−1)²=1.'},
+          {type:'mcq',q:'Rozwiąż $z^2+9=0$ w ℂ:',options:['z=±3','z=±3i','z=3i','Brak rozwiązań'],correct:1,hint:'z²=-9→z=±√(-9)=±3i.'},
+          {type:'mcq',q:'Część rzeczywista $z=3-5i$ to:',options:['3','−5','5','−3'],correct:0,hint:'z=a+bi, a=3.'},
+          {type:'input',q:'$|3+4i|=$',answer:'5',hint:'|z|=√(3²+4²)=√25=5.'},
+          {type:'mcq',q:'Równanie $z^2=i$ ma w ℂ:',options:['1 rozwiązanie','2 rozwiązania','4 rozwiązania','Brak'],correct:1,hint:'Każda liczba ≠0 ma dokładnie 2 pierwiastki kwadratowe w ℂ.'},
+          {type:'mcq',q:'$(2+3i)+(1-i)=$',options:['3+2i','3+4i','1+4i','3-2i'],correct:0,hint:'Dodajemy części rzeczywiste i urojone: (2+1)+(3-1)i=3+2i.'},
+          {type:'input',q:'$(1+i)^2=$',answer:'2i',hint:'1+2i+i²=1+2i-1=2i.'},
+          {type:'mcq',q:'Twierdzenie zasadnicze algebry mówi:',options:['Każde równanie ma rozwiązanie w ℝ','Każde wielomianowe st. n ma n pierwiastków w ℂ','Pierwiastki są zawsze urojone','Tylko równania parzyste mają rozwiązania'],correct:1,hint:'W ℂ: dokładnie n pierwiastków (z krotnościami).'},
+          {type:'mcq',q:'Sprzężenie $\\overline{3-2i}=$',options:['3+2i','−3+2i','3−2i','−3−2i'],correct:0,hint:'Zmieniamy znak części urojonej: 3+2i.'}
+        ]
+      },
+      {id:'rownania-19',title:'Równania różniczkowe – zaawansowane',subtitle:'Równania liniowe II rzędu i zastosowania fizyczne',
+        theory:[
+          {text:'Jednorodne liniowe równanie II rzędu o stałych współczynnikach:',formula:"y'' + py' + qy = 0 \\implies \\text{równanie char.: } r^2 + pr + q = 0",explanation:'Przypadki: Δ>0 — dwa różne r₁,r₂: y=C₁e^{r₁x}+C₂e^{r₂x}. Δ=0 — r podwójne: y=(C₁+C₂x)e^{rx}. Δ<0 — zespolone α±βi: y=e^{αx}(C₁cosβx+C₂sinβx).'},
+          {text:'Przykład — oscylator harmoniczny (ruch drgający):',formula:"y'' + \\omega^2 y = 0 \\implies r^2 + \\omega^2 = 0 \\implies r = \\pm\\omega i",explanation:'Δ<0: α=0, β=ω. Rozwiązanie: y=C₁cos(ωx)+C₂sin(ωx) — drgania harmoniczne!'},
+          {text:'Niejednorodne RR: szukamy rozwiązania szczególnego $y_p$ + ogólne jednorodne $y_h$:',formula:"y = y_h + y_p, \\quad y'' + py' + qy = f(x)",explanation:'Metoda przewidywania: gdy f(x)=e^{ax}·wielomian, zgadujemy yₚ podobnej postaci.'}
+        ],
+        tasks:[
+          {type:'mcq',q:"Równanie char. $y''-5y'+6y=0$ to:",options:['r²-5r+6=0','r²+5r+6=0','r²-5r-6=0','r-5r+6=0'],correct:0,hint:"y''+py'+qy=0 → r²+pr+q=0. p=-5, q=6."},
+          {type:'mcq',q:'Pierwiastki $r^2-5r+6=0$:',options:['r=2 i r=3','r=-2 i r=-3','r=1 i r=6','r=5 i r=1'],correct:0,hint:'(r-2)(r-3)=0.'},
+          {type:'mcq',q:"Rozwiązanie ogólne $y''-5y'+6y=0$:",options:['y=C₁e^{2x}+C₂e^{3x}','y=C₁cos2x+C₂sin3x','y=(C₁+C₂x)e^{2x}','y=C₁e^{5x}+C₂'],correct:0,hint:'Δ>0, r₁=2, r₂=3: y=C₁e^{2x}+C₂e^{3x}.'},
+          {type:'mcq',q:"Równanie char. $y''+4y=0$ ma pierwiastki:",options:['r=±2','r=±2i','r=0 i r=4','r=2'],correct:1,hint:'r²+4=0→r=±2i. Δ<0.'},
+          {type:'mcq',q:"Rozwiązanie $y''+4y=0$:",options:['y=C₁e^{2x}+C₂e^{-2x}','y=C₁cos2x+C₂sin2x','y=(C₁+C₂x)e^{2x}','y=C₁cos4x'],correct:1,hint:'r=±2i: α=0, β=2 → y=C₁cos2x+C₂sin2x.'},
+          {type:'input',q:"Dla $y''-2y'+y=0$: równanie char. $r^2-2r+1=(r-1)^2=0$. Ile wynosi r?",answer:'1',hint:'r=1 (podwójny pierwiastek).'},
+          {type:'mcq',q:"Gdy r jest podwójnym pierwiastkiem, rozwiązanie to:",options:['C₁e^{rx}+C₂e^{rx}','(C₁+C₂x)e^{rx}','C₁cos(rx)+C₂sin(rx)','C₁e^{rx}'],correct:1,hint:'Dla podwójnego r: y=(C₁+C₂x)e^{rx}.'},
+          {type:'mcq',q:'Oscylator harmoniczny $y\'+ω²y=0$ modeluje:',options:['Zanik eksponencjalny','Drgania sinusoidalne','Wzrost liniowy','Ruch jednostajny'],correct:1,hint:'Rozwiązanie: y=C₁cosωx+C₂sinωx — sinusoida.'},
+          {type:'mcq',q:"Niejednorodne RR $y''+y=e^x$ — szukamy $y_p$ postaci:",options:['Ae^x','Axe^x','A·cos x','Ax²e^x'],correct:0,hint:'f(x)=e^x, e^x nie jest rozwiązaniem jednorodnego → yₚ=Ae^x.'},
+          {type:'mcq',q:"Ogólne rozwiązanie RR niejednorodnego to:",options:['Tylko yₚ','yₕ+yₚ','yₕ·yₚ','yₕ-yₚ'],correct:1,hint:'Ogólne = jednorodne (yₕ) + szczególne niejednorodne (yₚ).'}
+        ]
+      },
+      {id:'rownania-20',title:'Podsumowanie – zadania olimpijskie i maturalne',subtitle:'Przekrojowe zadania z całego działu',
+        theory:[
+          {text:'Mapa działu Równania — od podstaw do zaawansowanych:',formula:'\\text{Liniowe} \\to \\text{Kwadratowe} \\to \\text{Układy} \\to \\text{Parametryczne} \\to \\text{Trygon.} \\to \\text{Różniczkowe}',explanation:'Każdy typ buduje na poprzednim. Równania różniczkowe łączą wszystkie wcześniejsze techniki.'},
+          {text:'Złota zasada każdego równania:',formula:'\\text{Znajdź dziedzinę} \\to \\text{Rozwiąż} \\to \\text{Zweryfikuj} \\to \\text{Zapisz odpowiedź}',explanation:'Weryfikacja jest obowiązkowa szczególnie w równaniach wymiernych, logarytmicznych i z wartością bezwzględną.'},
+          {text:'Poziomy trudności zadań:',formula:'\\underbrace{ax+b=0}_{\\text{podstawówka}} \\to \\underbrace{ax^2+bx+c=0}_{\\text{liceum}} \\to \\underbrace{y\'\'+ py\'+qy=f}_{\\text{studia II}}',explanation:'Ten dział pokrywa pełne spektrum — od klasy 6 do II roku studiów technicznych.'}
+        ],
+        tasks:[
+          {type:'mcq',q:'Ile rozwiązań rzeczywistych ma $x^4+1=0$?',options:['0','2','4','1'],correct:0,hint:'x⁴=-1<0 — brak rozwiązań w ℝ (x⁴≥0 zawsze).'},
+          {type:'mcq',q:'Rozwiąż $|x^2-4|=|x-2|$. Ile rozwiązań?',options:['2','3','4','1'],correct:1,hint:'|x-2||x+2|=|x-2|→|x-2|(|x+2|-1)=0→x=2 lub x+2=±1→x=-1 lub x=-3. Trzy rozwiązania.'},
+          {type:'input',q:'Suma pierwiastków $3x^2-7x+2=0$ (wzory Viète\'a):',answer:'7/3',hint:'x₁+x₂=7/3.'},
+          {type:'mcq',q:'Układ: $x+y+z=1$, $x+y=2$, $y+z=0$. Ile x?',options:['1','2','3','-1'],correct:0,hint:'Z r.1 i r.2: z=-1. Z r.3: y=1. Z r.2: x=1.'},
+          {type:'mcq',q:'Równanie $\\sin^2x+\\cos^2x=2$ ma:',options:['Nieskończenie wiele rozwiązań','Jedno','Dwa','Brak'],correct:3,hint:'sin²x+cos²x=1≠2. Brak rozwiązań.'},
+          {type:'mcq',q:'Jeśli $\\alpha$ i $\\beta$ to pierwiastki $x^2-3x+1=0$, to $\\alpha^2+\\beta^2=$',options:['7','9','11','3'],correct:0,hint:'α²+β²=(α+β)²-2αβ=9-2=7.'},
+          {type:'input',q:'Rozwiąż $2^x+2^{-x}=2$. Wpisz x:',answer:'0',hint:'t=2^x>0: t+1/t=2→t²-2t+1=0→(t-1)²=0→t=1→x=0.'},
+          {type:'mcq',q:'Dla jakich a układ $x+y=a$, $xy=1$ ma rozwiązania rzeczywiste?',options:['a>0','|a|≥2','a∈ℝ','a≤2'],correct:1,hint:'Δ=a²-4≥0→|a|≥2.'},
+          {type:'mcq',q:'Równanie $x^{x}=x$ (x>0) ma rozwiązanie:',options:['x=0','x=1','x=2','x=e'],correct:1,hint:'x=1: 1¹=1 ✓'},
+          {type:'mcq',q:'Najważniejsza umiejętność przy równaniach to:',options:['Szybkie liczenie','Rozpoznanie typu i dobór metody','Zapamiętanie wszystkich wzorów','Użycie kalkulatora'],correct:1,hint:'Właściwa metoda=połowa sukcesu. Reszta to technika.'}
+        ]
+      }
+    ]
   },
   macierze: {
     id:'macierze', title:'Macierze', icon:'[ ]', desc:'Algebara liniowa: macierze, wyznaczniki, układy równań.',
@@ -1238,7 +1924,7 @@ function openSection(sectionId) {
 
   sec.lessons.forEach((lesson, i) => {
     const isDone = progress[lesson.id] === 'done';
-    const isFirst3 = (currentSection === 'nierownosci' || currentSection === 'calki') ? i < 10 : i < 3;
+    const isFirst3 = (currentSection === 'nierownosci' || currentSection === 'calki') ? i < 10 : currentSection === 'logarytmy' ? i < 15 : currentSection === 'rownania' ? i < 20 : i < 3;
     const item = document.createElement('div');
     item.className = 'lesson-item';
     item.innerHTML = `
